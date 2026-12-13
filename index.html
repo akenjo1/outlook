@@ -16,20 +16,10 @@
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
                         mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#eff6ff',
-                            100: '#dbeafe',
-                            400: '#60a5fa',
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            700: '#1d4ed8',
-                        }
                     }
                 }
             }
-        }
+        };
     </script>
     <style>
         body {
@@ -50,20 +40,10 @@
             background: rgba(100, 116, 139, 0.8);
         }
         .glass-panel {
-            background: rgba(30, 41, 59, 0.75);
-            backdrop-filter: blur(12px);
+            background: rgba(30, 41, 59, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        .light .glass-panel {
-            background: rgba(255, 255, 255, 0.9);
-            border: 1px solid rgba(226, 232, 240, 1);
-        }
-        @keyframes pulse-soft {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.6; }
-        }
-        .animate-pulse-soft {
-            animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
         }
 
         /* =========================================================
@@ -83,10 +63,9 @@
             100% { transform: translate3d(24px, -18px, 0) scale(1.08); }
         }
 
-        /* Khung chứa thanh 3 nút kính lỏng nằm ngang */
         .liquid-glass-dock {
             position: relative;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.11) 0%, rgba(148, 163, 184, 0.05) 50%, rgba(59, 130, 246, 0.09) 100%);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(148, 163, 184, 0.06) 50%, rgba(59, 130, 246, 0.10) 100%);
             backdrop-filter: blur(26px) saturate(190%);
             -webkit-backdrop-filter: blur(26px) saturate(190%);
             border: 1px solid rgba(255, 255, 255, 0.18);
@@ -96,8 +75,6 @@
                 inset 0 -1px 2px rgba(15, 23, 42, 0.55);
             overflow: hidden;
         }
-
-        /* Lớp ánh sáng phản chiếu chạy nhẹ trên viền kính */
         .liquid-glass-dock::before {
             content: '';
             position: absolute;
@@ -106,7 +83,6 @@
             pointer-events: none;
         }
 
-        /* Viên kính lỏng di chuyển mượt theo nút đang chọn */
         .liquid-pill-indicator {
             position: absolute;
             top: 6px;
@@ -127,8 +103,6 @@
             pointer-events: none;
             z-index: 1;
         }
-
-        /* Hiệu ứng co giãn chất lỏng khi bấm chuyển tab */
         .liquid-pill-indicator.liquid-morphing {
             animation: liquid-squish 0.48s cubic-bezier(0.22, 1, 0.36, 1);
         }
@@ -139,7 +113,6 @@
             100% { border-radius: 16px; filter: brightness(1); }
         }
 
-        /* Từng nút bên trong thanh kính lỏng */
         .liquid-nav-btn {
             position: relative;
             z-index: 2;
@@ -161,7 +134,6 @@
             color: #ffffff;
         }
 
-        /* Gợn sóng khúc xạ kính lỏng khi chạm/bấm */
         .liquid-ripple {
             position: absolute;
             border-radius: 9999px;
@@ -172,29 +144,22 @@
             z-index: 0;
         }
         @keyframes liquid-ripple-anim {
-            0% {
-                transform: translate(-50%, -50%) scale(0.15);
-                opacity: 0.95;
-            }
-            100% {
-                transform: translate(-50%, -50%) scale(2.8);
-                opacity: 0;
-            }
+            0%   { transform: translate(-50%, -50%) scale(0.15); opacity: 0.95; }
+            100% { transform: translate(-50%, -50%) scale(2.8); opacity: 0; }
         }
 
-        /* Hiệu ứng xuất hiện mượt khi đổi giữa 3 phần */
         .liquid-section-enter {
             animation: liquid-panel-in 0.34s cubic-bezier(0.22, 1, 0.36, 1);
         }
         @keyframes liquid-panel-in {
-            0% { opacity: 0; transform: translateY(10px) scale(0.985); }
+            0%   { opacity: 0; transform: translateY(10px) scale(0.985); }
             100% { opacity: 1; transform: translateY(0) scale(1); }
         }
     </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col transition-colors duration-200 selection:bg-blue-500 selection:text-white relative overflow-x-hidden">
 
-    <!-- Ambient Light Orbs for Real Liquid Glass Refraction -->
+    <!-- Ambient Light Orbs for Liquid Glass Refraction -->
     <div class="ambient-orb w-80 h-80 bg-blue-600 -top-24 -left-20"></div>
     <div class="ambient-orb w-96 h-96 bg-indigo-600 top-1/3 -right-28" style="animation-delay: -4s;"></div>
     <div class="ambient-orb w-72 h-72 bg-cyan-500 bottom-0 left-1/3" style="animation-delay: -8s; opacity: 0.18;"></div>
@@ -202,16 +167,16 @@
     <!-- Top Navigation Bar -->
     <header class="sticky top-0 z-30 glass-panel border-b border-slate-800/80 px-4 lg:px-6 py-3">
         <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
-            <!-- Brand Title (Secret 5-tap on logo icon for owner to download encrypted package) -->
+            <!-- Brand Title (Chạm 5 lần liên tiếp vào icon logo để tải gói mã hóa riêng cho chủ web) -->
             <div class="flex items-center gap-3">
                 <div onclick="handleSecretOwnerTap()" class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/25 cursor-pointer select-none">
                     <i data-lucide="mail-check" class="w-5 h-5 text-white"></i>
                 </div>
                 <div>
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-2 flex-wrap">
                         <h1 class="font-bold text-lg tracking-tight text-white">OutlookMail <span class="text-blue-400">Pro</span></h1>
                         <span id="syncStatusBadge" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                             Tự động lưu
                         </span>
                     </div>
@@ -219,10 +184,9 @@
                 </div>
             </div>
 
-            <!-- Action Controls (Only Auto-Update Button Kept Clean) -->
-            <div class="flex flex-wrap items-center gap-2">
-                <!-- 1-Click Auto Update Reading Method Button -->
-                <button id="btnAutoUpdateMethod" onclick="autoUpdateReadingMethod()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white border border-indigo-400/30 text-xs font-semibold transition-all shadow-md shadow-indigo-600/20" title="Tự động cập nhật thuật toán đọc mail mới nhất và chọn phương thức phù hợp">
+            <!-- Action Controls (Chỉ giữ duy nhất nút Cập nhật tự động) -->
+            <div class="flex items-center gap-2">
+                <button id="btnAutoUpdateMethod" onclick="autoUpdateReadingMethod()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white border border-indigo-400/30 text-xs font-semibold transition-all shadow-md shadow-indigo-600/20" title="Tự động cập nhật phương thức đọc mail Outlook mới nhất">
                     <i data-lucide="refresh-cw" id="autoUpdateMethodIcon" class="w-4 h-4"></i>
                     <span>Cập nhật</span>
                 </button>
@@ -233,10 +197,9 @@
     <!-- 3-PART HORIZONTAL LIQUID GLASS NAVIGATION DOCK -->
     <div class="sticky top-[65px] z-20 px-4 lg:px-6 pt-4 pb-2">
         <nav aria-label="Điều hướng 3 phần kính lỏng" class="max-w-3xl mx-auto liquid-glass-dock rounded-[22px] p-1.5">
-            <!-- Viên kính lỏng trượt mượt giữa 3 nút -->
+            <!-- Viên kính lỏng trượt đàn hồi giữa 3 nút -->
             <div id="liquidPillIndicator" class="liquid-pill-indicator" style="transform: translateX(0%);"></div>
 
-            <!-- 3 Phần Nằm Ngang -->
             <div class="grid grid-cols-3 gap-1 relative z-10">
                 <!-- Nút 1: Nhập -->
                 <button
@@ -256,16 +219,14 @@
                     onclick="switchMainSection('inbox', event)"
                     class="liquid-nav-btn rounded-2xl py-2.5 sm:py-3 px-2 sm:px-4 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 font-semibold text-[11px] sm:text-sm cursor-pointer select-none"
                 >
-                    <div class="relative flex items-center justify-center">
-                        <i data-lucide="inbox" class="w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0"></i>
-                    </div>
+                    <i data-lucide="inbox" class="w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0"></i>
                     <span class="truncate flex items-center gap-1.5">
                         <span>Hộp thư</span>
                         <span id="navInboxCountBadge" class="hidden px-1.5 py-0.5 text-[10px] leading-none rounded-full bg-emerald-400/25 text-emerald-200 border border-emerald-300/40 font-mono">0</span>
                     </span>
                 </button>
 
-                <!-- Nút 3: Tài khoản hoặc file đã nhập -->
+                <!-- Nút 3: Tài khoản / File đã nhập -->
                 <button
                     type="button"
                     id="navBtnAccounts"
@@ -286,10 +247,9 @@
     <main class="relative z-10 flex-1 max-w-[1500px] w-full mx-auto px-4 lg:px-6 pb-8 pt-2">
 
         <!-- =========================================================
-             PHẦN 1: NÚT NHẬP (Chỉ chứa chức năng nhập chuỗi & tải file .txt)
+             PHẦN 1: NÚT NHẬP (Chỉ chức năng nhập chuỗi, tải file .txt & kiểm tra xác nhận)
         ========================================================= -->
         <div id="sectionInput" class="max-w-4xl mx-auto liquid-section-enter">
-            <!-- 1. Input & Smart Format Parser Card -->
             <section class="glass-panel rounded-2xl p-4 sm:p-6 shadow-xl border border-white/10">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <div class="flex items-center gap-2">
@@ -308,7 +268,7 @@
                     </div>
                 </div>
 
-                <!-- Format Guide Pills -->
+                <!-- Format Guide -->
                 <div class="mb-3 p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] text-slate-400 space-y-1 font-mono">
                     <div class="flex items-center gap-1.5">
                         <span class="px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300 font-sans font-semibold shrink-0">Format 1</span>
@@ -319,11 +279,11 @@
                         <span class="truncate">email|refresh_token|client_id<span class="text-amber-400">|mail_khoi_phuc</span></span>
                     </div>
                     <p class="font-sans text-[11px] text-slate-400 pt-1">
-                        <i data-lucide="info" class="w-3 h-3 inline text-amber-400 mr-1"></i>Nếu sau <code class="text-slate-200">client_id</code> có thêm <code class="text-amber-300">|...@mail</code> hoặc tên miền mail 1 lần, hệ thống sẽ tự tách riêng xuống dòng <strong>Mail khôi phục</strong> kèm ô ghi <strong>Web khôi phục</strong> bên cạnh.
+                        <i data-lucide="info" class="w-3 h-3 inline text-amber-400 mr-1"></i>Tự lọc bỏ ngày giờ, mã đơn, số dư... trong file mua hàng hỗn hợp, tách dòng <strong>Mail khôi phục</strong> kèm ô ghi <strong>Web khôi phục</strong> bên cạnh và cho bạn kiểm tra lại trước khi đọc.
                     </p>
                 </div>
 
-                <!-- TXT File Upload Quick Bar -->
+                <!-- TXT File Upload Box (Tương thích 100% điện thoại & máy tính) -->
                 <div id="txtDropZone"
                     ondragover="handleTxtDragOver(event)"
                     ondragleave="handleTxtDragLeave(event)"
@@ -334,20 +294,21 @@
                             <i data-lucide="file-text" class="w-4 h-4"></i>
                         </div>
                         <div class="min-w-0">
-                            <p class="text-xs font-semibold text-white">Tải file <code class="text-blue-300">.txt</code> danh sách mail lên để đọc</p>
-                            <p id="uploadedFileNameLabel" class="text-[11px] text-slate-400 truncate">Hỗ trợ kéo thả file .txt vào đây hoặc bấm nút tải file bên cạnh</p>
+                            <p class="text-xs font-semibold text-white">Tải file <code class="text-blue-300">.txt</code> danh sách mail lên để lọc & đọc</p>
+                            <p id="uploadedFileNameLabel" class="text-[11px] text-slate-400 truncate">Kéo thả file .txt vào đây hoặc bấm nút chọn file bên cạnh</p>
                         </div>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 shrink-0">
-                        <label class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs font-medium cursor-pointer flex items-center gap-1.5 transition-all" title="Tải file .txt lên để hệ thống lọc mail và cho bạn kiểm tra lại">
+                        <input id="txtFileInputOnly" type="file" accept=".txt,.csv,.json,text/plain" class="sr-only" onchange="handleTxtFileUpload(event, false)">
+                        <label for="txtFileInputOnly" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs font-medium cursor-pointer flex items-center gap-1.5 transition-all select-none">
                             <i data-lucide="folder-open" class="w-3.5 h-3.5 text-blue-400"></i>
                             <span>Chọn file .txt</span>
-                            <input type="file" accept=".txt,.csv,.json,text/plain" class="hidden" onchange="handleTxtFileUpload(event, false)">
                         </label>
-                        <label class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold cursor-pointer flex items-center gap-1.5 shadow-md shadow-blue-600/25 transition-all" title="Tải file .txt lên, tự lọc dòng Hotmail để bạn kiểm tra và xác nhận đọc tất cả">
+
+                        <input id="txtFileInputScan" type="file" accept=".txt,.csv,.json,text/plain" class="sr-only" onchange="handleTxtFileUpload(event, true)">
+                        <label for="txtFileInputScan" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold cursor-pointer flex items-center gap-1.5 shadow-md shadow-blue-600/25 transition-all select-none">
                             <i data-lucide="scan-search" class="w-3.5 h-3.5"></i>
                             <span>Tải .txt & Kiểm tra đọc</span>
-                            <input type="file" accept=".txt,.csv,.json,text/plain" class="hidden" onchange="handleTxtFileUpload(event, true)">
                         </label>
                     </div>
                 </div>
@@ -357,23 +318,23 @@
                     <textarea
                         id="rawMailInput"
                         rows="5"
-                        placeholder="Dán 1 hoặc nhiều dòng mail (hoặc cả nội dung file lịch sử mua hàng có ngày giờ, mã đơn, số dư...) hoặc tải file .txt ở trên...&#10;Hệ thống sẽ tự lọc đúng dòng Hotmail và hiển thị để bạn kiểm tra xác nhận trước khi đọc."
+                        placeholder="Dán 1 hoặc nhiều dòng mail (hoặc dán nguyên nội dung file lịch sử mua hàng có ngày giờ, mã đơn, số dư...) hoặc tải file .txt ở trên..."
                         class="w-full rounded-xl bg-slate-900/95 border border-slate-700/80 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 text-xs font-mono text-slate-100 p-3 placeholder:text-slate-600 transition-all outline-none resize-y"
                     ></textarea>
                 </div>
 
                 <!-- Buttons Row -->
                 <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
-                    <button onclick="clearRawInput()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition-all flex items-center gap-1.5">
+                    <button type="button" onclick="clearRawInput()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition-all flex items-center gap-1.5">
                         <i data-lucide="eraser" class="w-3.5 h-3.5"></i>
                         Xóa ô nhập
                     </button>
                     <div class="flex flex-wrap items-center gap-2">
-                        <button onclick="parseAndSaveMails('save_only')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-all shadow-lg shadow-emerald-600/20 flex items-center gap-1.5">
+                        <button type="button" onclick="parseAndSaveMails('save_only')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-all shadow-lg shadow-emerald-600/20 flex items-center gap-1.5">
                             <i data-lucide="list-checks" class="w-4 h-4"></i>
                             Kiểm Tra & Lưu Sau
                         </button>
-                        <button onclick="parseAndSaveMails('read_all')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-semibold transition-all shadow-lg shadow-blue-600/25 flex items-center gap-1.5">
+                        <button type="button" onclick="parseAndSaveMails('read_all')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-semibold transition-all shadow-lg shadow-blue-600/25 flex items-center gap-1.5">
                             <i data-lucide="scan-line" class="w-4 h-4"></i>
                             Phân Tích & Kiểm Tra Đọc Mail
                         </button>
@@ -381,9 +342,8 @@
                 </div>
             </section>
 
-            <!-- 2. SMART PARSE REVIEW & CONFIRMATION CARD (Kiểm tra lại dòng mail trước khi xác nhận) -->
+            <!-- SMART PARSE REVIEW & CONFIRMATION CARD -->
             <section id="parseReviewSection" class="hidden mt-5 glass-panel rounded-2xl p-4 sm:p-6 shadow-xl border border-blue-500/35 liquid-section-enter">
-                <!-- Review Header -->
                 <div class="flex flex-wrap items-start justify-between gap-3 pb-3.5 mb-4 border-b border-slate-800">
                     <div class="flex items-start gap-2.5">
                         <div class="w-9 h-9 rounded-xl bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center shrink-0">
@@ -394,7 +354,7 @@
                             <p id="reviewSourceSubtitle" class="text-xs text-slate-400 mt-0.5">Hãy kiểm tra các dòng mail hệ thống vừa nhận diện. Nếu đúng, bấm xác nhận bên dưới.</p>
                         </div>
                     </div>
-                    <button onclick="cancelParseReview()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800" title="Đóng bảng kiểm tra">
+                    <button type="button" onclick="cancelParseReview()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800" title="Đóng bảng kiểm tra">
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
@@ -428,39 +388,31 @@
                             <span>Chọn xác nhận tất cả (<strong id="reviewCheckedCount" class="text-emerald-400">0</strong>)</span>
                         </label>
                     </div>
-                    <div id="reviewValidListContainer" class="space-y-2.5 max-h-[360px] overflow-y-auto pr-1">
-                        <!-- Populated dynamically -->
-                    </div>
+                    <div id="reviewValidListContainer" class="space-y-2.5 max-h-[360px] overflow-y-auto pr-1"></div>
                 </div>
 
-                <!-- B. Unreadable / Failed Lines (Dòng không đọc được để người dùng xử lý) -->
+                <!-- B. Unreadable / Failed Lines -->
                 <div id="reviewUnreadableBlock" class="hidden mb-4 p-3.5 rounded-xl bg-rose-950/35 border border-rose-500/35">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                        <div>
-                            <h4 class="text-xs sm:text-sm font-bold text-rose-300 flex items-center gap-1.5">
-                                <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-400"></i>
-                                <span>Dòng không đọc được / Nhận diện sai (Cần bạn xử lý)</span>
-                            </h4>
-                            <p class="text-[11px] text-rose-200/75 mt-0.5">Bạn có thể sửa trực tiếp chuỗi ở bên dưới rồi nhấn <strong>"Kiểm tra lại"</strong> để đưa lên danh sách mail hợp lệ, hoặc bấm <strong>"Bỏ qua"</strong>.</p>
-                        </div>
+                    <div class="mb-2.5">
+                        <h4 class="text-xs sm:text-sm font-bold text-rose-300 flex items-center gap-1.5">
+                            <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-400"></i>
+                            <span>Dòng không đọc được / Nhận diện sai (Cần bạn xử lý)</span>
+                        </h4>
+                        <p class="text-[11px] text-rose-200/75 mt-0.5">Sửa trực tiếp chuỗi bên dưới rồi bấm <strong>"Kiểm tra lại"</strong> để đưa lên danh sách mail hợp lệ, hoặc bấm <strong>"Bỏ qua"</strong>.</p>
                     </div>
-                    <div id="reviewUnreadableListContainer" class="space-y-2.5 max-h-[260px] overflow-y-auto pr-1">
-                        <!-- Populated dynamically -->
-                    </div>
+                    <div id="reviewUnreadableListContainer" class="space-y-2.5 max-h-[260px] overflow-y-auto pr-1"></div>
                 </div>
 
-                <!-- C. Collapsible Filtered Metadata Lines (Ngày giờ, mã đơn, số dư...) -->
+                <!-- C. Collapsible Ignored Metadata Lines -->
                 <div id="reviewIgnoredBlock" class="hidden mb-4 p-3 rounded-xl bg-slate-900/90 border border-slate-800">
-                    <div class="flex items-center justify-between gap-2 mb-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                         <span class="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
                             <i data-lucide="file-minus-2" class="w-3.5 h-3.5 text-cyan-400"></i>
-                            <span>Các dòng thông tin đơn / văn bản phụ đã tự động lọc bỏ</span>
+                            <span>Các dòng thông tin đơn / ngày giờ / số dư đã tự động lọc bỏ</span>
                         </span>
-                        <span class="text-[10px] text-slate-500">Nếu có dòng mail bị lọc nhầm, bấm "Xử lý dòng này"</span>
+                        <span class="text-[10px] text-slate-500">Nếu có dòng bị lọc nhầm, bấm "Xử lý dòng này"</span>
                     </div>
-                    <div id="reviewIgnoredListContainer" class="space-y-1.5 max-h-[190px] overflow-y-auto pr-1">
-                        <!-- Populated dynamically -->
-                    </div>
+                    <div id="reviewIgnoredListContainer" class="space-y-1.5 max-h-[190px] overflow-y-auto pr-1"></div>
                 </div>
 
                 <!-- Confirm Action Footer -->
@@ -483,28 +435,26 @@
         </div>
 
         <!-- =========================================================
-             PHẦN 2: HỘP THƯ (Chỉ chứa chức năng đọc & xem hộp thư)
+             PHẦN 2: HỘP THƯ (Chỉ chức năng đọc & xem hộp thư)
         ========================================================= -->
         <div id="sectionInbox" class="hidden flex-col gap-5 liquid-section-enter">
 
-            <!-- Thanh chuyển nhanh tài khoản ngay trong tab Hộp thư -->
+            <!-- Quick Account Switcher Strip -->
             <div id="quickInboxAccountStrip" class="hidden glass-panel rounded-2xl px-3.5 py-2.5 border border-white/10">
                 <div class="flex items-center justify-between gap-2 mb-2">
                     <span class="text-[11px] font-semibold text-slate-300 flex items-center gap-1.5">
                         <i data-lucide="users" class="w-3.5 h-3.5 text-blue-400"></i>
-                        Chuyển nhanh tài khoản đang lưu:
+                        Chuyển nhanh tài khoản:
                     </span>
-                    <button onclick="switchMainSection('accounts')" class="text-[11px] text-blue-400 hover:text-blue-300 font-medium flex items-center gap-1">
+                    <button type="button" onclick="switchMainSection('accounts')" class="text-[11px] text-blue-400 hover:text-blue-300 font-medium flex items-center gap-1">
                         <span>Quản lý tất cả</span>
                         <i data-lucide="arrow-right" class="w-3 h-3"></i>
                     </button>
                 </div>
-                <div id="quickInboxAccountChips" class="flex items-center gap-2 overflow-x-auto pb-1">
-                    <!-- Populated via JS -->
-                </div>
+                <div id="quickInboxAccountChips" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
             </div>
 
-            <!-- Batch Progress Indicator (Hiển thị ngay trong Hộp thư khi đọc nhiều mail) -->
+            <!-- Batch Progress Indicator -->
             <div id="batchProgressBox" class="hidden p-3 rounded-2xl bg-indigo-950/70 border border-indigo-500/40 shadow-lg">
                 <div class="flex items-center justify-between text-xs text-indigo-200 mb-1.5">
                     <span id="batchProgressText" class="flex items-center gap-1.5 font-medium">
@@ -535,21 +485,20 @@
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2 shrink-0">
-                        <button id="btnEditActiveMail" onclick="editActiveAccount()" disabled class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-xs font-medium text-slate-200 border border-slate-700 flex items-center gap-1.5 transition-all">
+                        <button type="button" id="btnEditActiveMail" onclick="editActiveAccount()" disabled class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-xs font-medium text-slate-200 border border-slate-700 flex items-center gap-1.5 transition-all">
                             <i data-lucide="pen-square" class="w-4 h-4 text-amber-400"></i>
                             <span>Chỉnh sửa mail</span>
                         </button>
-                        <button id="btnRefreshInbox" onclick="readEmailsForActiveAccount()" disabled class="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 disabled:opacity-40 disabled:pointer-events-none text-xs font-semibold text-white shadow-lg shadow-blue-600/25 flex items-center gap-1.5 transition-all">
+                        <button type="button" id="btnRefreshInbox" onclick="readEmailsForActiveAccount()" disabled class="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 disabled:opacity-40 disabled:pointer-events-none text-xs font-semibold text-white shadow-lg shadow-blue-600/25 flex items-center gap-1.5 transition-all">
                             <i data-lucide="refresh-cw" id="refreshIcon" class="w-4 h-4"></i>
                             <span>Đọc Hộp Thư</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- Dedicated Recovery Mail + Editable Recovery Web Row -->
+                <!-- Recovery Mail + Editable Recovery Web Row -->
                 <div id="activeRecoveryBar" class="hidden mt-4 pt-3.5 border-t border-slate-800/90">
                     <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center bg-slate-900/90 p-3 rounded-xl border border-amber-500/25">
-                        <!-- Recovery Mail / 1-time Domain -->
                         <div class="md:col-span-5 flex items-center justify-between gap-2 bg-slate-950/80 px-3 py-2 rounded-lg border border-slate-800">
                             <div class="min-w-0 flex-1">
                                 <span class="text-[10px] uppercase tracking-wider font-semibold text-amber-400 block">Mail khôi phục / Tên miền 1 lần</span>
@@ -558,18 +507,17 @@
                                     <input
                                         type="text"
                                         id="activeRecoveryMailInput"
-                                        onchange="saveActiveRecoveryFields()"
+                                        onchange="saveActiveRecoveryFields(false)"
                                         placeholder="Chưa có (nhập @mail hoặc domain)"
                                         class="bg-transparent text-xs font-mono text-amber-200 w-full focus:outline-none placeholder:text-slate-600"
                                     >
                                 </div>
                             </div>
-                            <button onclick="copyActiveRecoveryMail()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition-all" title="Copy mail khôi phục">
+                            <button type="button" onclick="copyActiveRecoveryMail()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition-all" title="Copy mail khôi phục">
                                 <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                             </button>
                         </div>
 
-                        <!-- Recovery Web Input Next To It -->
                         <div class="md:col-span-7 flex items-center gap-2 bg-slate-950/80 px-3 py-2 rounded-lg border border-slate-800">
                             <div class="min-w-0 flex-1">
                                 <span class="text-[10px] uppercase tracking-wider font-semibold text-cyan-400 block">Web của mail khôi phục (Tự ghi & lưu)</span>
@@ -579,15 +527,15 @@
                                         type="text"
                                         id="activeRecoveryWebInput"
                                         oninput="saveActiveRecoveryFields(true)"
-                                        placeholder="Ghi địa chỉ web (VD: https://tempmail.plus hoặc 1secmail.com)..."
+                                        placeholder="Ghi địa chỉ web (VD: https://fviainboxes.com)..."
                                         class="bg-transparent text-xs text-cyan-200 w-full focus:outline-none placeholder:text-slate-600"
                                     >
                                 </div>
                             </div>
-                            <button onclick="saveActiveRecoveryFields(false)" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 text-xs font-medium border border-cyan-500/30 transition-all shrink-0">
+                            <button type="button" onclick="saveActiveRecoveryFields(false)" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 text-xs font-medium border border-cyan-500/30 transition-all shrink-0">
                                 Lưu Web
                             </button>
-                            <button onclick="openActiveRecoveryWeb()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 flex items-center gap-1 transition-all shrink-0" title="Mở trang web đọc mail khôi phục">
+                            <button type="button" onclick="openActiveRecoveryWeb()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 flex items-center gap-1 transition-all shrink-0">
                                 <i data-lucide="external-link" class="w-3.5 h-3.5 text-cyan-400"></i>
                                 <span>Mở Web</span>
                             </button>
@@ -597,11 +545,11 @@
 
                 <!-- Process Log / Pipeline Status Bar -->
                 <div id="pipelineLogBox" class="hidden mt-3 px-3.5 py-2.5 rounded-xl bg-slate-900/95 border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <div class="flex items-center gap-2">
-                        <span id="pipelineSpinner" class="w-2 h-2 rounded-full bg-blue-400"></span>
-                        <span id="pipelineStatusText" class="text-slate-300 font-mono text-[11px]">Sẵn sàng đọc mail...</span>
+                    <div class="flex items-center gap-2 min-w-0 flex-1">
+                        <span id="pipelineSpinner" class="w-2 h-2 rounded-full bg-blue-400 shrink-0"></span>
+                        <span id="pipelineStatusText" class="text-slate-300 font-mono text-[11px] break-words">Sẵn sàng đọc mail...</span>
                     </div>
-                    <button onclick="autoUpdateReadingMethod()" class="text-[11px] text-indigo-400 hover:text-indigo-300 underline flex items-center gap-1">
+                    <button type="button" onclick="autoUpdateReadingMethod()" class="text-[11px] text-indigo-400 hover:text-indigo-300 underline flex items-center gap-1 shrink-0">
                         <i data-lucide="refresh-cw" class="w-3 h-3"></i>
                         Cập nhật
                     </button>
@@ -612,15 +560,15 @@
             <section class="glass-panel rounded-2xl p-4 sm:p-5 shadow-xl flex-1 flex flex-col min-h-[520px] border border-white/10">
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-800">
                     <div class="flex items-center gap-2 flex-wrap">
-                        <button id="tabSingleInboxBtn" onclick="switchRightPanelMode('single')" class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all bg-blue-600 text-white shadow-sm">
+                        <button type="button" id="tabSingleInboxBtn" onclick="switchRightPanelMode('single')" class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all bg-blue-600 text-white shadow-sm">
                             <i data-lucide="inbox" class="w-3.5 h-3.5"></i>
                             <span>Hộp Thư Chi Tiết</span>
-                            <span id="inboxCountBadge" class="px-1.5 py-0.2 text-[10px] rounded-full bg-blue-900/70 text-blue-200">0 thư</span>
+                            <span id="inboxCountBadge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-blue-900/70 text-blue-200">0 thư</span>
                         </button>
-                        <button id="tabBatchSummaryBtn" onclick="switchRightPanelMode('batch')" class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">
+                        <button type="button" id="tabBatchSummaryBtn" onclick="switchRightPanelMode('batch')" class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">
                             <i data-lucide="layers" class="w-3.5 h-3.5 text-indigo-400"></i>
                             <span>Bảng Đọc Nhiều Mail Cùng Lúc</span>
-                            <span id="batchReadCountBadge" class="px-1.5 py-0.2 text-[10px] rounded-full bg-indigo-500/20 text-indigo-300">0</span>
+                            <span id="batchReadCountBadge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-indigo-500/20 text-indigo-300">0</span>
                         </button>
                     </div>
 
@@ -628,7 +576,7 @@
                     <div id="latestOtpBanner" class="hidden items-center gap-2 px-3 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/30">
                         <span class="text-xs text-emerald-300">Mã OTP / Code mới nhất:</span>
                         <strong id="latestOtpValue" class="font-mono text-sm text-emerald-400 tracking-wider">------</strong>
-                        <button onclick="copyLatestOtp()" class="p-1 rounded hover:bg-emerald-500/20 text-emerald-300" title="Copy mã OTP">
+                        <button type="button" onclick="copyLatestOtp()" class="p-1 rounded hover:bg-emerald-500/20 text-emerald-300" title="Copy mã OTP">
                             <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                         </button>
                     </div>
@@ -636,22 +584,20 @@
 
                 <!-- MODE 1: Single Account Inbox Split Container -->
                 <div id="singleInboxViewContainer" class="grid grid-cols-1 xl:grid-cols-12 gap-4 flex-1">
-                    <!-- Message List (5 cols on xl) -->
-                    <div id="inboxListContainer" class="xl:col-span-5 flex flex-col gap-2 overflow-y-auto max-h-[500px] pr-1">
+                    <div id="inboxListContainer" class="xl:col-span-5 flex flex-col gap-2 overflow-y-auto max-h-[520px] pr-1">
                         <div class="flex flex-col items-center justify-center h-64 text-center px-4 text-slate-500">
                             <div class="w-12 h-12 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center mb-3 text-slate-600">
                                 <i data-lucide="mail" class="w-6 h-6"></i>
                             </div>
                             <p class="text-sm font-medium text-slate-400">Chưa có thư hiển thị</p>
-                            <p class="text-xs text-slate-500 mt-1">Chọn một tài khoản và nhấn <strong>"Đọc Hộp Thư"</strong> hoặc dùng tính năng <strong>"Đọc tất cả cùng lúc"</strong>.</p>
+                            <p class="text-xs text-slate-500 mt-1">Chọn một tài khoản và nhấn <strong>"Đọc Hộp Thư"</strong>.</p>
                         </div>
                     </div>
 
-                    <!-- Message Detail Viewer (7 cols on xl) -->
-                    <div id="messageViewerContainer" class="xl:col-span-7 rounded-xl bg-slate-900/90 border border-slate-800/90 p-4 flex flex-col min-h-[380px] max-h-[500px] overflow-y-auto">
+                    <div id="messageViewerContainer" class="xl:col-span-7 rounded-xl bg-slate-900/90 border border-slate-800/90 p-4 flex flex-col min-h-[380px] max-h-[520px] overflow-y-auto">
                         <div class="flex flex-col items-center justify-center flex-1 text-center text-slate-500 p-6">
                             <i data-lucide="file-text" class="w-8 h-8 text-slate-700 mb-2"></i>
-                            <p class="text-xs">Chọn một thư trong danh sách để xem toàn bộ nội dung và mã xác nhận.</p>
+                            <p class="text-xs">Chọn một thư trong danh sách để xem nội dung chi tiết và mã OTP.</p>
                         </div>
                     </div>
                 </div>
@@ -660,23 +606,21 @@
                 <div id="batchSummaryViewContainer" class="hidden flex-1 flex-col gap-3">
                     <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/90 p-3 rounded-xl border border-slate-800">
                         <div class="text-xs text-slate-300">
-                            Hiển thị kết quả đọc nhiều mail cùng lúc. Nhấn vào bất kỳ dòng nào để mở chi tiết hộp thư đó.
+                            Hiển thị kết quả đọc nhiều mail cùng lúc. Chạm vào bất kỳ dòng nào để xem hộp thư chi tiết.
                         </div>
                         <div class="flex items-center gap-2">
-                            <button onclick="copyAllBatchOtps()" class="px-3 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 text-xs font-semibold flex items-center gap-1.5 transition-all">
+                            <button type="button" onclick="copyAllBatchOtps()" class="px-3 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 text-xs font-semibold flex items-center gap-1.5 transition-all">
                                 <i data-lucide="copy-check" class="w-3.5 h-3.5"></i>
                                 <span>Copy tất cả Email|OTP</span>
                             </button>
-                            <button onclick="readBatchAccounts('all')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold flex items-center gap-1.5 transition-all">
+                            <button type="button" onclick="readBatchAccounts('all')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold flex items-center gap-1.5 transition-all">
                                 <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
                                 <span>Đọc lại tất cả</span>
                             </button>
                         </div>
                     </div>
 
-                    <div id="batchResultsListContainer" class="flex-1 overflow-y-auto max-h-[450px] space-y-2 pr-1">
-                        <!-- Populated dynamically by renderBatchSummaryView() -->
-                    </div>
+                    <div id="batchResultsListContainer" class="flex-1 overflow-y-auto max-h-[460px] space-y-2 pr-1"></div>
                 </div>
             </section>
         </div>
@@ -696,21 +640,19 @@
                         <h2 class="font-semibold text-sm sm:text-base text-white">File Đã Nhập</h2>
                         <span id="importedFilesCountBadge" class="px-2 py-0.5 text-xs rounded-full bg-slate-800 text-cyan-300 font-semibold border border-slate-700">0</span>
                     </div>
-                    <button onclick="switchMainSection('input')" class="px-3 py-1.5 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/30 text-xs font-semibold flex items-center gap-1.5 transition-all">
+                    <button type="button" onclick="switchMainSection('input')" class="px-3 py-1.5 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/30 text-xs font-semibold flex items-center gap-1.5 transition-all">
                         <i data-lucide="upload" class="w-3.5 h-3.5"></i>
                         <span>Nhập thêm file .txt</span>
                     </button>
                 </div>
 
-                <div id="importedFilesListContainer" class="flex flex-wrap gap-2">
-                    <!-- Populated via renderImportedFilesList() -->
-                </div>
+                <div id="importedFilesListContainer" class="flex flex-wrap gap-2"></div>
             </section>
 
             <!-- 3B. Danh Sách Tài Khoản Mail Đã Lưu -->
             <section class="glass-panel rounded-2xl p-4 sm:p-5 shadow-xl flex-1 flex flex-col min-h-[420px] border border-white/10">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-2 flex-wrap">
                         <div class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
                             <i data-lucide="database" class="w-4 h-4"></i>
                         </div>
@@ -720,18 +662,18 @@
                     </div>
 
                     <div class="flex items-center gap-1.5">
-                        <button onclick="openAddManualModal()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700 flex items-center gap-1 transition-all" title="Thêm hoặc chỉnh sửa chi tiết">
+                        <button type="button" onclick="openAddManualModal()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700 flex items-center gap-1 transition-all">
                             <i data-lucide="file-plus-2" class="w-3.5 h-3.5 text-blue-400"></i>
                             <span>Thêm lẻ</span>
                         </button>
-                        <button onclick="confirmClearAllMails()" class="px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-xs text-rose-300 border border-rose-500/20 flex items-center gap-1 transition-all" title="Xóa toàn bộ danh sách">
+                        <button type="button" onclick="confirmClearAllMails()" class="px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-xs text-rose-300 border border-rose-500/20 flex items-center gap-1 transition-all">
                             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                             <span>Xóa hết</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- Search & Filter Bar -->
+                <!-- Search Bar -->
                 <div class="relative mb-2.5">
                     <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
                     <input
@@ -750,28 +692,26 @@
                         <span>Chọn tất cả (<strong id="selectedCountLabel" class="text-blue-400">0</strong>)</span>
                     </label>
                     <div class="flex flex-wrap items-center gap-1.5">
-                        <button onclick="readBatchAccounts('selected')" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-semibold flex items-center gap-1 transition-all shadow-sm">
+                        <button type="button" onclick="readBatchAccounts('selected')" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-semibold flex items-center gap-1 transition-all shadow-sm">
                             <i data-lucide="check-square" class="w-3.5 h-3.5"></i>
                             <span>Đọc mail đã chọn</span>
                         </button>
-                        <button onclick="readBatchAccounts('all')" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-semibold flex items-center gap-1 transition-all shadow-sm">
+                        <button type="button" onclick="readBatchAccounts('all')" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-semibold flex items-center gap-1 transition-all shadow-sm">
                             <i data-lucide="layers" class="w-3.5 h-3.5"></i>
                             <span>Đọc tất cả cùng lúc</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- Saved Accounts Scrollable Grid Container -->
-                <div id="accountsListContainer" class="grid grid-cols-1 xl:grid-cols-2 gap-3 overflow-y-auto pr-1 max-h-[600px]">
-                    <!-- Populated via JavaScript -->
-                </div>
+                <!-- Saved Accounts Grid Container -->
+                <div id="accountsListContainer" class="grid grid-cols-1 xl:grid-cols-2 gap-3 overflow-y-auto pr-1 max-h-[600px]"></div>
             </section>
         </div>
     </main>
 
     <!-- MODAL 1: EDIT / ADD ACCOUNT MODAL -->
     <div id="editAccountModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
-        <div class="glass-panel w-full max-w-2xl rounded-2xl border border-slate-700 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+        <div class="glass-panel w-full max-w-2xl rounded-2xl border border-slate-700 shadow-2xl overflow-hidden">
             <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800 bg-slate-900/60">
                 <div class="flex items-center gap-2.5">
                     <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center">
@@ -782,7 +722,7 @@
                         <p class="text-xs text-slate-400">Cập nhật thông tin tài khoản, token hoặc mail khôi phục cho những lần dùng sau</p>
                     </div>
                 </div>
-                <button onclick="closeEditAccountModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+                <button type="button" onclick="closeEditAccountModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -790,11 +730,10 @@
             <div class="p-5 space-y-4 max-h-[80vh] overflow-y-auto">
                 <input type="hidden" id="editAccountId">
 
-                <!-- Quick Re-parse from Raw Line -->
                 <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
                     <div class="flex items-center justify-between mb-1.5">
                         <label class="text-xs font-medium text-slate-300">Chuỗi định dạng nhanh (Raw String):</label>
-                        <button onclick="syncRawToFieldsInModal()" class="text-[11px] text-blue-400 hover:text-blue-300 font-medium flex items-center gap-1">
+                        <button type="button" onclick="syncRawToFieldsInModal()" class="text-[11px] text-blue-400 hover:text-blue-300 font-medium flex items-center gap-1">
                             <i data-lucide="wand-2" class="w-3 h-3"></i>
                             Tách lại từ chuỗi này
                         </button>
@@ -807,7 +746,6 @@
                     >
                 </div>
 
-                <!-- Main Credentials Grid -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-medium text-slate-300 mb-1">Địa chỉ Email (Hotmail/Outlook) *</label>
@@ -821,7 +759,7 @@
 
                 <div>
                     <label class="block text-xs font-medium text-slate-300 mb-1">Refresh Token *</label>
-                    <textarea id="editRefreshTokenInput" rows="2" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-mono text-white focus:outline-none focus:border-blue-500" placeholder="M.C512_BAY.2.U... hoặc 0.AX..."></textarea>
+                    <textarea id="editRefreshTokenInput" rows="2" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-mono text-white focus:outline-none focus:border-blue-500" placeholder="M.C512_BAY.2.U..."></textarea>
                 </div>
 
                 <div>
@@ -829,7 +767,6 @@
                     <input type="text" id="editClientIdInput" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-mono text-white focus:outline-none focus:border-blue-500" placeholder="9e5f94bc-e8a4-4e73-b8be-63364c29d753">
                 </div>
 
-                <!-- Recovery Mail & Recovery Web Section -->
                 <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/25 space-y-2">
                     <div class="flex items-center gap-1.5 text-amber-300 text-xs font-semibold">
                         <i data-lucide="shield-check" class="w-4 h-4"></i>
@@ -838,26 +775,26 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label class="block text-[11px] text-amber-200/80 mb-1">Mail khôi phục / Tên miền mail 1 lần</label>
-                            <input type="text" id="editRecoveryMailInput" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-amber-500/30 text-xs font-mono text-amber-200 focus:outline-none focus:border-amber-400" placeholder="VD: user@1secmail.com hoặc @tempmail.plus">
+                            <input type="text" id="editRecoveryMailInput" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-amber-500/30 text-xs font-mono text-amber-200 focus:outline-none focus:border-amber-400" placeholder="VD: user@fviainboxes.com">
                         </div>
                         <div>
                             <label class="block text-[11px] text-cyan-200/80 mb-1">Web của mail khôi phục (Tự ghi)</label>
-                            <input type="text" id="editRecoveryWebInput" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-cyan-500/30 text-xs text-cyan-200 focus:outline-none focus:border-cyan-400" placeholder="VD: https://tempmail.plus">
+                            <input type="text" id="editRecoveryWebInput" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-cyan-500/30 text-xs text-cyan-200 focus:outline-none focus:border-cyan-400" placeholder="VD: https://fviainboxes.com">
                         </div>
                     </div>
                 </div>
 
                 <div>
                     <label class="block text-xs font-medium text-slate-300 mb-1">Ghi chú cá nhân (Tùy chọn)</label>
-                    <input type="text" id="editNoteInput" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-blue-500" placeholder="VD: Mail reg clone FB, đã liên kết...">
+                    <input type="text" id="editNoteInput" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-blue-500" placeholder="VD: Mail reg clone, đã xác minh...">
                 </div>
             </div>
 
             <div class="flex items-center justify-end gap-2 px-5 py-3.5 border-t border-slate-800 bg-slate-900/60">
-                <button onclick="closeEditAccountModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300">
+                <button type="button" onclick="closeEditAccountModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300">
                     Hủy
                 </button>
-                <button onclick="saveEditedAccount()" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-semibold text-white shadow-lg shadow-blue-600/25 flex items-center gap-1.5">
+                <button type="button" onclick="saveEditedAccount()" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-semibold text-white shadow-lg shadow-blue-600/25 flex items-center gap-1.5">
                     <i data-lucide="save" class="w-4 h-4"></i>
                     Lưu Thay Đổi
                 </button>
@@ -878,10 +815,10 @@
                 </div>
             </div>
             <div class="flex items-center justify-end gap-2 mt-4">
-                <button onclick="closeConfirmModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300">
+                <button type="button" onclick="closeConfirmModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300">
                     Hủy bỏ
                 </button>
-                <button id="confirmModalActionBtn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-semibold text-white">
+                <button type="button" id="confirmModalActionBtn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-semibold text-white">
                     Đồng ý xóa
                 </button>
             </div>
@@ -891,12 +828,33 @@
     <!-- Toast Notification Container -->
     <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    <script>
+        /* =========================================================
+           GLOBAL STATE & PERSISTENT LOCAL STORAGE
+        ========================================================= */
+        const STORAGE_KEYS = {
+            ACCOUNTS: 'outlookmail_pro_accounts_v3',
+            FILES: 'outlookmail_pro_files_v3',
+            SETTINGS: 'outlookmail_pro_settings_v3'
+        };
 
-        // Global Application State
+        const DEFAULT_DOMAIN_WEB_MAP = {
+            'fviainboxes.com': 'https://fviainboxes.com',
+            'tempmail.plus': 'https://tempmail.plus',
+            'mailto.plus': 'https://tempmail.plus',
+            'fexpost.com': 'https://tempmail.plus',
+            '1secmail.com': 'https://www.1secmail.com',
+            '1secmail.org': 'https://www.1secmail.com',
+            '1secmail.net': 'https://www.1secmail.com',
+            'yopmail.com': 'https://yopmail.com',
+            'generator.email': 'https://generator.email',
+            'guerrillamail.com': 'https://www.guerrillamail.com',
+            'maildrop.cc': 'https://maildrop.cc',
+            'getnada.com': 'https://inboxes.com',
+            'inboxes.com': 'https://inboxes.com',
+            'moakt.com': 'https://www.moakt.com'
+        };
+
         window.appState = {
             accounts: [],
             importedFiles: [],
@@ -906,25 +864,11 @@
             selectedAccountIds: [],
             readingStatusByAccount: {},
             errorByAccount: {},
+            methodByAccount: {},
             rightPanelMode: 'single',
             messagesByAccount: {},
             activeMessageId: null,
-            domainWebMap: {
-                'fviainboxes.com': 'https://fviainboxes.com',
-                'tempmail.plus': 'https://tempmail.plus',
-                'mailto.plus': 'https://tempmail.plus',
-                'fexpost.com': 'https://tempmail.plus',
-                '1secmail.com': 'https://www.1secmail.com',
-                '1secmail.org': 'https://www.1secmail.com',
-                '1secmail.net': 'https://www.1secmail.com',
-                'yopmail.com': 'https://yopmail.com',
-                'generator.email': 'https://generator.email',
-                'guerrillamail.com': 'https://www.guerrillamail.com',
-                'maildrop.cc': 'https://maildrop.cc',
-                'getnada.com': 'https://inboxes.com',
-                'inboxes.com': 'https://inboxes.com',
-                'moakt.com': 'https://www.moakt.com'
-            },
+            domainWebMap: { ...DEFAULT_DOMAIN_WEB_MAP },
             pendingReview: {
                 active: false,
                 sourceFileName: '',
@@ -935,21 +879,274 @@
                 showIgnored: false
             },
             readerConfig: {
-// ... existing code ... -->
+                profileVersion: 1,
+                preferredStrategyIndex: 0,
+                otpRegex: '\\b\\d{4,8}\\b',
+                antiInspectEnabled: true
+            },
+            backendOnline: false
+        };
+
+        let _pendingUploadFileName = '';
+        let _pendingConfirmCallback = null;
+        let _secretTapCount = 0;
+        let _secretTapTimer = null;
+
+        function loadStateFromStorage() {
+            try {
+                const rawAcc = localStorage.getItem(STORAGE_KEYS.ACCOUNTS);
+                if (rawAcc) {
+                    const parsed = JSON.parse(rawAcc);
+                    if (Array.isArray(parsed)) {
+                        window.appState.accounts = parsed;
+                    }
+                }
+                const rawFiles = localStorage.getItem(STORAGE_KEYS.FILES);
+                if (rawFiles) {
+                    const parsedFiles = JSON.parse(rawFiles);
+                    if (Array.isArray(parsedFiles)) {
+                        window.appState.importedFiles = parsedFiles;
+                    }
+                }
+                const rawSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+                if (rawSettings) {
+                    const s = JSON.parse(rawSettings);
+                    if (s && s.domainWebMap) {
+                        window.appState.domainWebMap = { ...DEFAULT_DOMAIN_WEB_MAP, ...s.domainWebMap };
+                    }
+                    if (s && s.readerConfig) {
+                        window.appState.readerConfig = { ...window.appState.readerConfig, ...s.readerConfig };
+                    }
+                }
+            } catch (err) {
+                console.warn('Không đọc được localStorage:', err);
+            }
+        }
+
+        function saveAllStateToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.ACCOUNTS, JSON.stringify(window.appState.accounts || []));
+                localStorage.setItem(STORAGE_KEYS.FILES, JSON.stringify(window.appState.importedFiles || []));
+                localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify({
+                    domainWebMap: window.appState.domainWebMap,
+                    readerConfig: window.appState.readerConfig
+                }));
+            } catch (err) {
+                console.warn('Không lưu được localStorage:', err);
+            }
+        }
+
+        async function checkBackendHealth() {
+            const badge = document.getElementById('syncStatusBadge');
+            try {
+                const resp = await fetch('/api/health', { cache: 'no-store' });
+                if (resp.ok) {
+                    const data = await resp.json();
+                    window.appState.backendOnline = true;
+                    if (data.profileVersion) {
+                        window.appState.readerConfig.profileVersion = data.profileVersion;
+                    }
+                    if (badge) {
+                        badge.className = 'text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center gap-1';
+                        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Máy chủ sẵn sàng';
+                    }
+                    return true;
+                }
+            } catch (e) {
+                // Backend không chạy trên cùng origin
+            }
+            window.appState.backendOnline = false;
+            if (badge) {
+                badge.className = 'text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 flex items-center gap-1';
+                badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Lưu cục bộ';
+            }
+            return false;
+        }
+
+        function refreshIcons() {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        }
+
+        /* =========================================================
+           3-SECTION LIQUID GLASS NAVIGATION
+        ========================================================= */
+        function createLiquidRipple(buttonEl, event) {
+            if (!buttonEl) return;
+            const rect = buttonEl.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const ripple = document.createElement('span');
+            ripple.className = 'liquid-ripple';
+            ripple.style.width = size + 'px';
+            ripple.style.height = size + 'px';
+
+            if (event && typeof event.clientX === 'number' && event.clientX > 0) {
+                ripple.style.left = (event.clientX - rect.left) + 'px';
+                ripple.style.top = (event.clientY - rect.top) + 'px';
+            } else {
+                ripple.style.left = (rect.width / 2) + 'px';
+                ripple.style.top = (rect.height / 2) + 'px';
+            }
+            buttonEl.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 680);
+        }
+
+        function switchMainSection(section, event) {
+            const validSections = ['input', 'inbox', 'accounts'];
+            if (!validSections.includes(section)) section = 'input';
+
+            const indexMap = { input: 0, inbox: 1, accounts: 2 };
+            const idx = indexMap[section];
+            window.appState.activeMainSection = section;
+
+            // Di chuyển viên kính lỏng kèm hiệu ứng co giãn đàn hồi
+            const pill = document.getElementById('liquidPillIndicator');
+            if (pill) {
+                pill.style.transform = `translateX(${idx * 100}%)`;
+                pill.classList.remove('liquid-morphing');
+                void pill.offsetWidth;
+                pill.classList.add('liquid-morphing');
+            }
+
+            // Cập nhật trạng thái active cho 3 nút & gợn sóng tại điểm bấm
+            const btnMap = {
+                input: document.getElementById('navBtnInput'),
+                inbox: document.getElementById('navBtnInbox'),
+                accounts: document.getElementById('navBtnAccounts')
+            };
+            Object.entries(btnMap).forEach(([key, btn]) => {
+                if (!btn) return;
+                if (key === section) {
+                    btn.classList.add('is-active');
+                    if (event) createLiquidRipple(btn, event);
+                } else {
+                    btn.classList.remove('is-active');
+                }
+            });
+
+            // Ẩn/hiện đúng 1 phần tương ứng (tách biệt chức năng hoàn toàn)
+            const sectionMap = {
+                input: document.getElementById('sectionInput'),
+                inbox: document.getElementById('sectionInbox'),
+                accounts: document.getElementById('sectionAccounts')
+            };
+            Object.entries(sectionMap).forEach(([key, el]) => {
+                if (!el) return;
+                if (key === section) {
+                    el.classList.remove('hidden');
+                    if (key !== 'input') el.classList.add('flex');
+                    el.classList.remove('liquid-section-enter');
+                    void el.offsetWidth;
+                    el.classList.add('liquid-section-enter');
+                } else {
+                    el.classList.add('hidden');
+                    el.classList.remove('flex');
+                }
+            });
+
+            if (section === 'inbox') {
+                renderQuickInboxAccountStrip();
+                refreshActiveAccountHeader();
+                renderBatchSummaryView();
+            } else if (section === 'accounts') {
+                renderImportedFilesList();
+                renderAccountsList();
+            }
+            refreshIcons();
+        }
+
+        function updateNavBadges() {
+            const accBadge = document.getElementById('navAccountsCountBadge');
+            const inboxBadge = document.getElementById('navInboxCountBadge');
+            const totalAccs = (window.appState.accounts || []).length;
+            if (accBadge) accBadge.textContent = totalAccs;
+
+            let totalMsgs = 0;
+            Object.values(window.appState.messagesByAccount || {}).forEach(list => {
+                if (Array.isArray(list)) totalMsgs += list.length;
+            });
+            if (inboxBadge) {
+                if (totalMsgs > 0) {
+                    inboxBadge.textContent = totalMsgs;
+                    inboxBadge.classList.remove('hidden');
+                } else {
+                    inboxBadge.classList.add('hidden');
+                }
+            }
+        }
+
+        /* =========================================================
+           SMART FORMAT PARSER & MIXED-FILE ANALYZER
+        ========================================================= */
+        function isUuidLike(str) {
+            if (!str) return false;
+            return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(str.trim());
+        }
+
+        function isLongRefreshToken(str) {
+            if (!str) return false;
+            const s = str.trim();
+            return s.length >= 45 || s.startsWith('M.') || s.startsWith('0.A') || s.startsWith('1.A') || s.startsWith('OAQ');
+        }
+
+        function isValidEmailFormat(str) {
+            if (!str) return false;
+            return /^[^\s@|]+@[^\s@|]+\.[^\s@|]{2,}$/i.test(str.trim());
+        }
+
+        function isMicrosoftMailDomain(emailStr) {
+            if (!emailStr) return false;
+            const domain = emailStr.trim().toLowerCase().split('@').pop() || '';
+            return (
+                domain === 'hotmail.com' ||
+                domain === 'outlook.com' ||
+                domain === 'live.com' ||
+                domain === 'msn.com' ||
+                domain.startsWith('hotmail.') ||
+                domain.startsWith('outlook.') ||
+                domain.startsWith('live.')
+            );
+        }
+
+        function stripLeadingLinePrefix(line) {
+            const s = (line || '').trim();
+            return s
+                .replace(/^(?:(?:stt|no\.?|#)\s*)?\d+\s*[\.\)\:\-\]]\s+/i, '')
+                .replace(/^[\[\(]\d+[\]\)]\s+/, '')
+                .replace(/^[-•*▪►>]\s+/, '')
+                .trim();
+        }
+
+        function guessWebForRecoveryMail(recoveryStr) {
+            if (!recoveryStr) return '';
+            const clean = recoveryStr.trim().toLowerCase();
+            let domain = clean;
+            if (clean.includes('@')) {
+                domain = clean.split('@').pop().trim();
+            } else if (clean.startsWith('@')) {
+                domain = clean.slice(1).trim();
+            }
+            if (window.appState.domainWebMap && window.appState.domainWebMap[domain]) {
+                return window.appState.domainWebMap[domain];
+            }
+            if (domain && domain.includes('.') && !domain.includes(' ')) {
+                return 'https://' + domain;
+            }
+            return '';
+        }
+
         function parseSingleMailLine(rawLine, forcedMode = 'auto') {
-            const trimmed = rawLine.trim();
+            const trimmed = (rawLine || '').trim();
             if (!trimmed) return null;
 
             const cleaned = stripLeadingLinePrefix(trimmed);
             const parts = cleaned.split('|').map(p => p.trim());
-            if (parts.length < 3) {
-                return null;
-            }
+            if (parts.length < 3) return null;
 
             const email = parts[0];
-            if (!isValidEmailFormat(email)) {
-                return null;
-            }
+            if (!isValidEmailFormat(email)) return null;
+
             let password = '';
             let refreshToken = '';
             let clientId = '';
@@ -958,7 +1155,6 @@
 
             if (forcedMode === 'format2') {
                 detectedFormat = 'Format 2';
-                password = '';
                 refreshToken = parts[1] || '';
                 clientId = parts[2] || '';
                 extraParts = parts.slice(3);
@@ -1019,51 +1215,27 @@
             };
         }
 
-        /**
-         * SMART MIXED-FILE ANALYZER & LINE CLASSIFIER
-         * Tự động tách bỏ số thứ tự đầu dòng (1. , 2) , [3] , - ...),
-         * lọc bỏ thông tin đơn hàng (ngày giờ, mã đơn, số dư, tổng tiền, đường kẻ...),
-         * nhận diện dòng Hotmail/Outlook hợp lệ và gom riêng dòng không đọc được để người dùng xử lý.
-         */
-        function isValidEmailFormat(str) {
-            if (!str) return false;
-            return /^[^\s@|]+@[^\s@|]+\.[^\s@|]{2,}$/i.test(str.trim());
-        }
-
-        function isMicrosoftMailDomain(emailStr) {
-            if (!emailStr) return false;
-            const domain = emailStr.trim().toLowerCase().split('@').pop() || '';
-            return (
-                domain === 'hotmail.com' ||
-                domain === 'outlook.com' ||
-                domain === 'live.com' ||
-                domain === 'msn.com' ||
-                domain.startsWith('hotmail.') ||
-                domain.startsWith('outlook.') ||
-                domain.startsWith('live.')
-            );
-        }
-
-        function stripLeadingLinePrefix(line) {
-            const s = (line || '').trim();
-            // Chỉ bỏ số thứ tự/ký hiệu nếu có khoảng trắng theo sau (không bao giờ cắt nhầm tên email hợp lệ)
-            return s
-                .replace(/^(?:(?:stt|no\.?|#)\s*)?\d+\s*[\.\)\:\-\]]\s+/i, '')
-                .replace(/^[\[\(]\d+[\]\)]\s+/, '')
-                .replace(/^[-•*▪►>]\s+/, '')
-                .trim();
+        function buildRawLineFromAccount(acc) {
+            const segments = [acc.email || ''];
+            if (acc.password && acc.password.trim() !== '') {
+                segments.push(acc.password.trim());
+            }
+            segments.push(acc.refreshToken || '');
+            segments.push(acc.clientId || '');
+            if (acc.recoveryMail && acc.recoveryMail.trim() !== '') {
+                segments.push(acc.recoveryMail.trim());
+            }
+            return segments.join('|');
         }
 
         function isOrderMetadataOrDecorativeLine(rawLine) {
             const s = (rawLine || '').trim();
             if (!s) return { ignored: true, reason: 'Dòng trống' };
 
-            // Đường kẻ trang trí (═══, ───, ---, ===...)
             if (/^[\s═─━=\-_~*•·+#|]+$/.test(s)) {
                 return { ignored: true, reason: 'Đường kẻ phân cách' };
             }
 
-            // Các dòng thông tin đơn hàng / lịch sử mua hàng không chứa cấu trúc mail|token|client_id
             if (!s.includes('|')) {
                 const metadataPatterns = [
                     /^lịch sử/i,
@@ -1104,7 +1276,6 @@
             const looksNumberedEntry = /^\d+\s*[\.\)\]]\s+/.test(trimmed);
 
             if (!hasPipe) {
-                // Nếu có chứa địa chỉ email (hoặc là dòng đánh số có @) mà không có dấu | thì báo không đọc được để người dùng xử lý
                 if (looksLikeEmailPresent || (looksNumberedEntry && cleaned.includes('@'))) {
                     return {
                         status: 'unreadable',
@@ -1154,7 +1325,6 @@
                 };
             }
 
-            // Kiểm tra tính hợp lệ của refresh_token và client_id
             const issues = [];
             if (!parsed.refreshToken || parsed.refreshToken.length < 18) {
                 issues.push('Thiếu hoặc sai định dạng Refresh Token (quá ngắn)');
@@ -1186,10 +1356,87 @@
             };
         }
 
-        function analyzeAndOpenReview(actionMode = 'read_all', sourceFileName = '') {
+        /* =========================================================
+           FILE UPLOAD (.TXT) & REVIEW PANEL HANDLERS
+        ========================================================= */
+        function handleTxtDragOver(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            const zone = document.getElementById('txtDropZone');
+            if (zone) zone.classList.add('border-blue-400', 'bg-blue-500/20');
+        }
+
+        function handleTxtDragLeave(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            const zone = document.getElementById('txtDropZone');
+            if (zone) zone.classList.remove('border-blue-400', 'bg-blue-500/20');
+        }
+
+        function handleTxtDrop(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            handleTxtDragLeave(event);
+            const file = event.dataTransfer && event.dataTransfer.files ? event.dataTransfer.files[0] : null;
+            if (file) {
+                processUploadedTxtFile(file, true);
+            }
+        }
+
+        function handleTxtFileUpload(event, autoReadAll) {
+            const input = event.target;
+            const file = input && input.files ? input.files[0] : null;
+            if (!file) return;
+            processUploadedTxtFile(file, !!autoReadAll);
+            input.value = '';
+        }
+
+        function processUploadedTxtFile(file, autoReadAll) {
+            _pendingUploadFileName = file.name || 'upload.txt';
+            const label = document.getElementById('uploadedFileNameLabel');
+            if (label) {
+                label.innerHTML = `Đã chọn file: <strong class="text-blue-300">${escapeHtml(file.name)}</strong> (${(file.size / 1024).toFixed(1)} KB)`;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const content = String((e.target && e.target.result) || '').trim();
+                if (!content) {
+                    showToast('File rỗng hoặc không có nội dung văn bản!', 'amber');
+                    return;
+                }
+
+                if (file.name.toLowerCase().endsWith('.json')) {
+                    try {
+                        const parsedJson = JSON.parse(content);
+                        if (Array.isArray(parsedJson.accounts)) {
+                            const lines = parsedJson.accounts.map(a => buildRawLineFromAccount(a));
+                            document.getElementById('rawMailInput').value = lines.join('\n');
+                            analyzeAndOpenReview(autoReadAll ? 'read_all' : 'save_only', file.name);
+                            return;
+                        }
+                    } catch (err) {
+                        // Tiếp tục phân tích như file text bình thường
+                    }
+                }
+
+                document.getElementById('rawMailInput').value = content;
+                analyzeAndOpenReview(autoReadAll ? 'read_all' : 'save_only', file.name);
+            };
+            reader.onerror = () => {
+                showToast('Không thể đọc file vừa chọn. Hãy thử lại!', 'rose');
+            };
+            reader.readAsText(file, 'UTF-8');
+        }
+
+        function parseAndSaveMails(actionMode) {
+            analyzeAndOpenReview(actionMode || 'read_all', _pendingUploadFileName || '');
+        }
+
+        function analyzeAndOpenReview(actionMode, sourceFileName) {
             const rawText = document.getElementById('rawMailInput').value;
             if (!rawText || !rawText.trim()) {
-                showToast('Vui lòng dán nội dung hoặc tải file .txt lên trước khi kiểm tra!', 'amber');
+                showToast('Vui lòng dán nội dung hoặc tải file .txt lên trước!', 'amber');
                 return;
             }
 
@@ -1232,13 +1479,15 @@
 
             const reviewEl = document.getElementById('parseReviewSection');
             if (reviewEl) {
-                reviewEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                setTimeout(() => {
+                    reviewEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 60);
             }
 
             if (validItems.length > 0 && unreadableItems.length === 0) {
-                showToast(`Đã nhận diện ${validItems.length} dòng mail (lọc bỏ ${ignoredLines.length} dòng thông tin phụ). Hãy kiểm tra và bấm Xác nhận!`, 'blue');
+                showToast(`Nhận diện được ${validItems.length} mail (đã lọc bỏ ${ignoredLines.length} dòng thông tin phụ). Kiểm tra và bấm Xác nhận!`, 'blue');
             } else if (unreadableItems.length > 0) {
-                showToast(`Nhận diện được ${validItems.length} mail và có ${unreadableItems.length} dòng không đọc được cần bạn xử lý!`, 'amber');
+                showToast(`Nhận diện ${validItems.length} mail và có ${unreadableItems.length} dòng không đọc được cần bạn xử lý!`, 'amber');
             } else {
                 showToast('Không tìm thấy dòng Hotmail/Outlook nào đọc được trong dữ liệu vừa nhập!', 'rose');
             }
@@ -1285,12 +1534,12 @@
                     : 'px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-400 text-xs font-medium flex items-center gap-1.5';
             }
 
-            // 1. Render Valid Items
+            // 1. Valid Items
             const validContainer = document.getElementById('reviewValidListContainer');
             if (validCount === 0) {
                 validContainer.innerHTML = `
                     <div class="p-4 rounded-xl bg-slate-900/90 border border-dashed border-amber-500/40 text-center text-xs text-amber-200/90">
-                        Chưa có dòng mail hợp lệ nào được nhận diện. Hãy kiểm tra mục <strong>Dòng không đọc được</strong> hoặc mở mục <strong>Thông tin đã lọc bỏ</strong> bên dưới để xử lý.
+                        Chưa có dòng mail hợp lệ nào được nhận diện. Hãy kiểm tra mục <strong>Dòng không đọc được</strong> hoặc bấm <strong>Xem</strong> ở mục thông tin đã lọc bỏ.
                     </div>
                 `;
             } else {
@@ -1300,9 +1549,9 @@
                         ? '<span class="px-1.5 py-0.5 rounded text-[10px] bg-blue-500/20 text-blue-300 border border-blue-500/30">Format 1</span>'
                         : '<span class="px-1.5 py-0.5 rounded text-[10px] bg-purple-500/20 text-purple-300 border border-purple-500/30">Format 2</span>';
 
-                    const domainWarn = !item.isMicrosoft
-                        ? '<span class="px-1.5 py-0.5 rounded text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30">Khác Hotmail/Outlook</span>'
-                        : '<span class="px-1.5 py-0.5 rounded text-[10px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Hotmail/Outlook</span>';
+                    const domainBadge = item.isMicrosoft
+                        ? '<span class="px-1.5 py-0.5 rounded text-[10px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Hotmail/Outlook</span>'
+                        : '<span class="px-1.5 py-0.5 rounded text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30">Khác Hotmail/Outlook</span>';
 
                     return `
                     <div class="p-3 rounded-xl border transition-all ${item.checked ? 'bg-slate-900/90 border-emerald-500/35' : 'bg-slate-950/60 border-slate-800 opacity-65'}">
@@ -1319,7 +1568,7 @@
                                         <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">#${idx + 1} (Dòng ${item.lineNumber})</span>
                                         <span class="font-mono font-semibold text-xs sm:text-sm text-white break-all">${escapeHtml(p.email)}</span>
                                         ${formatBadge}
-                                        ${domainWarn}
+                                        ${domainBadge}
                                     </div>
                                     <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-[11px] font-mono text-slate-400">
                                         ${p.password ? `<span>Pass: <strong class="text-slate-200">${escapeHtml(p.password)}</strong></span>` : ''}
@@ -1361,10 +1610,10 @@
                             </div>
 
                             <div class="flex items-center gap-1 shrink-0">
-                                <button type="button" onclick="toggleEditReviewValidItem('${item.reviewId}')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-400 text-xs" title="Sửa dòng nhận diện này">
+                                <button type="button" onclick="toggleEditReviewValidItem('${item.reviewId}')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-400" title="Sửa dòng nhận diện này">
                                     <i data-lucide="pen-square" class="w-3.5 h-3.5"></i>
                                 </button>
-                                <button type="button" onclick="moveValidToUnreadable('${item.reviewId}')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 text-xs" title="Báo nhận diện sai / Đưa xuống mục xử lý">
+                                <button type="button" onclick="moveValidToUnreadable('${item.reviewId}')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-300" title="Báo nhận diện sai / Đưa xuống mục xử lý">
                                     <i data-lucide="flag" class="w-3.5 h-3.5"></i>
                                 </button>
                             </div>
@@ -1374,7 +1623,7 @@
                 }).join('');
             }
 
-            // 2. Render Unreadable Items
+            // 2. Unreadable Items
             const unreadableBlock = document.getElementById('reviewUnreadableBlock');
             const unreadableContainer = document.getElementById('reviewUnreadableListContainer');
             if (unreadableCount > 0) {
@@ -1408,13 +1657,11 @@
                 unreadableContainer.innerHTML = '';
             }
 
-            // 3. Render Ignored Metadata Lines
+            // 3. Ignored Metadata Lines
             const ignoredBlock = document.getElementById('reviewIgnoredBlock');
             const ignoredContainer = document.getElementById('reviewIgnoredListContainer');
             const toggleText = document.getElementById('reviewIgnoredToggleText');
-            if (toggleText) {
-                toggleText.textContent = rev.showIgnored ? 'Ẩn' : 'Xem';
-            }
+            if (toggleText) toggleText.textContent = rev.showIgnored ? 'Ẩn' : 'Xem';
 
             if (rev.showIgnored && ignoredCount > 0) {
                 ignoredBlock.classList.remove('hidden');
@@ -1434,7 +1681,6 @@
                 ignoredBlock.classList.add('hidden');
             }
 
-            // Update confirm buttons disabled state & counts
             const btnSave = document.getElementById('btnConfirmSaveOnly');
             const btnRead = document.getElementById('btnConfirmReadNow');
             if (btnSave) {
@@ -1446,7 +1692,7 @@
                 btnRead.querySelector('span').textContent = `Xác nhận đúng & Đọc Mail Ngay (${checkedCount})`;
             }
 
-            lucide.createIcons();
+            refreshIcons();
         }
 
         function toggleReviewIgnoredLines() {
@@ -1457,29 +1703,25 @@
         }
 
         function toggleReviewValidItem(reviewId, checked) {
-            const rev = window.appState.pendingReview;
-            const item = rev.validItems.find(i => i.reviewId === reviewId);
+            const item = window.appState.pendingReview.validItems.find(i => i.reviewId === reviewId);
             if (!item) return;
             item.checked = checked;
             renderParseReviewPanel();
         }
 
         function toggleAllReviewValid(checked) {
-            const rev = window.appState.pendingReview;
-            rev.validItems.forEach(i => { i.checked = checked; });
+            window.appState.pendingReview.validItems.forEach(i => { i.checked = checked; });
             renderParseReviewPanel();
         }
 
         function updateReviewItemRecoveryWeb(reviewId, value) {
-            const rev = window.appState.pendingReview;
-            const item = rev.validItems.find(i => i.reviewId === reviewId);
+            const item = window.appState.pendingReview.validItems.find(i => i.reviewId === reviewId);
             if (!item) return;
             item.parsed.recoveryWeb = value.trim();
         }
 
         function toggleEditReviewValidItem(reviewId) {
-            const rev = window.appState.pendingReview;
-            const item = rev.validItems.find(i => i.reviewId === reviewId);
+            const item = window.appState.pendingReview.validItems.find(i => i.reviewId === reviewId);
             if (!item) return;
             item.isEditing = !item.isEditing;
             renderParseReviewPanel();
@@ -1490,8 +1732,8 @@
             const idx = rev.validItems.findIndex(i => i.reviewId === reviewId);
             if (idx === -1) return;
 
-            const inputEl = document.getElementById(`editValidInput_${reviewId}`);
-            const newRaw = (inputEl?.value || '').trim();
+            const inputEl = document.getElementById('editValidInput_' + reviewId);
+            const newRaw = (inputEl ? inputEl.value : '').trim();
             const forcedMode = document.getElementById('formatModeSelect').value;
             const res = evaluateSingleRawLine(newRaw, rev.validItems[idx].lineNumber, forcedMode);
 
@@ -1505,7 +1747,7 @@
                     lineNumber: res.lineNumber,
                     raw: newRaw,
                     cleaned: newRaw,
-                    reason: res.reason || 'Chuỗi sau khi sửa chưa đúng định dạng mail|...|client_id.'
+                    reason: res.reason || 'Chuỗi sau khi sửa chưa đúng định dạng.'
                 });
                 showToast('Dòng vừa sửa chưa hợp lệ, đã chuyển xuống mục Không đọc được!', 'amber');
             }
@@ -1533,27 +1775,27 @@
             const idx = rev.unreadableItems.findIndex(e => e.id === errId);
             if (idx === -1) return;
 
-            const inputEl = document.getElementById(`fixUnreadable_${errId}`);
-            const fixedText = (inputEl?.value || '').trim();
+            const inputEl = document.getElementById('fixUnreadable_' + errId);
+            const fixedText = (inputEl ? inputEl.value : '').trim();
             const forcedMode = document.getElementById('formatModeSelect').value;
             const res = evaluateSingleRawLine(fixedText, rev.unreadableItems[idx].lineNumber, forcedMode);
 
             if (res.status === 'valid') {
                 rev.unreadableItems.splice(idx, 1);
                 rev.validItems.push(res);
-                showToast(`Dòng #${res.lineNumber} đã hợp lệ và được chuyển lên danh sách xác nhận!`, 'emerald');
+                showToast(`Dòng #${res.lineNumber} đã hợp lệ và được đưa lên danh sách xác nhận!`, 'emerald');
             } else {
                 rev.unreadableItems[idx].cleaned = fixedText;
                 rev.unreadableItems[idx].raw = fixedText;
                 rev.unreadableItems[idx].reason = res.reason || 'Vẫn chưa đúng định dạng email|...|client_id.';
-                showToast(`Dòng #${res.lineNumber} vẫn chưa đọc được: ${rev.unreadableItems[idx].reason}`, 'rose');
+                showToast(`Dòng #${res.lineNumber} vẫn chưa đọc được!`, 'rose');
             }
             renderParseReviewPanel();
         }
 
         function dismissUnreadableItem(errId) {
-            const rev = window.appState.pendingReview;
-            rev.unreadableItems = rev.unreadableItems.filter(e => e.id !== errId);
+            window.appState.pendingReview.unreadableItems =
+                window.appState.pendingReview.unreadableItems.filter(e => e.id !== errId);
             renderParseReviewPanel();
         }
 
@@ -1586,7 +1828,7 @@
             renderParseReviewPanel();
         }
 
-        function confirmParsedReview(actionMode = 'read_all') {
+        function confirmParsedReview(actionMode) {
             const rev = window.appState.pendingReview;
             if (!rev || !rev.active) return;
 
@@ -1623,7 +1865,6 @@
                         updatedAt: Date.now()
                     };
                     window.appState.accounts[existingIndex] = updatedAcc;
-                    window.persistAccountToCloud(updatedAcc);
                     processedIds.push(updatedAcc.id);
                     updatedCount++;
                 } else {
@@ -1641,7 +1882,6 @@
                         updatedAt: Date.now()
                     };
                     window.appState.accounts.unshift(newAcc);
-                    window.persistAccountToCloud(newAcc);
                     processedIds.push(newAcc.id);
                     addedCount++;
                 }
@@ -1656,18 +1896,21 @@
                     importedAt: new Date().toISOString()
                 });
                 window.appState.importedFiles = existingFiles.slice(0, 30);
-                window.persistSettingsToCloud();
                 _pendingUploadFileName = '';
             }
 
-            // Đóng bảng xác nhận & dọn ô nhập
+            saveAllStateToStorage();
             cancelParseReview();
             document.getElementById('rawMailInput').value = '';
+            const label = document.getElementById('uploadedFileNameLabel');
+            if (label) label.textContent = 'Kéo thả file .txt vào đây hoặc bấm nút chọn file bên cạnh';
+
             renderImportedFilesList();
             renderAccountsList();
+            updateNavBadges();
 
             if (processedIds.length > 0) {
-                if (actionMode === 'read_all' || actionMode === true) {
+                if (actionMode === 'read_all') {
                     switchMainSection('inbox');
                     if (processedIds.length === 1) {
                         selectAccount(processedIds[0], true);
@@ -1685,49 +1928,129 @@
             showToast(`Đã xác nhận và lưu thành công (${addedCount} mới, ${updatedCount} cập nhật)!`, 'emerald');
         }
 
-        function buildRawLineFromAccount(acc) {
-// ... existing code ... -->
-                document.getElementById('rawMailInput').value = content;
-                analyzeAndOpenReview(autoReadAll ? 'read_all' : 'save_only', file.name);
-            };
-            reader.readAsText(file);
-        }
-
-        function parseAndSaveMails(actionMode = 'save_only', sourceFileName = '') {
-            analyzeAndOpenReview(actionMode, sourceFileName);
-        }
-
         function clearRawInput() {
             document.getElementById('rawMailInput').value = '';
             _pendingUploadFileName = '';
             cancelParseReview();
             const label = document.getElementById('uploadedFileNameLabel');
-            if (label) {
-                label.textContent = 'Hỗ trợ kéo thả file .txt vào đây hoặc bấm nút tải file bên cạnh';
+            if (label) label.textContent = 'Kéo thả file .txt vào đây hoặc bấm nút chọn file bên cạnh';
+        }
+
+        /* =========================================================
+           IMPORTED FILES & SAVED ACCOUNTS LIST (PHẦN 3)
+        ========================================================= */
+        function renderImportedFilesList() {
+            const container = document.getElementById('importedFilesListContainer');
+            const badge = document.getElementById('importedFilesCountBadge');
+            const filterPill = document.getElementById('activeFileFilterPill');
+            if (!container) return;
+
+            const files = window.appState.importedFiles || [];
+            const activeFilter = window.appState.activeFileFilter || 'all';
+            if (badge) badge.textContent = files.length;
+
+            if (filterPill) {
+                if (activeFilter !== 'all') {
+                    filterPill.innerHTML = `Đang lọc file: <strong>${escapeHtml(activeFilter)}</strong> <button type="button" onclick="filterByImportedFile('all')" class="ml-1 hover:text-white">✕</button>`;
+                    filterPill.classList.remove('hidden');
+                    filterPill.classList.add('inline-flex');
+                } else {
+                    filterPill.classList.add('hidden');
+                    filterPill.classList.remove('inline-flex');
+                }
             }
+
+            if (files.length === 0) {
+                container.innerHTML = `
+                    <p class="text-xs text-slate-500 py-1">Chưa có file <code>.txt</code> nào được nhập. Chuyển sang mục <strong>Nhập</strong> để tải file danh sách mail lên.</p>
+                `;
+                return;
+            }
+
+            const allChipActive = activeFilter === 'all'
+                ? 'bg-blue-600 text-white border-blue-400/50'
+                : 'bg-slate-900/90 text-slate-300 border-slate-700 hover:border-slate-500';
+
+            const chips = [
+                `<button type="button" onclick="filterByImportedFile('all')" class="px-3 py-1.5 rounded-xl border text-xs font-medium transition-all flex items-center gap-1.5 ${allChipActive}">
+                    <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                    <span>Tất cả (${(window.appState.accounts || []).length})</span>
+                </button>`
+            ];
+
+            files.forEach(f => {
+                const countInAccs = (window.appState.accounts || []).filter(a => a.sourceFile === f.name).length;
+                const isActive = activeFilter === f.name;
+                const cls = isActive
+                    ? 'bg-cyan-600/30 text-cyan-200 border-cyan-400/60'
+                    : 'bg-slate-900/90 text-slate-300 border-slate-800 hover:border-cyan-500/40';
+
+                chips.push(`
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs transition-all ${cls}">
+                        <button type="button" onclick="filterByImportedFile('${escapeJs(f.name)}')" class="flex items-center gap-1.5 font-medium">
+                            <i data-lucide="file-text" class="w-3.5 h-3.5 text-cyan-400"></i>
+                            <span class="max-w-[160px] truncate">${escapeHtml(f.name)}</span>
+                            <span class="px-1.5 py-0.5 rounded bg-slate-950/70 text-[10px] font-mono text-cyan-300">${countInAccs}</span>
+                        </button>
+                        <button type="button" onclick="readAccountsInFile('${escapeJs(f.name)}')" class="px-2 py-0.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[10px] font-semibold" title="Đọc tất cả mail trong file này">
+                            Đọc file
+                        </button>
+                        <button type="button" onclick="removeImportedFileTag('${escapeJs(f.id)}')" class="p-0.5 text-slate-400 hover:text-rose-400" title="Xóa thẻ file">
+                            ✕
+                        </button>
+                    </div>
+                `);
+            });
+
+            container.innerHTML = chips.join('');
+            refreshIcons();
+        }
+
+        function filterByImportedFile(fileName) {
+            window.appState.activeFileFilter = fileName || 'all';
+            renderImportedFilesList();
+            renderAccountsList();
+        }
+
+        function readAccountsInFile(fileName) {
+            const ids = (window.appState.accounts || [])
+                .filter(a => a.sourceFile === fileName)
+                .map(a => a.id);
+            if (ids.length === 0) {
+                showToast('Không còn tài khoản nào thuộc file này!', 'amber');
+                return;
+            }
+            window.appState.selectedAccountIds = [...ids];
+            selectAccount(ids[0], false);
+            switchMainSection('inbox');
+            readBatchAccounts('custom', ids);
+        }
+
+        function removeImportedFileTag(fileId) {
+            const target = (window.appState.importedFiles || []).find(f => f.id === fileId);
+            window.appState.importedFiles = (window.appState.importedFiles || []).filter(f => f.id !== fileId);
+            if (target && window.appState.activeFileFilter === target.name) {
+                window.appState.activeFileFilter = 'all';
+            }
+            saveAllStateToStorage();
+            renderImportedFilesList();
+            renderAccountsList();
         }
 
         function toggleAccountSelection(accountId, checked) {
             const set = new Set(window.appState.selectedAccountIds || []);
-            if (checked) {
-                set.add(accountId);
-            } else {
-                set.delete(accountId);
-            }
+            if (checked) set.add(accountId);
+            else set.delete(accountId);
             window.appState.selectedAccountIds = Array.from(set);
             updateSelectionCountersUI();
         }
 
         function toggleSelectAllAccounts(checked) {
-            const activeFileFilter = window.appState.activeFileFilter || 'all';
-            const visibleAccounts = (window.appState.accounts || []).filter(acc =>
-                activeFileFilter === 'all' || acc.sourceFile === activeFileFilter
+            const activeFilter = window.appState.activeFileFilter || 'all';
+            const visible = (window.appState.accounts || []).filter(
+                acc => activeFilter === 'all' || acc.sourceFile === activeFilter
             );
-            if (checked) {
-                window.appState.selectedAccountIds = visibleAccounts.map(a => a.id);
-            } else {
-                window.appState.selectedAccountIds = [];
-            }
+            window.appState.selectedAccountIds = checked ? visible.map(a => a.id) : [];
             renderAccountsList();
         }
 
@@ -1736,12 +2059,1256 @@
             const selectAllCb = document.getElementById('selectAllCheckbox');
             const total = (window.appState.accounts || []).length;
             const selectedCount = (window.appState.selectedAccountIds || []).length;
-
             if (selectedCountEl) selectedCountEl.textContent = selectedCount;
-            if (selectAllCb) {
-                selectAllCb.checked = total > 0 && selectedCount === total;
-            }
+            if (selectAllCb) selectAllCb.checked = total > 0 && selectedCount === total;
         }
 
         function renderAccountsList() {
-// ... existing code ... -->
+            const container = document.getElementById('accountsListContainer');
+            const badge = document.getElementById('savedCountBadge');
+            const query = (document.getElementById('searchAccountInput')?.value || '').trim().toLowerCase();
+            const activeFileFilter = window.appState.activeFileFilter || 'all';
+
+            const allAccounts = window.appState.accounts || [];
+            if (badge) badge.textContent = allAccounts.length;
+            updateSelectionCountersUI();
+            updateNavBadges();
+            renderQuickInboxAccountStrip();
+            renderBatchSummaryView();
+
+            if (!container) return;
+
+            const filtered = allAccounts.filter(acc => {
+                if (activeFileFilter !== 'all' && acc.sourceFile !== activeFileFilter) return false;
+                if (!query) return true;
+                return (
+                    (acc.email && acc.email.toLowerCase().includes(query)) ||
+                    (acc.recoveryMail && acc.recoveryMail.toLowerCase().includes(query)) ||
+                    (acc.recoveryWeb && acc.recoveryWeb.toLowerCase().includes(query)) ||
+                    (acc.sourceFile && acc.sourceFile.toLowerCase().includes(query)) ||
+                    (acc.note && acc.note.toLowerCase().includes(query))
+                );
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="xl:col-span-2 flex flex-col items-center justify-center py-12 text-center px-4 border border-dashed border-slate-800 rounded-2xl">
+                        <i data-lucide="inbox" class="w-8 h-8 text-slate-600 mb-2"></i>
+                        <p class="text-xs font-medium text-slate-400">Chưa có tài khoản mail nào trong danh sách</p>
+                        <p class="text-[11px] text-slate-500 mt-1">Hãy chuyển sang mục <strong>Nhập</strong> để dán chuỗi mail hoặc tải file <code>.txt</code>.</p>
+                    </div>
+                `;
+                refreshIcons();
+                return;
+            }
+
+            const selectedSet = new Set(window.appState.selectedAccountIds || []);
+
+            container.innerHTML = filtered.map(acc => {
+                const isSelected = acc.id === window.appState.activeAccountId;
+                const isChecked = selectedSet.has(acc.id);
+                const formatBadgeClass = acc.password
+                    ? 'bg-blue-500/15 text-blue-300 border-blue-500/30'
+                    : 'bg-purple-500/15 text-purple-300 border-purple-500/30';
+                const formatLabel = acc.password ? 'Format 1' : 'Format 2';
+
+                const readState = window.appState.readingStatusByAccount[acc.id];
+                const accError = window.appState.errorByAccount[acc.id];
+                const accMessages = window.appState.messagesByAccount[acc.id] || [];
+                const latestMsg = accMessages[0];
+                const latestOtp = accMessages.find(m => m.otp)?.otp;
+
+                let statusBannerHtml = '';
+                if (readState === 'loading') {
+                    statusBannerHtml = `
+                        <div class="mt-2 px-2.5 py-1.5 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center gap-2 text-[11px] text-blue-300">
+                            <span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span>
+                            <span>Đang kết nối máy chủ đọc hộp thư...</span>
+                        </div>
+                    `;
+                } else if (readState === 'error' && accError) {
+                    statusBannerHtml = `
+                        <div class="mt-2 px-2.5 py-1.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-[11px] text-rose-300 truncate" title="${escapeHtml(accError)}">
+                            Lỗi: ${escapeHtml(accError)}
+                        </div>
+                    `;
+                } else if (accMessages.length > 0) {
+                    statusBannerHtml = `
+                        <div onclick="selectAccount('${acc.id}', false); switchMainSection('inbox'); switchRightPanelMode('single');" class="cursor-pointer mt-2 px-2.5 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                            <div class="min-w-0 flex-1 truncate text-slate-300">
+                                <span class="text-emerald-400 font-semibold">${accMessages.length} thư:</span> ${escapeHtml(latestMsg ? latestMsg.subject : '')}
+                            </div>
+                            ${latestOtp ? `
+                            <button type="button" onclick="event.stopPropagation(); copyText('${escapeJs(latestOtp)}', 'Đã copy OTP ${escapeJs(latestOtp)}')" class="px-2 py-0.5 rounded bg-emerald-500/25 hover:bg-emerald-500/40 text-emerald-200 font-mono font-bold shrink-0 flex items-center gap-1">
+                                <span>OTP: ${escapeHtml(latestOtp)}</span>
+                                <i data-lucide="copy" class="w-3 h-3"></i>
+                            </button>
+                            ` : ''}
+                        </div>
+                    `;
+                }
+
+                return `
+                <div class="rounded-xl p-3.5 transition-all border ${isSelected ? 'bg-blue-950/35 border-blue-500/70 shadow-lg shadow-blue-500/10' : 'bg-slate-900/80 border-slate-800 hover:border-slate-700'}">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-start gap-2.5 min-w-0 flex-1">
+                            <input
+                                type="checkbox"
+                                ${isChecked ? 'checked' : ''}
+                                onchange="toggleAccountSelection('${acc.id}', this.checked)"
+                                class="mt-1 w-4 h-4 accent-blue-600 rounded cursor-pointer shrink-0"
+                            >
+                            <div onclick="selectAccount('${acc.id}', false); switchMainSection('inbox');" class="cursor-pointer min-w-0 flex-1">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="font-mono font-semibold text-xs sm:text-sm text-white truncate">${escapeHtml(acc.email)}</span>
+                                    <span class="text-[10px] px-1.5 py-0.5 rounded border font-medium ${formatBadgeClass}">${formatLabel}</span>
+                                    ${acc.sourceFile ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/25 truncate max-w-[120px]">${escapeHtml(acc.sourceFile)}</span>` : ''}
+                                </div>
+                                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-[11px] text-slate-400 font-mono">
+                                    ${acc.password ? `<span>Pass: <strong class="text-slate-300">${escapeHtml(acc.password)}</strong></span>` : ''}
+                                    <span>Client: <span class="text-slate-300">${escapeHtml((acc.clientId || '').slice(0, 13))}...</span></span>
+                                    ${acc.note ? `<span class="font-sans text-emerald-400">• ${escapeHtml(acc.note)}</span>` : ''}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" onclick="selectAccount('${acc.id}', true); switchMainSection('inbox');" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-semibold flex items-center gap-1 transition-all shadow-sm" title="Đọc mail này ngay">
+                                <i data-lucide="mail-open" class="w-3.5 h-3.5"></i>
+                                <span>Đọc</span>
+                            </button>
+                            <button type="button" onclick="copyFullAccountLine('${acc.id}')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-all" title="Copy chuỗi mail">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button type="button" onclick="openEditModalById('${acc.id}')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-400 hover:text-amber-300 transition-all" title="Chỉnh sửa mail">
+                                <i data-lucide="pen-square" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button type="button" onclick="confirmDeleteAccount('${acc.id}')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 transition-all" title="Xóa mail">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    ${statusBannerHtml}
+
+                    <!-- Dòng Mail khôi phục & Ô ghi Web khôi phục ngay bên cạnh -->
+                    <div class="mt-2.5 pt-2.5 border-t border-slate-800/90 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+                        <div class="sm:col-span-6 flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-950/90 border ${acc.recoveryMail ? 'border-amber-500/30' : 'border-slate-800/80'}">
+                            <div class="min-w-0 flex-1 flex items-center gap-1.5">
+                                <i data-lucide="corner-down-right" class="w-3.5 h-3.5 ${acc.recoveryMail ? 'text-amber-400' : 'text-slate-600'} shrink-0"></i>
+                                <div class="min-w-0 flex-1">
+                                    <span class="text-[9px] uppercase tracking-wider text-amber-400/90 font-semibold block leading-none">Mail khôi phục:</span>
+                                    <input
+                                        type="text"
+                                        value="${escapeHtml(acc.recoveryMail || '')}"
+                                        placeholder="Thêm @mail khôi phục..."
+                                        onchange="updateInlineRecovery('${acc.id}', 'recoveryMail', this.value)"
+                                        class="bg-transparent text-[11px] font-mono text-amber-200 w-full focus:outline-none placeholder:text-slate-600 mt-0.5"
+                                    >
+                                </div>
+                            </div>
+                            ${acc.recoveryMail ? `
+                            <button type="button" onclick="copyText('${escapeJs(acc.recoveryMail)}', 'Đã copy mail khôi phục')" class="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-white shrink-0" title="Copy mail khôi phục">
+                                <i data-lucide="copy" class="w-3 h-3"></i>
+                            </button>
+                            ` : ''}
+                        </div>
+
+                        <div class="sm:col-span-6 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-950/90 border ${acc.recoveryWeb ? 'border-cyan-500/30' : 'border-slate-800/80'}">
+                            <div class="min-w-0 flex-1">
+                                <span class="text-[9px] uppercase tracking-wider text-cyan-400/90 font-semibold block leading-none">Web mail khôi phục:</span>
+                                <input
+                                    type="text"
+                                    value="${escapeHtml(acc.recoveryWeb || '')}"
+                                    placeholder="Ghi web (VD: fviainboxes.com)..."
+                                    onchange="updateInlineRecovery('${acc.id}', 'recoveryWeb', this.value)"
+                                    class="bg-transparent text-[11px] text-cyan-200 w-full focus:outline-none placeholder:text-slate-600 mt-0.5"
+                                >
+                            </div>
+                            <button type="button" onclick="openRecoveryWebUrl('${acc.id}')" class="p-1 rounded bg-cyan-500/15 hover:bg-cyan-500/30 text-cyan-300 shrink-0" title="Mở web mail khôi phục">
+                                <i data-lucide="external-link" class="w-3 h-3"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+
+            refreshIcons();
+        }
+
+        function renderQuickInboxAccountStrip() {
+            const strip = document.getElementById('quickInboxAccountStrip');
+            const chipsEl = document.getElementById('quickInboxAccountChips');
+            if (!strip || !chipsEl) return;
+
+            const accounts = window.appState.accounts || [];
+            if (accounts.length === 0) {
+                strip.classList.add('hidden');
+                return;
+            }
+            strip.classList.remove('hidden');
+
+            chipsEl.innerHTML = accounts.map(acc => {
+                const isActive = acc.id === window.appState.activeAccountId;
+                const count = (window.appState.messagesByAccount[acc.id] || []).length;
+                const cls = isActive
+                    ? 'bg-blue-600 text-white border-blue-400/60 shadow-sm'
+                    : 'bg-slate-900/90 text-slate-300 border-slate-700 hover:border-blue-500/50';
+                return `
+                    <button type="button" onclick="selectAccount('${acc.id}', false)" class="px-3 py-1.5 rounded-xl border text-xs font-mono shrink-0 flex items-center gap-1.5 transition-all ${cls}">
+                        <span class="max-w-[180px] truncate">${escapeHtml(acc.email)}</span>
+                        ${count > 0 ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] bg-black/25">${count}</span>` : ''}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function updateInlineRecovery(accountId, field, value) {
+            const acc = window.appState.accounts.find(a => a.id === accountId);
+            if (!acc) return;
+
+            acc[field] = value.trim();
+            if (field === 'recoveryMail' && acc.recoveryMail && !acc.recoveryWeb) {
+                acc.recoveryWeb = guessWebForRecoveryMail(acc.recoveryMail);
+            }
+            if (field === 'recoveryWeb' && acc.recoveryWeb && acc.recoveryMail) {
+                const domain = acc.recoveryMail.includes('@')
+                    ? acc.recoveryMail.split('@').pop().trim().toLowerCase()
+                    : acc.recoveryMail.replace(/^@/, '').trim().toLowerCase();
+                if (domain) {
+                    window.appState.domainWebMap[domain] = acc.recoveryWeb;
+                }
+            }
+
+            acc.updatedAt = Date.now();
+            saveAllStateToStorage();
+            renderAccountsList();
+            if (window.appState.activeAccountId === accountId) {
+                refreshActiveAccountHeader();
+            }
+            showToast('Đã lưu thông tin khôi phục!', 'emerald');
+        }
+
+        function openRecoveryWebUrl(accountId) {
+            const acc = window.appState.accounts.find(a => a.id === accountId);
+            if (!acc) return;
+            let url = (acc.recoveryWeb || '').trim();
+            if (!url && acc.recoveryMail) {
+                url = guessWebForRecoveryMail(acc.recoveryMail);
+            }
+            if (!url) {
+                showToast('Hãy ghi địa chỉ web của mail khôi phục vào ô bên cạnh trước!', 'amber');
+                return;
+            }
+            if (!/^https?:\/\//i.test(url)) {
+                url = 'https://' + url;
+            }
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        function selectAccount(accountId, triggerRead) {
+            const acc = window.appState.accounts.find(a => a.id === accountId);
+            if (!acc) return;
+
+            window.appState.activeAccountId = accountId;
+            refreshActiveAccountHeader();
+            renderQuickInboxAccountStrip();
+            renderAccountsList();
+
+            const cachedMessages = window.appState.messagesByAccount[accountId] || [];
+            renderInboxMessages(cachedMessages);
+
+            if (triggerRead) {
+                readEmailsForActiveAccount();
+            }
+        }
+
+        function refreshActiveAccountHeader() {
+            const acc = window.appState.accounts.find(a => a.id === window.appState.activeAccountId);
+            const titleEl = document.getElementById('activeEmailTitle');
+            const badgeEl = document.getElementById('activeFormatBadge');
+            const subInfoEl = document.getElementById('activeSubInfo');
+            const recoveryBar = document.getElementById('activeRecoveryBar');
+            const btnEdit = document.getElementById('btnEditActiveMail');
+            const btnRefresh = document.getElementById('btnRefreshInbox');
+
+            if (!acc) {
+                titleEl.textContent = 'Chưa chọn tài khoản';
+                badgeEl.classList.add('hidden');
+                subInfoEl.textContent = 'Hãy chọn một mail ở mục Tài khoản / File hoặc nhập mới ở mục Nhập để bắt đầu đọc hộp thư.';
+                recoveryBar.classList.add('hidden');
+                btnEdit.disabled = true;
+                btnRefresh.disabled = true;
+                return;
+            }
+
+            titleEl.textContent = acc.email;
+            badgeEl.textContent = acc.password ? 'Format 1 (Có Pass)' : 'Format 2 (Token)';
+            badgeEl.classList.remove('hidden');
+            subInfoEl.innerHTML = `Client ID: <code class="text-slate-300 font-mono">${escapeHtml(acc.clientId || 'N/A')}</code> • Token: <code class="text-slate-300 font-mono">${escapeHtml((acc.refreshToken || '').slice(0, 18))}...</code>`;
+
+            recoveryBar.classList.remove('hidden');
+            document.getElementById('activeRecoveryMailInput').value = acc.recoveryMail || '';
+            document.getElementById('activeRecoveryWebInput').value = acc.recoveryWeb || '';
+
+            btnEdit.disabled = false;
+            btnRefresh.disabled = false;
+        }
+
+        function saveActiveRecoveryFields(silent) {
+            const acc = window.appState.accounts.find(a => a.id === window.appState.activeAccountId);
+            if (!acc) return;
+
+            const recMail = document.getElementById('activeRecoveryMailInput').value.trim();
+            const recWeb = document.getElementById('activeRecoveryWebInput').value.trim();
+
+            acc.recoveryMail = recMail;
+            acc.recoveryWeb = recWeb || guessWebForRecoveryMail(recMail);
+            if (!silent) {
+                document.getElementById('activeRecoveryWebInput').value = acc.recoveryWeb;
+            }
+
+            if (acc.recoveryMail && acc.recoveryWeb) {
+                const domain = acc.recoveryMail.includes('@')
+                    ? acc.recoveryMail.split('@').pop().trim().toLowerCase()
+                    : acc.recoveryMail.replace(/^@/, '').trim().toLowerCase();
+                if (domain) {
+                    window.appState.domainWebMap[domain] = acc.recoveryWeb;
+                }
+            }
+
+            acc.updatedAt = Date.now();
+            saveAllStateToStorage();
+            renderAccountsList();
+            if (!silent) showToast('Đã lưu Mail khôi phục & Web khôi phục!', 'emerald');
+        }
+
+        function copyActiveRecoveryMail() {
+            const val = document.getElementById('activeRecoveryMailInput').value.trim();
+            if (!val) {
+                showToast('Chưa có mail khôi phục để copy!', 'amber');
+                return;
+            }
+            copyText(val, 'Đã copy mail khôi phục!');
+        }
+
+        function openActiveRecoveryWeb() {
+            if (!window.appState.activeAccountId) return;
+            saveActiveRecoveryFields(true);
+            openRecoveryWebUrl(window.appState.activeAccountId);
+        }
+
+        function setPipelineStatus(text, status) {
+            const box = document.getElementById('pipelineLogBox');
+            const spinner = document.getElementById('pipelineSpinner');
+            const label = document.getElementById('pipelineStatusText');
+            if (!box || !spinner || !label) return;
+
+            box.classList.remove('hidden');
+            label.textContent = text;
+            if (status === 'loading') {
+                spinner.className = 'w-2.5 h-2.5 rounded-full bg-blue-400 animate-ping shrink-0';
+            } else if (status === 'success') {
+                spinner.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0';
+            } else if (status === 'error') {
+                spinner.className = 'w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0';
+            } else {
+                spinner.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0';
+            }
+        }
+
+        /* =========================================================
+           REAL HOTMAIL / OUTLOOK READING ENGINE (CONNECTED TO server.py)
+        ========================================================= */
+        function extractOtpFromText(text) {
+            if (!text) return null;
+            const plain = String(text).replace(/<[^>]+>/g, ' ');
+            try {
+                const regex = new RegExp(window.appState.readerConfig.otpRegex || '\\b\\d{4,8}\\b', 'g');
+                const matches = plain.match(regex);
+                if (matches && matches.length > 0) {
+                    const filtered = matches.filter(m => !['2023', '2024', '2025', '2026', '2027', '1000'].includes(m));
+                    return filtered[0] || matches[0];
+                }
+            } catch (e) {
+                const fb = plain.match(/\b\d{6}\b/);
+                return fb ? fb[0] : null;
+            }
+            return null;
+        }
+
+        function normalizeEmailObject(raw, idx) {
+            const subject = raw.subject || '(Không có tiêu đề)';
+            const senderName = raw.senderName || raw.senderAddress || 'Hệ thống';
+            const senderAddress = raw.senderAddress || '';
+            const dateStr = raw.dateStr || new Date().toISOString();
+            const bodyHtml = raw.bodyHtml || '<p>(Không có nội dung)</p>';
+            const preview = raw.preview || bodyHtml.replace(/<[^>]+>/g, ' ').slice(0, 140);
+            const folder = raw.folder || 'Inbox';
+            const otp = extractOtpFromText(subject + ' ' + preview + ' ' + bodyHtml);
+
+            return {
+                id: raw.id || ('msg_' + idx + '_' + Date.now()),
+                subject,
+                senderName,
+                senderAddress,
+                dateStr,
+                bodyHtml,
+                preview,
+                folder,
+                otp
+            };
+        }
+
+        async function fetchMessagesForSingleAccount(acc) {
+            window.appState.readingStatusByAccount[acc.id] = 'loading';
+            delete window.appState.errorByAccount[acc.id];
+
+            try {
+                const resp = await fetch('/api/read-mail', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: acc.email,
+                        refreshToken: acc.refreshToken,
+                        clientId: acc.clientId,
+                        preferredStrategyIndex: window.appState.readerConfig.preferredStrategyIndex || 0
+                    })
+                });
+
+                const contentType = resp.headers.get('content-type') || '';
+                if (!contentType.includes('application/json')) {
+                    throw new Error('Không tìm thấy máy chủ đọc mail (server.py). Hãy chạy web qua link Render hoặc lệnh "python server.py" thay vì mở file HTML tĩnh.');
+                }
+
+                const data = await resp.json();
+                if (!resp.ok || !data.ok) {
+                    throw new Error(data.error || `Lỗi máy chủ HTTP ${resp.status}`);
+                }
+
+                const normalized = (Array.isArray(data.messages) ? data.messages : []).map((m, i) => normalizeEmailObject(m, i));
+                window.appState.messagesByAccount[acc.id] = normalized;
+                window.appState.readingStatusByAccount[acc.id] = 'success';
+                window.appState.methodByAccount[acc.id] = data.method || 'Auto OAuth2/IMAP';
+                return { ok: true, messages: normalized, method: data.method || 'Auto OAuth2/IMAP' };
+            } catch (err) {
+                const msg = err && err.message ? err.message : 'Không thể kết nối tới máy chủ đọc mail.';
+                window.appState.readingStatusByAccount[acc.id] = 'error';
+                window.appState.errorByAccount[acc.id] = msg;
+                return { ok: false, error: msg, messages: [] };
+            }
+        }
+
+        async function autoUpdateReadingMethod() {
+            const icon = document.getElementById('autoUpdateMethodIcon');
+            if (icon) icon.classList.add('animate-spin');
+
+            setPipelineStatus('Đang tự động cập nhật phương thức đọc mail Outlook mới nhất...', 'loading');
+            showToast('Đang tự động cập nhật phương thức đọc mail...', 'blue');
+
+            try {
+                const resp = await fetch('/api/update-method', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: '{}'
+                });
+                const contentType = resp.headers.get('content-type') || '';
+                if (resp.ok && contentType.includes('application/json')) {
+                    const data = await resp.json();
+                    window.appState.readerConfig.preferredStrategyIndex = data.preferredStrategyIndex || 0;
+                    window.appState.readerConfig.profileVersion = data.profileVersion || (window.appState.readerConfig.profileVersion + 1);
+                    saveAllStateToStorage();
+                    setPipelineStatus(`Đã cập nhật luồng đọc ưu tiên v${window.appState.readerConfig.profileVersion}.0: ${data.strategyName}`, 'success');
+                    showToast(`Đã cập nhật phương thức đọc (v${window.appState.readerConfig.profileVersion}.0)!`, 'emerald');
+                } else {
+                    window.appState.readerConfig.preferredStrategyIndex = ((window.appState.readerConfig.preferredStrategyIndex || 0) + 1) % 6;
+                    window.appState.readerConfig.profileVersion = (window.appState.readerConfig.profileVersion || 1) + 1;
+                    saveAllStateToStorage();
+                    setPipelineStatus(`Đã chuyển đổi luồng đọc dự phòng v${window.appState.readerConfig.profileVersion}.0`, 'warn');
+                    showToast('Đã cập nhật cấu hình đọc tự động!', 'emerald');
+                }
+            } catch (e) {
+                window.appState.readerConfig.preferredStrategyIndex = ((window.appState.readerConfig.preferredStrategyIndex || 0) + 1) % 6;
+                saveAllStateToStorage();
+                setPipelineStatus('Không kết nối được server.py — hãy mở web trên Render để đọc mail thật.', 'warn');
+                showToast('Chưa kết nối được máy chủ server.py!', 'amber');
+            } finally {
+                if (icon) icon.classList.remove('animate-spin');
+            }
+
+            if (window.appState.activeMainSection === 'inbox') {
+                if (window.appState.rightPanelMode === 'batch' && window.appState.accounts.length > 0) {
+                    readBatchAccounts('all');
+                } else if (window.appState.activeAccountId) {
+                    readEmailsForActiveAccount();
+                }
+            }
+        }
+
+        async function readEmailsForActiveAccount() {
+            const acc = window.appState.accounts.find(a => a.id === window.appState.activeAccountId);
+            if (!acc) return;
+
+            switchRightPanelMode('single');
+            const refreshIcon = document.getElementById('refreshIcon');
+            if (refreshIcon) refreshIcon.classList.add('animate-spin');
+
+            setPipelineStatus(`Đang kết nối & tự chọn phương thức đọc thật cho ${acc.email}...`, 'loading');
+            renderAccountsList();
+
+            const result = await fetchMessagesForSingleAccount(acc);
+            if (refreshIcon) refreshIcon.classList.remove('animate-spin');
+
+            if (result.ok) {
+                renderInboxMessages(result.messages);
+                renderAccountsList();
+                setPipelineStatus(`Đọc thành công ${result.messages.length} thư cho ${acc.email} qua ${result.method}.`, 'success');
+                showToast(`Đã tải ${result.messages.length} thư cho ${acc.email}`, 'emerald');
+            } else {
+                renderInboxMessages([], result.error);
+                renderAccountsList();
+                setPipelineStatus(`Lỗi đọc ${acc.email}: ${result.error}`, 'error');
+                showToast(`Không đọc được ${acc.email}: ${result.error}`, 'rose');
+            }
+        }
+
+        async function readBatchAccounts(mode, customIds) {
+            const allAccs = window.appState.accounts || [];
+            if (allAccs.length === 0) {
+                showToast('Chưa có mail nào trong danh sách để đọc!', 'amber');
+                return;
+            }
+
+            let targetAccounts = [];
+            if (mode === 'custom' && Array.isArray(customIds)) {
+                const idSet = new Set(customIds);
+                targetAccounts = allAccs.filter(a => idSet.has(a.id));
+            } else if (mode === 'selected') {
+                const idSet = new Set(window.appState.selectedAccountIds || []);
+                targetAccounts = allAccs.filter(a => idSet.has(a.id));
+                if (targetAccounts.length === 0) {
+                    showToast('Hãy tích chọn ít nhất 1 tài khoản hoặc bấm "Đọc tất cả cùng lúc"!', 'amber');
+                    return;
+                }
+            } else {
+                targetAccounts = [...allAccs];
+            }
+
+            switchMainSection('inbox');
+            switchRightPanelMode('batch');
+
+            const progressBox = document.getElementById('batchProgressBox');
+            const progressText = document.getElementById('batchProgressText');
+            const progressPercent = document.getElementById('batchProgressPercent');
+            const progressBar = document.getElementById('batchProgressBar');
+
+            progressBox.classList.remove('hidden');
+            let completed = 0;
+            let successCount = 0;
+            const total = targetAccounts.length;
+
+            const updateBatchUI = () => {
+                const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+                progressPercent.textContent = `${completed}/${total}`;
+                progressBar.style.width = `${pct}%`;
+                progressText.innerHTML = completed < total
+                    ? `<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin text-indigo-400"></i> Đang đọc đồng loạt ${total} mail...`
+                    : `<i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400"></i> Hoàn tất: ${successCount}/${total} mail đọc thành công!`;
+                renderAccountsList();
+                refreshIcons();
+            };
+
+            targetAccounts.forEach(a => {
+                window.appState.readingStatusByAccount[a.id] = 'loading';
+            });
+            updateBatchUI();
+
+            const concurrencyLimit = 4;
+            let currentIndex = 0;
+
+            async function worker() {
+                while (currentIndex < targetAccounts.length) {
+                    const acc = targetAccounts[currentIndex++];
+                    const res = await fetchMessagesForSingleAccount(acc);
+                    if (res.ok) successCount++;
+                    completed++;
+                    updateBatchUI();
+                }
+            }
+
+            const workers = Array.from({ length: Math.min(concurrencyLimit, targetAccounts.length) }, () => worker());
+            await Promise.all(workers);
+
+            if (window.appState.activeAccountId) {
+                const activeMsgs = window.appState.messagesByAccount[window.appState.activeAccountId] || [];
+                const activeErr = window.appState.errorByAccount[window.appState.activeAccountId] || '';
+                renderInboxMessages(activeMsgs, activeErr);
+            }
+
+            showToast(`Đã đọc xong ${total} mail (${successCount} thành công)!`, successCount > 0 ? 'emerald' : 'amber');
+            setTimeout(() => {
+                progressBox.classList.add('hidden');
+            }, 4000);
+        }
+
+        /* =========================================================
+           INBOX RENDERER (PHẦN 2)
+        ========================================================= */
+        function switchRightPanelMode(mode) {
+            window.appState.rightPanelMode = mode;
+            const singleContainer = document.getElementById('singleInboxViewContainer');
+            const batchContainer = document.getElementById('batchSummaryViewContainer');
+            const btnSingle = document.getElementById('tabSingleInboxBtn');
+            const btnBatch = document.getElementById('tabBatchSummaryBtn');
+
+            if (mode === 'batch') {
+                singleContainer.classList.add('hidden');
+                batchContainer.classList.remove('hidden');
+                batchContainer.classList.add('flex');
+                btnBatch.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all bg-indigo-600 text-white shadow-sm';
+                btnSingle.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700';
+                renderBatchSummaryView();
+            } else {
+                batchContainer.classList.add('hidden');
+                batchContainer.classList.remove('flex');
+                singleContainer.classList.remove('hidden');
+                btnSingle.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all bg-blue-600 text-white shadow-sm';
+                btnBatch.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700';
+            }
+            refreshIcons();
+        }
+
+        function renderBatchSummaryView() {
+            const container = document.getElementById('batchResultsListContainer');
+            const badge = document.getElementById('batchReadCountBadge');
+            if (!container) return;
+
+            const allAccounts = window.appState.accounts || [];
+            const readCount = allAccounts.filter(a => window.appState.readingStatusByAccount[a.id] === 'success').length;
+            if (badge) badge.textContent = `${readCount}/${allAccounts.length}`;
+
+            if (allAccounts.length === 0) {
+                container.innerHTML = `
+                    <div class="flex flex-col items-center justify-center py-14 text-center text-slate-500">
+                        <i data-lucide="layers" class="w-8 h-8 text-slate-700 mb-2"></i>
+                        <p class="text-xs">Chưa có tài khoản nào. Chuyển sang mục <strong>Nhập</strong> để tải file .txt hoặc dán danh sách mail.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = allAccounts.map((acc, idx) => {
+                const status = window.appState.readingStatusByAccount[acc.id] || 'idle';
+                const errMsg = window.appState.errorByAccount[acc.id] || '';
+                const msgs = window.appState.messagesByAccount[acc.id] || [];
+                const latestMsg = msgs[0];
+                const otp = msgs.find(m => m.otp)?.otp;
+
+                let statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-400">Chưa đọc</span>`;
+                if (status === 'loading') {
+                    statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] bg-blue-500/20 text-blue-300 border border-blue-500/30 animate-pulse">Đang đọc...</span>`;
+                } else if (status === 'success') {
+                    statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">${msgs.length} thư</span>`;
+                } else if (status === 'error') {
+                    statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] bg-rose-500/20 text-rose-300 border border-rose-500/30">Lỗi đọc mail</span>`;
+                }
+
+                const subtitle = status === 'error'
+                    ? `<span class="text-rose-300">${escapeHtml(errMsg)}</span>`
+                    : (latestMsg
+                        ? `<strong class="text-slate-200">${escapeHtml(latestMsg.senderName)}:</strong> ${escapeHtml(latestMsg.subject)}`
+                        : (status === 'success' ? 'Hộp thư trống (0 thư).' : 'Nhấn "Đọc lại tất cả" để tải thư mới nhất...'));
+
+                return `
+                <div onclick="selectAccount('${acc.id}', false); switchRightPanelMode('single');" class="cursor-pointer p-3 rounded-xl bg-slate-900/85 hover:bg-slate-900 border border-slate-800 hover:border-blue-500/50 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-[11px] font-mono text-slate-500">#${idx + 1}</span>
+                            <span class="font-mono font-semibold text-xs sm:text-sm text-white truncate">${escapeHtml(acc.email)}</span>
+                            ${statusBadge}
+                            ${acc.recoveryMail ? `<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">KP: ${escapeHtml(acc.recoveryMail)}</span>` : ''}
+                        </div>
+                        <p class="text-xs text-slate-400 truncate mt-1">${subtitle}</p>
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0">
+                        ${otp ? `
+                        <button type="button" onclick="event.stopPropagation(); copyText('${escapeJs(otp)}', 'Đã copy OTP ${escapeJs(otp)}')" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-mono text-xs font-bold flex items-center gap-1.5">
+                            <span>OTP: ${escapeHtml(otp)}</span>
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        </button>
+                        ` : ''}
+                        <button type="button" onclick="event.stopPropagation(); selectAccount('${acc.id}', false); switchRightPanelMode('single');" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700">
+                            Xem thư
+                        </button>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function copyAllBatchOtps() {
+            const lines = [];
+            (window.appState.accounts || []).forEach(acc => {
+                const msgs = window.appState.messagesByAccount[acc.id] || [];
+                const otp = msgs.find(m => m.otp)?.otp;
+                if (otp) lines.push(`${acc.email}|${otp}`);
+            });
+            if (lines.length === 0) {
+                showToast('Chưa có mã OTP nào được trích xuất!', 'amber');
+                return;
+            }
+            copyText(lines.join('\n'), `Đã copy ${lines.length} dòng định dạng Email|OTP!`);
+        }
+
+        function renderInboxMessages(messages, errorMessage) {
+            const listContainer = document.getElementById('inboxListContainer');
+            const viewerContainer = document.getElementById('messageViewerContainer');
+            const countBadge = document.getElementById('inboxCountBadge');
+            const otpBanner = document.getElementById('latestOtpBanner');
+            const otpValue = document.getElementById('latestOtpValue');
+
+            countBadge.textContent = `${messages.length} thư`;
+
+            const firstWithOtp = messages.find(m => m.otp);
+            if (firstWithOtp) {
+                otpBanner.classList.remove('hidden');
+                otpBanner.classList.add('flex');
+                otpValue.textContent = firstWithOtp.otp;
+            } else {
+                otpBanner.classList.add('hidden');
+                otpBanner.classList.remove('flex');
+            }
+
+            if (errorMessage && messages.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="flex flex-col items-center justify-center h-64 text-center px-4 text-rose-300 bg-rose-950/20 border border-rose-500/30 rounded-xl">
+                        <i data-lucide="alert-octagon" class="w-8 h-8 text-rose-400 mb-2"></i>
+                        <p class="text-xs font-semibold">Không đọc được hộp thư</p>
+                        <p class="text-[11px] text-rose-200/80 mt-1.5 leading-relaxed">${escapeHtml(errorMessage)}</p>
+                    </div>
+                `;
+                viewerContainer.innerHTML = `
+                    <div class="flex flex-col items-center justify-center flex-1 text-center text-slate-400 p-6">
+                        <i data-lucide="shield-alert" class="w-8 h-8 text-amber-400 mb-2"></i>
+                        <p class="text-xs max-w-md leading-relaxed">${escapeHtml(errorMessage)}</p>
+                    </div>
+                `;
+                refreshIcons();
+                return;
+            }
+
+            if (messages.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="flex flex-col items-center justify-center h-64 text-center px-4 text-slate-500">
+                        <i data-lucide="inbox" class="w-8 h-8 text-slate-600 mb-2"></i>
+                        <p class="text-xs font-medium text-slate-400">Chưa có thư hiển thị</p>
+                        <p class="text-[11px] text-slate-500 mt-1">Nhấn nút <strong>"Đọc Hộp Thư"</strong> phía trên để tải thư thật.</p>
+                    </div>
+                `;
+                viewerContainer.innerHTML = `
+                    <div class="flex flex-col items-center justify-center flex-1 text-center text-slate-500 p-6">
+                        <i data-lucide="file-text" class="w-8 h-8 text-slate-700 mb-2"></i>
+                        <p class="text-xs">Chọn một thư trong danh sách để xem nội dung chi tiết.</p>
+                    </div>
+                `;
+                refreshIcons();
+                return;
+            }
+
+            if (!window.appState.activeMessageId || !messages.some(m => m.id === window.appState.activeMessageId)) {
+                window.appState.activeMessageId = messages[0].id;
+            }
+
+            listContainer.innerHTML = messages.map(msg => {
+                const isSelected = msg.id === window.appState.activeMessageId;
+                const folderTag = msg.folder === 'Junk'
+                    ? '<span class="px-1.5 py-0.5 rounded text-[9px] bg-amber-500/20 text-amber-300 border border-amber-500/30">Junk</span>'
+                    : '<span class="px-1.5 py-0.5 rounded text-[9px] bg-blue-500/15 text-blue-300 border border-blue-500/25">Inbox</span>';
+
+                return `
+                <div onclick="selectMessage('${escapeJs(msg.id)}')" class="cursor-pointer rounded-xl p-3 border transition-all ${isSelected ? 'bg-blue-950/40 border-blue-500/70' : 'bg-slate-900/70 border-slate-800 hover:border-slate-700'}">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            ${folderTag}
+                            <span class="text-xs font-semibold text-blue-300 truncate">${escapeHtml(msg.senderName)}</span>
+                        </div>
+                        <span class="text-[10px] text-slate-400 shrink-0">${formatShortTime(msg.dateStr)}</span>
+                    </div>
+                    <h4 class="text-xs font-semibold text-white line-clamp-1">${escapeHtml(msg.subject)}</h4>
+                    <p class="text-[11px] text-slate-400 line-clamp-2 mt-1">${escapeHtml(msg.preview)}</p>
+                    ${msg.otp ? `
+                    <div class="mt-2 flex items-center justify-between px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30">
+                        <span class="text-[11px] text-emerald-300">Mã OTP: <strong class="font-mono text-emerald-400">${escapeHtml(msg.otp)}</strong></span>
+                        <button type="button" onclick="event.stopPropagation(); copyText('${escapeJs(msg.otp)}', 'Đã copy mã OTP: ${escapeJs(msg.otp)}')" class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 font-medium">
+                            Copy mã
+                        </button>
+                    </div>
+                    ` : ''}
+                </div>
+                `;
+            }).join('');
+
+            renderSelectedMessageDetail();
+            refreshIcons();
+        }
+
+        function selectMessage(msgId) {
+            window.appState.activeMessageId = msgId;
+            const msgs = window.appState.messagesByAccount[window.appState.activeAccountId] || [];
+            renderInboxMessages(msgs);
+        }
+
+        function renderSelectedMessageDetail() {
+            const viewer = document.getElementById('messageViewerContainer');
+            const msgs = window.appState.messagesByAccount[window.appState.activeAccountId] || [];
+            const msg = msgs.find(m => m.id === window.appState.activeMessageId);
+            if (!msg) return;
+
+            const safeIframeDoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;padding:14px;font-family:Inter,Arial,sans-serif;font-size:13px;line-height:1.6;color:#0f172a;background:#ffffff;word-break:break-word;}img{max-width:100%;height:auto;}a{color:#2563eb;}</style></head><body>${msg.bodyHtml}</body></html>`;
+
+            viewer.innerHTML = `
+                <div class="border-b border-slate-800 pb-3 mb-3">
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                        <h3 class="font-bold text-sm sm:text-base text-white">${escapeHtml(msg.subject)}</h3>
+                        ${msg.otp ? `
+                        <button type="button" onclick="copyText('${escapeJs(msg.otp)}', 'Đã copy mã OTP!')" class="px-3 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 text-xs font-mono font-semibold flex items-center gap-1.5 shrink-0">
+                            <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+                            <span>OTP: ${escapeHtml(msg.otp)}</span>
+                        </button>
+                        ` : ''}
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mt-2 text-xs text-slate-400">
+                        <div>Từ: <strong class="text-slate-200">${escapeHtml(msg.senderName)}</strong> ${msg.senderAddress ? `&lt;${escapeHtml(msg.senderAddress)}&gt;` : ''}</div>
+                        <div>${formatFullTime(msg.dateStr)} • ${escapeHtml(msg.folder || 'Inbox')}</div>
+                    </div>
+                </div>
+                <div class="flex-1 rounded-xl overflow-hidden border border-slate-800 bg-white min-h-[300px]">
+                    <iframe id="emailBodyFrame" sandbox="allow-popups allow-popups-to-escape-sandbox" class="w-full h-full min-h-[300px] border-0"></iframe>
+                </div>
+            `;
+
+            const iframe = document.getElementById('emailBodyFrame');
+            if (iframe) iframe.srcdoc = safeIframeDoc;
+            refreshIcons();
+        }
+
+        function copyLatestOtp() {
+            const val = document.getElementById('latestOtpValue').textContent.trim();
+            if (val && val !== '------') {
+                copyText(val, `Đã copy mã OTP: ${val}`);
+            }
+        }
+
+        /* =========================================================
+           EDIT / ADD / DELETE ACCOUNT MODALS
+        ========================================================= */
+        function openEditModalById(accountId) {
+            const acc = window.appState.accounts.find(a => a.id === accountId);
+            if (!acc) return;
+
+            document.getElementById('editModalTitle').textContent = 'Chỉnh Sửa Thông Tin Mail';
+            document.getElementById('editAccountId').value = acc.id;
+            document.getElementById('editEmailInput').value = acc.email || '';
+            document.getElementById('editPassInput').value = acc.password || '';
+            document.getElementById('editRefreshTokenInput').value = acc.refreshToken || '';
+            document.getElementById('editClientIdInput').value = acc.clientId || '';
+            document.getElementById('editRecoveryMailInput').value = acc.recoveryMail || '';
+            document.getElementById('editRecoveryWebInput').value = acc.recoveryWeb || '';
+            document.getElementById('editNoteInput').value = acc.note || '';
+            document.getElementById('editRawLineInput').value = buildRawLineFromAccount(acc);
+
+            const modal = document.getElementById('editAccountModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function editActiveAccount() {
+            if (!window.appState.activeAccountId) return;
+            openEditModalById(window.appState.activeAccountId);
+        }
+
+        function openAddManualModal() {
+            document.getElementById('editModalTitle').textContent = 'Thêm Tài Khoản Mail Mới';
+            document.getElementById('editAccountId').value = '';
+            document.getElementById('editEmailInput').value = '';
+            document.getElementById('editPassInput').value = '';
+            document.getElementById('editRefreshTokenInput').value = '';
+            document.getElementById('editClientIdInput').value = '';
+            document.getElementById('editRecoveryMailInput').value = '';
+            document.getElementById('editRecoveryWebInput').value = '';
+            document.getElementById('editNoteInput').value = '';
+            document.getElementById('editRawLineInput').value = '';
+
+            const modal = document.getElementById('editAccountModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeEditAccountModal() {
+            const modal = document.getElementById('editAccountModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function syncRawToFieldsInModal() {
+            const rawLine = document.getElementById('editRawLineInput').value.trim();
+            if (!rawLine) {
+                showToast('Hãy dán chuỗi vào ô Chuỗi định dạng nhanh trước!', 'amber');
+                return;
+            }
+            const parsed = parseSingleMailLine(rawLine, 'auto');
+            if (!parsed) {
+                showToast('Chuỗi không đúng định dạng email|...|client_id', 'rose');
+                return;
+            }
+            document.getElementById('editEmailInput').value = parsed.email || '';
+            document.getElementById('editPassInput').value = parsed.password || '';
+            document.getElementById('editRefreshTokenInput').value = parsed.refreshToken || '';
+            document.getElementById('editClientIdInput').value = parsed.clientId || '';
+            document.getElementById('editRecoveryMailInput').value = parsed.recoveryMail || '';
+            document.getElementById('editRecoveryWebInput').value = parsed.recoveryWeb || '';
+            showToast(`Đã tách tự động theo ${parsed.formatType}!`, 'emerald');
+        }
+
+        function saveEditedAccount() {
+            const id = document.getElementById('editAccountId').value;
+            const email = document.getElementById('editEmailInput').value.trim();
+            const password = document.getElementById('editPassInput').value.trim();
+            const refreshToken = document.getElementById('editRefreshTokenInput').value.trim();
+            const clientId = document.getElementById('editClientIdInput').value.trim();
+            const recoveryMail = document.getElementById('editRecoveryMailInput').value.trim();
+            let recoveryWeb = document.getElementById('editRecoveryWebInput').value.trim();
+            const note = document.getElementById('editNoteInput').value.trim();
+
+            if (!email) {
+                showToast('Vui lòng nhập địa chỉ Email!', 'amber');
+                return;
+            }
+            if (recoveryMail && !recoveryWeb) {
+                recoveryWeb = guessWebForRecoveryMail(recoveryMail);
+            }
+
+            if (id) {
+                const idx = window.appState.accounts.findIndex(a => a.id === id);
+                if (idx > -1) {
+                    window.appState.accounts[idx] = {
+                        ...window.appState.accounts[idx],
+                        email,
+                        password,
+                        refreshToken,
+                        clientId,
+                        recoveryMail,
+                        recoveryWeb,
+                        note,
+                        formatType: password ? 'Format 1' : 'Format 2',
+                        updatedAt: Date.now()
+                    };
+                }
+            } else {
+                const newAcc = {
+                    id: 'acc_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7),
+                    email,
+                    password,
+                    refreshToken,
+                    clientId,
+                    recoveryMail,
+                    recoveryWeb,
+                    note,
+                    sourceFile: '',
+                    formatType: password ? 'Format 1' : 'Format 2',
+                    updatedAt: Date.now()
+                };
+                window.appState.accounts.unshift(newAcc);
+                window.appState.activeAccountId = newAcc.id;
+            }
+
+            saveAllStateToStorage();
+            closeEditAccountModal();
+            renderAccountsList();
+            refreshActiveAccountHeader();
+            showToast('Đã lưu thông tin tài khoản mail!', 'emerald');
+        }
+
+        function openConfirmModal(title, desc, callback) {
+            document.getElementById('confirmModalTitle').textContent = title;
+            document.getElementById('confirmModalDesc').textContent = desc;
+            _pendingConfirmCallback = callback;
+            const modal = document.getElementById('customConfirmModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('customConfirmModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            _pendingConfirmCallback = null;
+        }
+
+        function confirmDeleteAccount(accountId) {
+            const acc = window.appState.accounts.find(a => a.id === accountId);
+            if (!acc) return;
+            openConfirmModal(
+                'Xóa tài khoản mail',
+                `Bạn có chắc muốn xóa "${acc.email}" khỏi danh sách đã lưu không?`,
+                () => {
+                    window.appState.accounts = window.appState.accounts.filter(a => a.id !== accountId);
+                    window.appState.selectedAccountIds = window.appState.selectedAccountIds.filter(id => id !== accountId);
+                    delete window.appState.messagesByAccount[accountId];
+                    delete window.appState.readingStatusByAccount[accountId];
+                    delete window.appState.errorByAccount[accountId];
+
+                    if (window.appState.activeAccountId === accountId) {
+                        window.appState.activeAccountId = window.appState.accounts[0] ? window.appState.accounts[0].id : null;
+                        refreshActiveAccountHeader();
+                        renderInboxMessages(window.appState.activeAccountId ? (window.appState.messagesByAccount[window.appState.activeAccountId] || []) : []);
+                    }
+                    saveAllStateToStorage();
+                    renderImportedFilesList();
+                    renderAccountsList();
+                    showToast('Đã xóa tài khoản mail!', 'emerald');
+                }
+            );
+        }
+
+        function confirmClearAllMails() {
+            if (window.appState.accounts.length === 0) return;
+            openConfirmModal(
+                'Xóa toàn bộ danh sách',
+                `Bạn có chắc chắn muốn xóa tất cả ${window.appState.accounts.length} tài khoản đã lưu?`,
+                () => {
+                    window.appState.accounts = [];
+                    window.appState.importedFiles = [];
+                    window.appState.activeFileFilter = 'all';
+                    window.appState.selectedAccountIds = [];
+                    window.appState.activeAccountId = null;
+                    window.appState.messagesByAccount = {};
+                    window.appState.readingStatusByAccount = {};
+                    window.appState.errorByAccount = {};
+                    saveAllStateToStorage();
+                    renderImportedFilesList();
+                    renderAccountsList();
+                    refreshActiveAccountHeader();
+                    renderInboxMessages([]);
+                    showToast('Đã xóa toàn bộ danh sách mail!', 'emerald');
+                }
+            );
+        }
+
+        /* =========================================================
+           CODE PROTECTION & SECRET OWNER PACKAGE EXPORT
+        ========================================================= */
+        function handleSecretOwnerTap() {
+            _secretTapCount++;
+            clearTimeout(_secretTapTimer);
+            _secretTapTimer = setTimeout(() => { _secretTapCount = 0; }, 1800);
+            if (_secretTapCount >= 5) {
+                _secretTapCount = 0;
+                downloadEncryptedWebFile();
+            }
+        }
+
+        function initCodeProtection() {
+            document.addEventListener('contextmenu', (e) => {
+                if (!window.appState.readerConfig.antiInspectEnabled) return;
+                const tag = (e.target && e.target.tagName ? e.target.tagName : '').toLowerCase();
+                if (tag === 'input' || tag === 'textarea') return;
+                e.preventDefault();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (!window.appState.readerConfig.antiInspectEnabled) return;
+                const key = (e.key || '').toUpperCase();
+                const isF12 = e.key === 'F12' || e.keyCode === 123;
+                const isInspect = (e.ctrlKey || e.metaKey) && e.shiftKey && ['I', 'J', 'C', 'K'].includes(key);
+                const isViewSource = (e.ctrlKey || e.metaKey) && ['U', 'S'].includes(key);
+                if (isF12 || isInspect || isViewSource) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return false;
+                }
+            });
+        }
+
+        function downloadEncryptedWebFile() {
+            try {
+                const rawHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const xorKey = Array.from({ length: 16 }, () => Math.floor(Math.random() * 200) + 32);
+                const utf8Bytes = new TextEncoder().encode(rawHtml);
+                const encryptedBytes = new Uint8Array(utf8Bytes.length);
+                for (let i = 0; i < utf8Bytes.length; i++) {
+                    encryptedBytes[i] = utf8Bytes[i] ^ xorKey[i % xorKey.length];
+                }
+                let binaryStr = '';
+                const chunkSize = 0x8000;
+                for (let i = 0; i < encryptedBytes.length; i += chunkSize) {
+                    binaryStr += String.fromCharCode.apply(null, encryptedBytes.subarray(i, i + chunkSize));
+                }
+                const base64Payload = btoa(binaryStr);
+                const keyJson = JSON.stringify(xorKey);
+
+                const protectedHtml = `<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>OutlookMail Pro</title>
+<script>
+(function(){
+    var _k=${keyJson};
+    var _p="${base64Payload}";
+    try{
+        var b=atob(_p),l=b.length,u=new Uint8Array(l);
+        for(var i=0;i<l;i++){u[i]=b.charCodeAt(i)^_k[i%_k.length];}
+        var d=new TextDecoder('utf-8').decode(u);
+        document.open();document.write(d);document.close();
+    }catch(err){}
+})();
+<\/script>
+</head>
+<body style="background:#020617;margin:0;"></body>
+</html>`;
+
+                const blob = new Blob([protectedHtml], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'index.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('Đã xuất gói index.html mã hóa riêng!', 'emerald');
+            } catch (e) {
+                showToast('Không thể xuất gói mã hóa!', 'rose');
+            }
+        }
+
+        /* =========================================================
+           UTILITIES (COPY, TOAST, FORMAT)
+        ========================================================= */
+        function copyFullAccountLine(accountId) {
+            const acc = window.appState.accounts.find(a => a.id === accountId);
+            if (!acc) return;
+            copyText(buildRawLineFromAccount(acc), `Đã copy chuỗi mail: ${acc.email}`);
+        }
+
+        function copyText(text, successMessage) {
+            const msg = successMessage || 'Đã sao chép vào bộ nhớ tạm!';
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast(msg, 'emerald');
+                }).catch(() => fallbackCopyText(text, msg));
+            } else {
+                fallbackCopyText(text, msg);
+            }
+        }
+
+        function fallbackCopyText(text, msg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(msg, 'emerald');
+            } catch (err) {
+                showToast('Không thể copy tự động!', 'rose');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function showToast(message, color) {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+
+            const colorClasses = {
+                emerald: 'bg-slate-900/95 border-emerald-500/40 text-emerald-300',
+                amber: 'bg-slate-900/95 border-amber-500/40 text-amber-300',
+                rose: 'bg-slate-900/95 border-rose-500/40 text-rose-300',
+                blue: 'bg-slate-900/95 border-blue-500/40 text-blue-300'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs font-medium flex items-center justify-between gap-3 transition-all duration-300 ${colorClasses[color] || colorClasses.blue}`;
+            toast.innerHTML = `
+                <span>${escapeHtml(message)}</span>
+                <button type="button" onclick="this.parentElement.remove()" class="text-slate-400 hover:text-white shrink-0">✕</button>
+            `;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.style.opacity = '0';
+                    setTimeout(() => toast.remove(), 250);
+                }
+            }, 3800);
+        }
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function escapeJs(str) {
+            if (!str) return '';
+            return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        }
+
+        function formatShortTime(isoStr) {
+            try {
+                const d = new Date(isoStr);
+                return d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + ' ' + d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' });
+            } catch (e) {
+                return isoStr || '';
+            }
+        }
+
+        function formatFullTime(isoStr) {
+            try {
+                return new Date(isoStr).toLocaleString('vi-VN');
+            } catch (e) {
+                return isoStr || '';
+            }
+        }
+
+        /* =========================================================
+           APP INITIALIZATION
+        ========================================================= */
+        document.addEventListener('DOMContentLoaded', () => {
+            const confirmBtn = document.getElementById('confirmModalActionBtn');
+            if (confirmBtn) {
+                confirmBtn.addEventListener('click', () => {
+                    if (typeof _pendingConfirmCallback === 'function') {
+                        _pendingConfirmCallback();
+                    }
+                    closeConfirmModal();
+                });
+            }
+
+            loadStateFromStorage();
+            initCodeProtection();
+            checkBackendHealth();
+
+            if (window.appState.accounts.length > 0) {
+                window.appState.activeAccountId = window.appState.accounts[0].id;
+            }
+
+            renderImportedFilesList();
+            renderAccountsList();
+            refreshActiveAccountHeader();
+            switchMainSection('input');
+            refreshIcons();
+        });
+    </script>
+</body>
+</html>
