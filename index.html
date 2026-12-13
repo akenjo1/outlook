@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="vi" class="dark">
 <head>
@@ -338,14 +339,14 @@
                         </div>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 shrink-0">
-                        <label class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs font-medium cursor-pointer flex items-center gap-1.5 transition-all" title="Nạp nội dung file .txt vào ô nhập">
+                        <label class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs font-medium cursor-pointer flex items-center gap-1.5 transition-all" title="Tải file .txt lên để hệ thống lọc mail và cho bạn kiểm tra lại">
                             <i data-lucide="folder-open" class="w-3.5 h-3.5 text-blue-400"></i>
                             <span>Chọn file .txt</span>
                             <input type="file" accept=".txt,.csv,.json,text/plain" class="hidden" onchange="handleTxtFileUpload(event, false)">
                         </label>
-                        <label class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold cursor-pointer flex items-center gap-1.5 shadow-md shadow-blue-600/25 transition-all" title="Tải file .txt lên và tự động đọc toàn bộ mail trong file cùng lúc">
-                            <i data-lucide="zap" class="w-3.5 h-3.5"></i>
-                            <span>Tải .txt & Đọc tất cả</span>
+                        <label class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold cursor-pointer flex items-center gap-1.5 shadow-md shadow-blue-600/25 transition-all" title="Tải file .txt lên, tự lọc dòng Hotmail để bạn kiểm tra và xác nhận đọc tất cả">
+                            <i data-lucide="scan-search" class="w-3.5 h-3.5"></i>
+                            <span>Tải .txt & Kiểm tra đọc</span>
                             <input type="file" accept=".txt,.csv,.json,text/plain" class="hidden" onchange="handleTxtFileUpload(event, true)">
                         </label>
                     </div>
@@ -356,7 +357,7 @@
                     <textarea
                         id="rawMailInput"
                         rows="5"
-                        placeholder="Dán 1 hoặc nhiều dòng mail vào đây (mỗi dòng 1 tài khoản) hoặc tải file .txt ở trên...&#10;Ví dụ:&#10;alex.smith@hotmail.com|Pass123|M.C512_BAY.2.U.token...|9e5f94bc-e8a4-4e73-b8be-63364c29d753|alex_rec@tempmail.plus"
+                        placeholder="Dán 1 hoặc nhiều dòng mail (hoặc cả nội dung file lịch sử mua hàng có ngày giờ, mã đơn, số dư...) hoặc tải file .txt ở trên...&#10;Hệ thống sẽ tự lọc đúng dòng Hotmail và hiển thị để bạn kiểm tra xác nhận trước khi đọc."
                         class="w-full rounded-xl bg-slate-900/95 border border-slate-700/80 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 text-xs font-mono text-slate-100 p-3 placeholder:text-slate-600 transition-all outline-none resize-y"
                     ></textarea>
                 </div>
@@ -369,12 +370,112 @@
                     </button>
                     <div class="flex flex-wrap items-center gap-2">
                         <button onclick="parseAndSaveMails('save_only')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-all shadow-lg shadow-emerald-600/20 flex items-center gap-1.5">
-                            <i data-lucide="bookmark-plus" class="w-4 h-4"></i>
-                            Lưu Để Dùng Sau
+                            <i data-lucide="list-checks" class="w-4 h-4"></i>
+                            Kiểm Tra & Lưu Sau
                         </button>
                         <button onclick="parseAndSaveMails('read_all')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-semibold transition-all shadow-lg shadow-blue-600/25 flex items-center gap-1.5">
-                            <i data-lucide="layers" class="w-4 h-4"></i>
-                            Lưu & Đọc Nhiều Mail Ngay
+                            <i data-lucide="scan-line" class="w-4 h-4"></i>
+                            Phân Tích & Kiểm Tra Đọc Mail
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. SMART PARSE REVIEW & CONFIRMATION CARD (Kiểm tra lại dòng mail trước khi xác nhận) -->
+            <section id="parseReviewSection" class="hidden mt-5 glass-panel rounded-2xl p-4 sm:p-6 shadow-xl border border-blue-500/35 liquid-section-enter">
+                <!-- Review Header -->
+                <div class="flex flex-wrap items-start justify-between gap-3 pb-3.5 mb-4 border-b border-slate-800">
+                    <div class="flex items-start gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center shrink-0">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-sm sm:text-base text-white">Kiểm Tra & Xác Nhận Dòng Mail Trước Khi Đọc</h3>
+                            <p id="reviewSourceSubtitle" class="text-xs text-slate-400 mt-0.5">Hãy kiểm tra các dòng mail hệ thống vừa nhận diện. Nếu đúng, bấm xác nhận bên dưới.</p>
+                        </div>
+                    </div>
+                    <button onclick="cancelParseReview()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800" title="Đóng bảng kiểm tra">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Summary Pills -->
+                <div class="flex flex-wrap items-center gap-2 mb-4">
+                    <span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold flex items-center gap-1.5">
+                        <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                        <span>Nhận diện đúng: <strong id="reviewValidCount" class="font-mono">0</strong> mail</span>
+                    </span>
+                    <span id="reviewUnreadablePill" class="px-3 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-semibold flex items-center gap-1.5">
+                        <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+                        <span>Không đọc được: <strong id="reviewUnreadableCount" class="font-mono">0</strong> dòng</span>
+                    </span>
+                    <button type="button" onclick="toggleReviewIgnoredLines()" class="px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-all">
+                        <i data-lucide="filter" class="w-3.5 h-3.5 text-cyan-400"></i>
+                        <span>Đã lọc bỏ thông tin đơn: <strong id="reviewIgnoredCount" class="font-mono text-cyan-300">0</strong> dòng</span>
+                        <span id="reviewIgnoredToggleText" class="text-[10px] text-cyan-400 underline ml-1">Xem</span>
+                    </button>
+                </div>
+
+                <!-- A. Valid Recognized Mail Lines -->
+                <div class="mb-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <h4 class="text-xs sm:text-sm font-semibold text-emerald-300 flex items-center gap-1.5">
+                            <i data-lucide="mail-check" class="w-4 h-4"></i>
+                            <span>Danh sách dòng Hotmail/Outlook nhận diện được</span>
+                        </h4>
+                        <label class="flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer select-none">
+                            <input type="checkbox" id="reviewSelectAllValid" checked onchange="toggleAllReviewValid(this.checked)" class="w-4 h-4 accent-emerald-500 rounded cursor-pointer">
+                            <span>Chọn xác nhận tất cả (<strong id="reviewCheckedCount" class="text-emerald-400">0</strong>)</span>
+                        </label>
+                    </div>
+                    <div id="reviewValidListContainer" class="space-y-2.5 max-h-[360px] overflow-y-auto pr-1">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- B. Unreadable / Failed Lines (Dòng không đọc được để người dùng xử lý) -->
+                <div id="reviewUnreadableBlock" class="hidden mb-4 p-3.5 rounded-xl bg-rose-950/35 border border-rose-500/35">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <div>
+                            <h4 class="text-xs sm:text-sm font-bold text-rose-300 flex items-center gap-1.5">
+                                <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-400"></i>
+                                <span>Dòng không đọc được / Nhận diện sai (Cần bạn xử lý)</span>
+                            </h4>
+                            <p class="text-[11px] text-rose-200/75 mt-0.5">Bạn có thể sửa trực tiếp chuỗi ở bên dưới rồi nhấn <strong>"Kiểm tra lại"</strong> để đưa lên danh sách mail hợp lệ, hoặc bấm <strong>"Bỏ qua"</strong>.</p>
+                        </div>
+                    </div>
+                    <div id="reviewUnreadableListContainer" class="space-y-2.5 max-h-[260px] overflow-y-auto pr-1">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- C. Collapsible Filtered Metadata Lines (Ngày giờ, mã đơn, số dư...) -->
+                <div id="reviewIgnoredBlock" class="hidden mb-4 p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
+                            <i data-lucide="file-minus-2" class="w-3.5 h-3.5 text-cyan-400"></i>
+                            <span>Các dòng thông tin đơn / văn bản phụ đã tự động lọc bỏ</span>
+                        </span>
+                        <span class="text-[10px] text-slate-500">Nếu có dòng mail bị lọc nhầm, bấm "Xử lý dòng này"</span>
+                    </div>
+                    <div id="reviewIgnoredListContainer" class="space-y-1.5 max-h-[190px] overflow-y-auto pr-1">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Confirm Action Footer -->
+                <div class="flex flex-wrap items-center justify-between gap-2.5 pt-3.5 border-t border-slate-800">
+                    <button type="button" onclick="cancelParseReview()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition-all">
+                        Hủy bỏ
+                    </button>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="btnConfirmSaveOnly" onclick="confirmParsedReview('save_only')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:pointer-events-none text-white text-xs font-semibold shadow-lg shadow-emerald-600/20 flex items-center gap-1.5 transition-all">
+                            <i data-lucide="check" class="w-4 h-4"></i>
+                            <span>Xác nhận đúng & Chỉ Lưu</span>
+                        </button>
+                        <button type="button" id="btnConfirmReadNow" onclick="confirmParsedReview('read_all')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 disabled:opacity-40 disabled:pointer-events-none text-white text-xs font-semibold shadow-lg shadow-blue-600/25 flex items-center gap-1.5 transition-all">
+                            <i data-lucide="check-check" class="w-4 h-4"></i>
+                            <span>Xác nhận đúng & Đọc Mail Ngay</span>
                         </button>
                     </div>
                 </div>
@@ -809,6 +910,7 @@
             messagesByAccount: {},
             activeMessageId: null,
             domainWebMap: {
+                'fviainboxes.com': 'https://fviainboxes.com',
                 'tempmail.plus': 'https://tempmail.plus',
                 'mailto.plus': 'https://tempmail.plus',
                 'fexpost.com': 'https://tempmail.plus',
@@ -823,476 +925,31 @@
                 'inboxes.com': 'https://inboxes.com',
                 'moakt.com': 'https://www.moakt.com'
             },
-            readerConfig: {
-                autoAdaptive: true,
-                profileVersion: 1,
-                preferredStrategyIndex: 0,
-                otpRegex: '\\b\\d{4,8}\\b',
-                antiInspectEnabled: true
+            pendingReview: {
+                active: false,
+                sourceFileName: '',
+                defaultAction: 'read_all',
+                validItems: [],
+                unreadableItems: [],
+                ignoredLines: [],
+                showIgnored: false
             },
-            user: null,
-            db: null,
-            appId: typeof __app_id !== 'undefined' ? __app_id : 'outlook-mail-pro-app',
-            cloudReady: false
-        };
-
-        const LS_ACCOUNTS_KEY = 'outlookmail_pro_accounts_v2';
-        const LS_SETTINGS_KEY = 'outlookmail_pro_settings_v2';
-
-        window.saveLocalStorageState = function() {
-            try {
-                localStorage.setItem(LS_ACCOUNTS_KEY, JSON.stringify(window.appState.accounts || []));
-                localStorage.setItem(LS_SETTINGS_KEY, JSON.stringify({
-                    readerConfig: window.appState.readerConfig,
-                    domainWebMap: window.appState.domainWebMap,
-                    importedFiles: window.appState.importedFiles || []
-                }));
-            } catch (e) {
-                console.warn('LocalStorage save warning:', e);
-            }
-        };
-
-        function loadFromLocalStorage() {
-            try {
-                const rawAccs = localStorage.getItem(LS_ACCOUNTS_KEY);
-                if (rawAccs) {
-                    const parsedAccs = JSON.parse(rawAccs);
-                    if (Array.isArray(parsedAccs)) {
-                        window.appState.accounts = parsedAccs;
-                    }
-                }
-                const rawSettings = localStorage.getItem(LS_SETTINGS_KEY);
-                if (rawSettings) {
-                    const parsedSettings = JSON.parse(rawSettings);
-                    if (parsedSettings.readerConfig) {
-                        window.appState.readerConfig = { ...window.appState.readerConfig, ...parsedSettings.readerConfig };
-                    }
-                    if (parsedSettings.domainWebMap) {
-                        window.appState.domainWebMap = { ...window.appState.domainWebMap, ...parsedSettings.domainWebMap };
-                    }
-                    if (Array.isArray(parsedSettings.importedFiles)) {
-                        window.appState.importedFiles = parsedSettings.importedFiles;
-                    }
-                }
-            } catch (e) {
-                console.warn('LocalStorage load warning:', e);
-            }
-        }
-
-        async function initCloudStorage() {
-            loadFromLocalStorage();
-            try {
-                if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-                    updateSyncBadge('Đã lưu trên trình duyệt', 'emerald');
-                    loadInitialState();
-                    return;
-                }
-
-                const firebaseConfig = JSON.parse(__firebase_config);
-                const app = initializeApp(firebaseConfig);
-                const auth = getAuth(app);
-                const db = getFirestore(app);
-                window.appState.db = db;
-
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-
-                onAuthStateChanged(auth, (user) => {
-                    window.appState.user = user;
-                    if (!user) return;
-
-                    window.appState.cloudReady = true;
-                    updateSyncBadge('Đã đồng bộ đám mây', 'emerald');
-
-                    const accountsCol = collection(db, 'artifacts', window.appState.appId, 'users', user.uid, 'saved_mails');
-                    onSnapshot(accountsCol, (snapshot) => {
-                        const loaded = [];
-                        snapshot.forEach((docSnap) => {
-                            loaded.push(docSnap.data());
-                        });
-                        loaded.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-                        window.appState.accounts = loaded;
-                        window.saveLocalStorageState();
-                        window.renderAccountsList();
-                        if (window.appState.activeAccountId) {
-                            window.refreshActiveAccountHeader();
-                        } else if (loaded.length > 0) {
-                            window.selectAccount(loaded[0].id, false);
-                        }
-                    }, (err) => {
-                        console.error('Firestore accounts sync error:', err);
-                    });
-
-                    const settingsCol = collection(db, 'artifacts', window.appState.appId, 'users', user.uid, 'reader_settings');
-                    onSnapshot(settingsCol, (snapshot) => {
-                        snapshot.forEach((docSnap) => {
-                            if (docSnap.id === 'config') {
-                                const data = docSnap.data();
-                                if (data.readerConfig) {
-                                    window.appState.readerConfig = { ...window.appState.readerConfig, ...data.readerConfig };
-                                }
-                                if (data.domainWebMap) {
-                                    window.appState.domainWebMap = { ...window.appState.domainWebMap, ...data.domainWebMap };
-                                }
-                                if (Array.isArray(data.importedFiles)) {
-                                    window.appState.importedFiles = data.importedFiles;
-                                }
-                                window.saveLocalStorageState();
-                                if (typeof window.renderImportedFilesList === 'function') {
-                                    window.renderImportedFilesList();
-                                }
-                            }
-                        });
-                    }, (err) => {
-                        console.error('Firestore settings sync error:', err);
-                    });
-                });
-            } catch (error) {
-                console.warn('Cloud storage fallback to localStorage:', error);
-                updateSyncBadge('Đã lưu trên trình duyệt', 'emerald');
-                loadInitialState();
-            }
-        }
-
-        function updateSyncBadge(text, color) {
-            const badge = document.getElementById('syncStatusBadge');
-            if (!badge) return;
-            if (color === 'emerald') {
-                badge.className = 'text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center gap-1';
-                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> ${text}`;
-            } else {
-                badge.className = 'text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 flex items-center gap-1';
-                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> ${text}`;
-            }
-        }
-
-        window.persistAccountToCloud = async function(accountObj) {
-            window.saveLocalStorageState();
-            if (!window.appState.cloudReady || !window.appState.user || !window.appState.db) return;
-            try {
-                const docRef = doc(window.appState.db, 'artifacts', window.appState.appId, 'users', window.appState.user.uid, 'saved_mails', accountObj.id);
-                await setDoc(docRef, accountObj);
-            } catch (e) {
-                console.error('Error saving account:', e);
-            }
-        };
-
-        window.deleteAccountFromCloud = async function(accountId) {
-            window.saveLocalStorageState();
-            if (!window.appState.cloudReady || !window.appState.user || !window.appState.db) return;
-            try {
-                const docRef = doc(window.appState.db, 'artifacts', window.appState.appId, 'users', window.appState.user.uid, 'saved_mails', accountId);
-                await deleteDoc(docRef);
-            } catch (e) {
-                console.error('Error deleting account:', e);
-            }
-        };
-
-        window.persistSettingsToCloud = async function() {
-            window.saveLocalStorageState();
-            if (!window.appState.cloudReady || !window.appState.user || !window.appState.db) return;
-            try {
-                const docRef = doc(window.appState.db, 'artifacts', window.appState.appId, 'users', window.appState.user.uid, 'reader_settings', 'config');
-                await setDoc(docRef, {
-                    readerConfig: window.appState.readerConfig,
-                    domainWebMap: window.appState.domainWebMap,
-                    importedFiles: window.appState.importedFiles || [],
-                    updatedAt: Date.now()
-                });
-            } catch (e) {
-                console.error('Error saving settings:', e);
-            }
-        };
-
-        function loadInitialState() {
-            window.renderAccountsList();
-            if (window.appState.accounts.length > 0 && !window.appState.activeAccountId) {
-                window.selectAccount(window.appState.accounts[0].id, false);
-            }
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            lucide.createIcons();
-            if (typeof window.initCodeProtection === 'function') {
-                window.initCodeProtection();
-            }
-            if (typeof window.switchMainSection === 'function') {
-                window.switchMainSection('input');
-            }
-            initCloudStorage();
-        });
-    </script>
-
-    <script>
-        /**
-         * LIQUID GLASS 3-SECTION HORIZONTAL NAVIGATION CONTROLLER
-         * Quản lý chuyển đổi giữa 3 phần: 'input' (Nhập), 'inbox' (Hộp thư), 'accounts' (Tài khoản / File)
-         */
-        let _pendingUploadFileName = '';
-
-        function spawnLiquidRipple(buttonEl, clickEvent) {
-            if (!buttonEl) return;
-            const rect = buttonEl.getBoundingClientRect();
-            const ripple = document.createElement('span');
-            ripple.className = 'liquid-ripple';
-
-            const size = Math.max(rect.width, rect.height) * 0.9;
-            ripple.style.width = `${size}px`;
-            ripple.style.height = `${size}px`;
-
-            if (clickEvent && typeof clickEvent.clientX === 'number' && clickEvent.clientX > 0) {
-                ripple.style.left = `${clickEvent.clientX - rect.left}px`;
-                ripple.style.top = `${clickEvent.clientY - rect.top}px`;
-            } else {
-                ripple.style.left = '50%';
-                ripple.style.top = '50%';
-            }
-
-            buttonEl.appendChild(ripple);
-            setTimeout(() => ripple.remove(), 680);
-        }
-
-        function switchMainSection(sectionName, clickEvent = null) {
-            const validSections = ['input', 'inbox', 'accounts'];
-            const idx = validSections.indexOf(sectionName);
-            if (idx === -1) return;
-
-            window.appState.activeMainSection = sectionName;
-
-            // Di chuyển viên kính lỏng kèm hiệu ứng co giãn chất lỏng
-            const pill = document.getElementById('liquidPillIndicator');
-            if (pill) {
-                pill.classList.remove('liquid-morphing');
-                void pill.offsetWidth; // Reflow để kích hoạt lại animation kính lỏng
-                pill.classList.add('liquid-morphing');
-                pill.style.transform = `translateX(${idx * 100}%)`;
-            }
-
-            const btnMap = {
-                input: document.getElementById('navBtnInput'),
-                inbox: document.getElementById('navBtnInbox'),
-                accounts: document.getElementById('navBtnAccounts')
-            };
-
-            const sectionMap = {
-                input: document.getElementById('sectionInput'),
-                inbox: document.getElementById('sectionInbox'),
-                accounts: document.getElementById('sectionAccounts')
-            };
-
-            validSections.forEach((sec) => {
-                const btn = btnMap[sec];
-                const panel = sectionMap[sec];
-                const isActive = sec === sectionName;
-
-                if (btn) {
-                    btn.classList.toggle('is-active', isActive);
-                    if (isActive && clickEvent) {
-                        spawnLiquidRipple(btn, clickEvent);
-                    }
-                }
-
-                if (panel) {
-                    if (isActive) {
-                        panel.classList.remove('hidden');
-                        if (sec === 'inbox' || sec === 'accounts') {
-                            panel.classList.add('flex');
-                        }
-                        panel.classList.remove('liquid-section-enter');
-                        void panel.offsetWidth;
-                        panel.classList.add('liquid-section-enter');
-                    } else {
-                        panel.classList.add('hidden');
-                        panel.classList.remove('flex');
-                    }
-                }
-            });
-
-            if (sectionName === 'accounts') {
-                renderImportedFilesList();
-                renderAccountsList();
-            } else if (sectionName === 'inbox') {
-                renderQuickInboxAccountChips();
-                refreshActiveAccountHeader();
-            }
-
-            lucide.createIcons();
-        }
-
-        function renderQuickInboxAccountChips() {
-            const strip = document.getElementById('quickInboxAccountStrip');
-            const chips = document.getElementById('quickInboxAccountChips');
-            if (!strip || !chips) return;
-
-            const allAccounts = window.appState.accounts || [];
-            if (allAccounts.length === 0) {
-                strip.classList.add('hidden');
-                return;
-            }
-
-            strip.classList.remove('hidden');
-            chips.innerHTML = allAccounts.map(acc => {
-                const isSelected = acc.id === window.appState.activeAccountId;
-                const msgs = window.appState.messagesByAccount?.[acc.id] || [];
-                const status = window.appState.readingStatusByAccount?.[acc.id];
-                return `
-                    <button
-                        onclick="selectAccount('${acc.id}', false)"
-                        class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-mono border transition-all flex items-center gap-1.5 ${
-                            isSelected
-                                ? 'bg-blue-600/30 border-blue-400/70 text-white shadow-sm shadow-blue-500/20'
-                                : 'bg-slate-900/80 border-slate-800 text-slate-300 hover:border-slate-600'
-                        }"
-                    >
-                        <span class="w-1.5 h-1.5 rounded-full ${
-                            status === 'loading' ? 'bg-blue-400 animate-ping'
-                            : status === 'error' ? 'bg-rose-400'
-                            : msgs.length > 0 ? 'bg-emerald-400'
-                            : 'bg-slate-500'
-                        }"></span>
-                        <span class="max-w-[180px] truncate">${escapeHtml(acc.email)}</span>
-                        ${msgs.length > 0 ? `<span class="text-[10px] px-1.5 rounded-full bg-emerald-500/20 text-emerald-300">${msgs.length}</span>` : ''}
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function renderImportedFilesList() {
-            const container = document.getElementById('importedFilesListContainer');
-            const countBadge = document.getElementById('importedFilesCountBadge');
-            if (!container) return;
-
-            const files = window.appState.importedFiles || [];
-            if (countBadge) countBadge.textContent = files.length;
-
-            if (files.length === 0) {
-                container.innerHTML = `
-                    <div class="w-full p-3.5 rounded-xl bg-slate-900/70 border border-dashed border-slate-800 text-xs text-slate-400 flex flex-wrap items-center justify-between gap-2">
-                        <span>Chưa có file <code class="text-cyan-300">.txt</code> nào được tải lên. Bạn có thể tải file ở mục <strong>Nhập</strong>.</span>
-                    </div>
-                `;
-                return;
-            }
-
-            const activeFilter = window.appState.activeFileFilter || 'all';
-            const allBtn = `
-                <button onclick="filterAccountsByFile('all')" class="px-3 py-2 rounded-xl border text-xs font-medium transition-all flex items-center gap-1.5 ${
-                    activeFilter === 'all'
-                        ? 'bg-blue-600/25 border-blue-400/60 text-white'
-                        : 'bg-slate-900/80 border-slate-800 text-slate-300 hover:border-slate-700'
-                }">
-                    <i data-lucide="layers" class="w-3.5 h-3.5 text-blue-400"></i>
-                    <span>Tất cả (${(window.appState.accounts || []).length})</span>
-                </button>
-            `;
-
-            const fileCards = files.map(f => {
-                const isSelected = activeFilter === f.name;
-                const matchedCount = (window.appState.accounts || []).filter(a => a.sourceFile === f.name).length;
-                return `
-                    <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border transition-all ${
-                        isSelected
-                            ? 'bg-cyan-500/20 border-cyan-400/60 text-white'
-                            : 'bg-slate-900/85 border-slate-800 text-slate-200 hover:border-slate-700'
-                    }">
-                        <button onclick="filterAccountsByFile('${escapeJs(f.name)}')" class="flex items-center gap-2 text-left text-xs">
-                            <i data-lucide="file-text" class="w-3.5 h-3.5 text-cyan-400 shrink-0"></i>
-                            <div>
-                                <div class="font-semibold leading-tight">${escapeHtml(f.name)}</div>
-                                <div class="text-[10px] text-slate-400">${matchedCount || f.count} mail • ${formatShortTime(f.importedAt)}</div>
-                            </div>
-                        </button>
-                        <button onclick="readAccountsInFile('${escapeJs(f.name)}')" class="ml-1 px-2 py-1 rounded-lg bg-blue-600/80 hover:bg-blue-500 text-white text-[10px] font-semibold" title="Đọc tất cả mail trong file này">
-                            Đọc file
-                        </button>
-                        <button onclick="removeImportedFileRecord('${f.id}')" class="p-1 rounded-lg hover:bg-rose-500/20 text-slate-400 hover:text-rose-300" title="Xóa khỏi lịch sử file">
-                            <i data-lucide="x" class="w-3 h-3"></i>
-                        </button>
-                    </div>
-                `;
-            }).join('');
-
-            container.innerHTML = allBtn + fileCards;
-            lucide.createIcons();
-        }
-
-        function filterAccountsByFile(fileName) {
-            window.appState.activeFileFilter = fileName || 'all';
-            renderImportedFilesList();
-            renderAccountsList();
-        }
-
-        function readAccountsInFile(fileName) {
-            const matchedIds = (window.appState.accounts || [])
-                .filter(a => a.sourceFile === fileName)
-                .map(a => a.id);
-            if (matchedIds.length === 0) {
-                showToast(`Không còn tài khoản nào thuộc file "${fileName}".`, 'amber');
-                return;
-            }
-            window.appState.selectedAccountIds = matchedIds;
-            readBatchAccounts('custom', matchedIds);
-        }
-
-        function removeImportedFileRecord(fileId) {
-            const target = (window.appState.importedFiles || []).find(f => f.id === fileId);
-            window.appState.importedFiles = (window.appState.importedFiles || []).filter(f => f.id !== fileId);
-            if (target && window.appState.activeFileFilter === target.name) {
-                window.appState.activeFileFilter = 'all';
-            }
-            window.persistSettingsToCloud();
-            renderImportedFilesList();
-            renderAccountsList();
-        }
-
-        /**
-         * Smart Parser for Format 1 & Format 2 + Recovery Email & Recovery Web Extraction
-         * Format 1: email|pass|refresh_token|client_id[|recovery_mail_or_domain][|recovery_web]
-         * Format 2: email|refresh_token|client_id[|recovery_mail_or_domain][|recovery_web]
-         */
-        function isUuidLike(str) {
-            if (!str) return false;
-            const s = str.trim();
-            return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s);
-        }
-
-        function isLongRefreshToken(str) {
-            if (!str) return false;
-            const s = str.trim();
-            return s.length >= 45 || s.startsWith('M.') || s.startsWith('0.A') || s.startsWith('1.A') || s.startsWith('OAQ');
-        }
-
-        function guessWebForRecoveryMail(recoveryStr) {
-            if (!recoveryStr) return '';
-            const clean = recoveryStr.trim().toLowerCase();
-            let domain = clean;
-            if (clean.includes('@')) {
-                domain = clean.split('@').pop().trim();
-            } else if (clean.startsWith('@')) {
-                domain = clean.slice(1).trim();
-            }
-            if (window.appState.domainWebMap && window.appState.domainWebMap[domain]) {
-                return window.appState.domainWebMap[domain];
-            }
-            if (domain && domain.includes('.') && !domain.includes(' ')) {
-                return `https://${domain}`;
-            }
-            return '';
-        }
-
+            readerConfig: {
+// ... existing code ... -->
         function parseSingleMailLine(rawLine, forcedMode = 'auto') {
             const trimmed = rawLine.trim();
             if (!trimmed) return null;
 
-            const parts = trimmed.split('|').map(p => p.trim());
+            const cleaned = stripLeadingLinePrefix(trimmed);
+            const parts = cleaned.split('|').map(p => p.trim());
             if (parts.length < 3) {
                 return null;
             }
 
             const email = parts[0];
+            if (!isValidEmailFormat(email)) {
+                return null;
+            }
             let password = '';
             let refreshToken = '';
             let clientId = '';
@@ -1362,105 +1019,590 @@
             };
         }
 
-        function buildRawLineFromAccount(acc) {
-            const segments = [acc.email];
-            if (acc.password && acc.password.trim() !== '') {
-                segments.push(acc.password.trim());
+        /**
+         * SMART MIXED-FILE ANALYZER & LINE CLASSIFIER
+         * Tự động tách bỏ số thứ tự đầu dòng (1. , 2) , [3] , - ...),
+         * lọc bỏ thông tin đơn hàng (ngày giờ, mã đơn, số dư, tổng tiền, đường kẻ...),
+         * nhận diện dòng Hotmail/Outlook hợp lệ và gom riêng dòng không đọc được để người dùng xử lý.
+         */
+        function isValidEmailFormat(str) {
+            if (!str) return false;
+            return /^[^\s@|]+@[^\s@|]+\.[^\s@|]{2,}$/i.test(str.trim());
+        }
+
+        function isMicrosoftMailDomain(emailStr) {
+            if (!emailStr) return false;
+            const domain = emailStr.trim().toLowerCase().split('@').pop() || '';
+            return (
+                domain === 'hotmail.com' ||
+                domain === 'outlook.com' ||
+                domain === 'live.com' ||
+                domain === 'msn.com' ||
+                domain.startsWith('hotmail.') ||
+                domain.startsWith('outlook.') ||
+                domain.startsWith('live.')
+            );
+        }
+
+        function stripLeadingLinePrefix(line) {
+            const s = (line || '').trim();
+            // Chỉ bỏ số thứ tự/ký hiệu nếu có khoảng trắng theo sau (không bao giờ cắt nhầm tên email hợp lệ)
+            return s
+                .replace(/^(?:(?:stt|no\.?|#)\s*)?\d+\s*[\.\)\:\-\]]\s+/i, '')
+                .replace(/^[\[\(]\d+[\]\)]\s+/, '')
+                .replace(/^[-•*▪►>]\s+/, '')
+                .trim();
+        }
+
+        function isOrderMetadataOrDecorativeLine(rawLine) {
+            const s = (rawLine || '').trim();
+            if (!s) return { ignored: true, reason: 'Dòng trống' };
+
+            // Đường kẻ trang trí (═══, ───, ---, ===...)
+            if (/^[\s═─━=\-_~*•·+#|]+$/.test(s)) {
+                return { ignored: true, reason: 'Đường kẻ phân cách' };
             }
-            segments.push(acc.refreshToken || '');
-            segments.push(acc.clientId || '');
-            if (acc.recoveryMail && acc.recoveryMail.trim() !== '') {
-                segments.push(acc.recoveryMail.trim());
-            }
-            return segments.join('|');
-        }
 
-        function handleTxtDragOver(event) {
-            event.preventDefault();
-            event.stopPropagation();
-            const zone = document.getElementById('txtDropZone');
-            if (zone) zone.classList.add('border-blue-400', 'bg-blue-500/20');
-        }
-
-        function handleTxtDragLeave(event) {
-            event.preventDefault();
-            event.stopPropagation();
-            const zone = document.getElementById('txtDropZone');
-            if (zone) zone.classList.remove('border-blue-400', 'bg-blue-500/20');
-        }
-
-        function handleTxtDrop(event) {
-            event.preventDefault();
-            event.stopPropagation();
-            handleTxtDragLeave(event);
-            const file = event.dataTransfer?.files?.[0];
-            if (file) {
-                processUploadedTxtFile(file, true);
-            }
-        }
-
-        function handleTxtFileUpload(event, autoReadAll = false) {
-            const file = event.target.files?.[0];
-            if (!file) return;
-            processUploadedTxtFile(file, autoReadAll);
-            event.target.value = '';
-        }
-
-        function processUploadedTxtFile(file, autoReadAll = false) {
-            const label = document.getElementById('uploadedFileNameLabel');
-            if (label) {
-                label.innerHTML = `Đã chọn file: <strong class="text-blue-300">${escapeHtml(file.name)}</strong> (${(file.size / 1024).toFixed(1)} KB)`;
-            }
-            _pendingUploadFileName = file.name;
-
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const content = (e.target.result || '').trim();
-                if (!content) {
-                    showToast('File rỗng hoặc không có dữ liệu!', 'amber');
-                    return;
+            // Các dòng thông tin đơn hàng / lịch sử mua hàng không chứa cấu trúc mail|token|client_id
+            if (!s.includes('|')) {
+                const metadataPatterns = [
+                    /^lịch sử/i,
+                    /^ngày xuất\s*:/i,
+                    /^order\s*#?\d*/i,
+                    /^mã đơn\s*:/i,
+                    /^sản phẩm\s*:/i,
+                    /^số lượng\s*:/i,
+                    /^tổng tiền\s*:/i,
+                    /^thanh toán\s*:/i,
+                    /^thời gian\s*:/i,
+                    /^tổng kết/i,
+                    /^tổng số\s/i,
+                    /^tổng chi\s/i,
+                    /^số dư\s*:/i,
+                    /^khách hàng\s*:/i,
+                    /^trạng thái\s*:/i,
+                    /^\(\s*\d+\s*items?\s*\)\s*:?$/i
+                ];
+                if (metadataPatterns.some(rx => rx.test(s))) {
+                    return { ignored: true, reason: 'Thông tin đơn hàng / tiêu đề' };
                 }
+            }
 
-                if (file.name.toLowerCase().endsWith('.json')) {
-                    try {
-                        const parsedJson = JSON.parse(content);
-                        if (Array.isArray(parsedJson.accounts)) {
-                            const lines = parsedJson.accounts.map(a => buildRawLineFromAccount(a));
-                            document.getElementById('rawMailInput').value = lines.join('\n');
-                            parseAndSaveMails(autoReadAll ? 'read_all' : 'save_only', file.name);
-                            return;
-                        }
-                    } catch (err) {
-                        // Fall through to plain text line parser
-                    }
-                }
+            return { ignored: false, reason: '' };
+        }
 
-                document.getElementById('rawMailInput').value = content;
-                if (autoReadAll) {
-                    parseAndSaveMails('read_all', file.name);
-                } else {
-                    showToast(`Đã nạp nội dung từ "${file.name}". Nhấn "Lưu & Đọc Nhiều Mail Ngay" để bắt đầu!`, 'blue');
+        function evaluateSingleRawLine(rawLine, lineNumber, forcedMode = 'auto') {
+            const trimmed = (rawLine || '').trim();
+            const metaCheck = isOrderMetadataOrDecorativeLine(trimmed);
+            if (metaCheck.ignored) {
+                return { status: 'ignored', lineNumber, raw: trimmed, reason: metaCheck.reason };
+            }
+
+            const cleaned = stripLeadingLinePrefix(trimmed);
+            const hasPipe = cleaned.includes('|');
+            const looksLikeEmailPresent = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i.test(cleaned);
+            const looksNumberedEntry = /^\d+\s*[\.\)\]]\s+/.test(trimmed);
+
+            if (!hasPipe) {
+                // Nếu có chứa địa chỉ email (hoặc là dòng đánh số có @) mà không có dấu | thì báo không đọc được để người dùng xử lý
+                if (looksLikeEmailPresent || (looksNumberedEntry && cleaned.includes('@'))) {
+                    return {
+                        status: 'unreadable',
+                        lineNumber,
+                        raw: trimmed,
+                        cleaned,
+                        reason: 'Có chứa địa chỉ email nhưng thiếu dấu "|", refresh_token hoặc client_id.'
+                    };
                 }
+                return {
+                    status: 'ignored',
+                    lineNumber,
+                    raw: trimmed,
+                    reason: 'Văn bản phụ (không chứa cấu trúc chuỗi mail)'
+                };
+            }
+
+            const parts = cleaned.split('|').map(p => p.trim());
+            if (parts.length < 3) {
+                return {
+                    status: 'unreadable',
+                    lineNumber,
+                    raw: trimmed,
+                    cleaned,
+                    reason: `Chỉ có ${parts.length} phần (cần tối thiểu 3 phần: email|refresh_token|client_id hoặc 4 phần có pass).`
+                };
+            }
+
+            if (!isValidEmailFormat(parts[0])) {
+                return {
+                    status: 'unreadable',
+                    lineNumber,
+                    raw: trimmed,
+                    cleaned,
+                    reason: `Phần đầu "${parts[0].slice(0, 32)}" không phải địa chỉ email hợp lệ.`
+                };
+            }
+
+            const parsed = parseSingleMailLine(cleaned, forcedMode);
+            if (!parsed) {
+                return {
+                    status: 'unreadable',
+                    lineNumber,
+                    raw: trimmed,
+                    cleaned,
+                    reason: 'Không thể tách đúng định dạng Format 1 hoặc Format 2.'
+                };
+            }
+
+            // Kiểm tra tính hợp lệ của refresh_token và client_id
+            const issues = [];
+            if (!parsed.refreshToken || parsed.refreshToken.length < 18) {
+                issues.push('Thiếu hoặc sai định dạng Refresh Token (quá ngắn)');
+            }
+            if (!parsed.clientId || parsed.clientId.length < 8 || /\s/.test(parsed.clientId)) {
+                issues.push('Thiếu hoặc sai định dạng Client ID');
+            }
+
+            if (issues.length > 0) {
+                return {
+                    status: 'unreadable',
+                    lineNumber,
+                    raw: trimmed,
+                    cleaned,
+                    reason: issues.join(' • ')
+                };
+            }
+
+            return {
+                status: 'valid',
+                reviewId: 'rev_' + lineNumber + '_' + Math.random().toString(36).slice(2, 6),
+                lineNumber,
+                raw: trimmed,
+                cleaned,
+                checked: true,
+                isMicrosoft: isMicrosoftMailDomain(parsed.email),
+                isEditing: false,
+                parsed
             };
-            reader.readAsText(file);
         }
 
-        function parseAndSaveMails(actionMode = 'save_only', sourceFileName = '') {
-            const rawText = document.getElementById('rawMailInput').value.trim();
-            if (!rawText) {
-                showToast('Vui lòng dán ít nhất 1 dòng tài khoản mail hoặc tải file .txt lên!', 'amber');
+        function analyzeAndOpenReview(actionMode = 'read_all', sourceFileName = '') {
+            const rawText = document.getElementById('rawMailInput').value;
+            if (!rawText || !rawText.trim()) {
+                showToast('Vui lòng dán nội dung hoặc tải file .txt lên trước khi kiểm tra!', 'amber');
                 return;
             }
 
-            const effectiveFileName = sourceFileName || _pendingUploadFileName || '';
-            const mode = document.getElementById('formatModeSelect').value;
-            const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            const forcedMode = document.getElementById('formatModeSelect').value;
+            const allLines = rawText.split(/\r?\n/);
+
+            const validItems = [];
+            const unreadableItems = [];
+            const ignoredLines = [];
+
+            allLines.forEach((line, idx) => {
+                if (!line || !line.trim()) return;
+                const evalRes = evaluateSingleRawLine(line, idx + 1, forcedMode);
+                if (evalRes.status === 'valid') {
+                    validItems.push(evalRes);
+                } else if (evalRes.status === 'unreadable') {
+                    unreadableItems.push({
+                        id: 'err_' + (idx + 1) + '_' + Math.random().toString(36).slice(2, 6),
+                        ...evalRes
+                    });
+                } else {
+                    ignoredLines.push({
+                        id: 'ign_' + (idx + 1) + '_' + Math.random().toString(36).slice(2, 6),
+                        ...evalRes
+                    });
+                }
+            });
+
+            window.appState.pendingReview = {
+                active: true,
+                sourceFileName: sourceFileName || _pendingUploadFileName || '',
+                defaultAction: actionMode === 'save_only' ? 'save_only' : 'read_all',
+                validItems,
+                unreadableItems,
+                ignoredLines,
+                showIgnored: validItems.length === 0 && unreadableItems.length === 0 && ignoredLines.length > 0
+            };
+
+            renderParseReviewPanel();
+
+            const reviewEl = document.getElementById('parseReviewSection');
+            if (reviewEl) {
+                reviewEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            if (validItems.length > 0 && unreadableItems.length === 0) {
+                showToast(`Đã nhận diện ${validItems.length} dòng mail (lọc bỏ ${ignoredLines.length} dòng thông tin phụ). Hãy kiểm tra và bấm Xác nhận!`, 'blue');
+            } else if (unreadableItems.length > 0) {
+                showToast(`Nhận diện được ${validItems.length} mail và có ${unreadableItems.length} dòng không đọc được cần bạn xử lý!`, 'amber');
+            } else {
+                showToast('Không tìm thấy dòng Hotmail/Outlook nào đọc được trong dữ liệu vừa nhập!', 'rose');
+            }
+        }
+
+        function renderParseReviewPanel() {
+            const rev = window.appState.pendingReview;
+            const section = document.getElementById('parseReviewSection');
+            if (!section) return;
+
+            if (!rev || !rev.active) {
+                section.classList.add('hidden');
+                return;
+            }
+
+            section.classList.remove('hidden');
+
+            const validCount = rev.validItems.length;
+            const unreadableCount = rev.unreadableItems.length;
+            const ignoredCount = rev.ignoredLines.length;
+            const checkedCount = rev.validItems.filter(i => i.checked).length;
+
+            document.getElementById('reviewValidCount').textContent = validCount;
+            document.getElementById('reviewUnreadableCount').textContent = unreadableCount;
+            document.getElementById('reviewIgnoredCount').textContent = ignoredCount;
+            document.getElementById('reviewCheckedCount').textContent = checkedCount;
+
+            const subtitleEl = document.getElementById('reviewSourceSubtitle');
+            if (subtitleEl) {
+                subtitleEl.innerHTML = rev.sourceFileName
+                    ? `Nguồn file: <strong class="text-blue-300">${escapeHtml(rev.sourceFileName)}</strong> • Hãy kiểm tra các dòng mail nhận diện được rồi bấm xác nhận đúng.`
+                    : 'Nguồn: Dữ liệu dán trực tiếp • Hãy kiểm tra các dòng mail nhận diện được rồi bấm xác nhận đúng.';
+            }
+
+            const selectAllCb = document.getElementById('reviewSelectAllValid');
+            if (selectAllCb) {
+                selectAllCb.checked = validCount > 0 && checkedCount === validCount;
+            }
+
+            const unreadablePill = document.getElementById('reviewUnreadablePill');
+            if (unreadablePill) {
+                unreadablePill.className = unreadableCount > 0
+                    ? 'px-3 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs font-semibold flex items-center gap-1.5'
+                    : 'px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-400 text-xs font-medium flex items-center gap-1.5';
+            }
+
+            // 1. Render Valid Items
+            const validContainer = document.getElementById('reviewValidListContainer');
+            if (validCount === 0) {
+                validContainer.innerHTML = `
+                    <div class="p-4 rounded-xl bg-slate-900/90 border border-dashed border-amber-500/40 text-center text-xs text-amber-200/90">
+                        Chưa có dòng mail hợp lệ nào được nhận diện. Hãy kiểm tra mục <strong>Dòng không đọc được</strong> hoặc mở mục <strong>Thông tin đã lọc bỏ</strong> bên dưới để xử lý.
+                    </div>
+                `;
+            } else {
+                validContainer.innerHTML = rev.validItems.map((item, idx) => {
+                    const p = item.parsed;
+                    const formatBadge = p.password
+                        ? '<span class="px-1.5 py-0.5 rounded text-[10px] bg-blue-500/20 text-blue-300 border border-blue-500/30">Format 1</span>'
+                        : '<span class="px-1.5 py-0.5 rounded text-[10px] bg-purple-500/20 text-purple-300 border border-purple-500/30">Format 2</span>';
+
+                    const domainWarn = !item.isMicrosoft
+                        ? '<span class="px-1.5 py-0.5 rounded text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30">Khác Hotmail/Outlook</span>'
+                        : '<span class="px-1.5 py-0.5 rounded text-[10px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Hotmail/Outlook</span>';
+
+                    return `
+                    <div class="p-3 rounded-xl border transition-all ${item.checked ? 'bg-slate-900/90 border-emerald-500/35' : 'bg-slate-950/60 border-slate-800 opacity-65'}">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-start gap-2.5 min-w-0 flex-1">
+                                <input
+                                    type="checkbox"
+                                    ${item.checked ? 'checked' : ''}
+                                    onchange="toggleReviewValidItem('${item.reviewId}', this.checked)"
+                                    class="mt-1 w-4 h-4 accent-emerald-500 rounded cursor-pointer shrink-0"
+                                >
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center gap-1.5 flex-wrap">
+                                        <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">#${idx + 1} (Dòng ${item.lineNumber})</span>
+                                        <span class="font-mono font-semibold text-xs sm:text-sm text-white break-all">${escapeHtml(p.email)}</span>
+                                        ${formatBadge}
+                                        ${domainWarn}
+                                    </div>
+                                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-[11px] font-mono text-slate-400">
+                                        ${p.password ? `<span>Pass: <strong class="text-slate-200">${escapeHtml(p.password)}</strong></span>` : ''}
+                                        <span>Token: <span class="text-slate-300">${escapeHtml((p.refreshToken || '').slice(0, 20))}...</span></span>
+                                        <span>Client: <span class="text-slate-300">${escapeHtml(p.clientId)}</span></span>
+                                    </div>
+                                    ${p.recoveryMail ? `
+                                    <div class="mt-2 pt-2 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                        <div class="px-2.5 py-1 rounded-lg bg-slate-950/90 border border-amber-500/25 text-[11px] font-mono text-amber-200 truncate">
+                                            <span class="font-sans text-[10px] text-amber-400">Mail khôi phục:</span> ${escapeHtml(p.recoveryMail)}
+                                        </div>
+                                        <div class="px-2.5 py-1 rounded-lg bg-slate-950/90 border border-cyan-500/25 flex items-center gap-1.5">
+                                            <span class="text-[10px] text-cyan-400 shrink-0">Web:</span>
+                                            <input
+                                                type="text"
+                                                value="${escapeHtml(p.recoveryWeb || '')}"
+                                                onchange="updateReviewItemRecoveryWeb('${item.reviewId}', this.value)"
+                                                placeholder="Ghi web mail khôi phục..."
+                                                class="bg-transparent text-[11px] text-cyan-200 w-full focus:outline-none"
+                                            >
+                                        </div>
+                                    </div>
+                                    ` : ''}
+                                    ${item.isEditing ? `
+                                    <div class="mt-2.5 pt-2.5 border-t border-slate-800 space-y-2">
+                                        <input
+                                            type="text"
+                                            id="editValidInput_${item.reviewId}"
+                                            value="${escapeHtml(item.cleaned)}"
+                                            class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-blue-500/50 text-xs font-mono text-white focus:outline-none"
+                                        >
+                                        <div class="flex items-center justify-end gap-1.5">
+                                            <button type="button" onclick="toggleEditReviewValidItem('${item.reviewId}')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-[11px]">Hủy</button>
+                                            <button type="button" onclick="reparseReviewValidItem('${item.reviewId}')" class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-semibold">Cập nhật lại dòng</button>
+                                        </div>
+                                    </div>
+                                    ` : ''}
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button type="button" onclick="toggleEditReviewValidItem('${item.reviewId}')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-400 text-xs" title="Sửa dòng nhận diện này">
+                                    <i data-lucide="pen-square" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button type="button" onclick="moveValidToUnreadable('${item.reviewId}')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 text-xs" title="Báo nhận diện sai / Đưa xuống mục xử lý">
+                                    <i data-lucide="flag" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    `;
+                }).join('');
+            }
+
+            // 2. Render Unreadable Items
+            const unreadableBlock = document.getElementById('reviewUnreadableBlock');
+            const unreadableContainer = document.getElementById('reviewUnreadableListContainer');
+            if (unreadableCount > 0) {
+                unreadableBlock.classList.remove('hidden');
+                unreadableContainer.innerHTML = rev.unreadableItems.map(errItem => `
+                    <div class="p-3 rounded-xl bg-slate-950/90 border border-rose-500/35 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-[11px] font-semibold text-rose-300 flex items-center gap-1.5">
+                                <span class="px-1.5 py-0.5 rounded bg-rose-500/20 font-mono text-[10px]">Dòng #${errItem.lineNumber}</span>
+                                <span>Không đọc được: ${escapeHtml(errItem.reason)}</span>
+                            </span>
+                            <button type="button" onclick="dismissUnreadableItem('${errItem.id}')" class="text-[11px] text-slate-400 hover:text-rose-300">Bỏ qua</button>
+                        </div>
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                            <input
+                                type="text"
+                                id="fixUnreadable_${errItem.id}"
+                                value="${escapeHtml(errItem.cleaned || errItem.raw)}"
+                                placeholder="Sửa lại đúng định dạng email|pass|refresh_token|client_id..."
+                                class="flex-1 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 focus:border-blue-500 text-xs font-mono text-slate-100 focus:outline-none"
+                            >
+                            <button type="button" onclick="retryUnreadableItem('${errItem.id}')" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shrink-0 flex items-center justify-center gap-1">
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                                <span>Kiểm tra lại</span>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                unreadableBlock.classList.add('hidden');
+                unreadableContainer.innerHTML = '';
+            }
+
+            // 3. Render Ignored Metadata Lines
+            const ignoredBlock = document.getElementById('reviewIgnoredBlock');
+            const ignoredContainer = document.getElementById('reviewIgnoredListContainer');
+            const toggleText = document.getElementById('reviewIgnoredToggleText');
+            if (toggleText) {
+                toggleText.textContent = rev.showIgnored ? 'Ẩn' : 'Xem';
+            }
+
+            if (rev.showIgnored && ignoredCount > 0) {
+                ignoredBlock.classList.remove('hidden');
+                ignoredContainer.innerHTML = rev.ignoredLines.map(ign => `
+                    <div class="px-2.5 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800/80 flex items-center justify-between gap-2 text-[11px]">
+                        <div class="min-w-0 flex-1 truncate font-mono text-slate-400">
+                            <span class="text-slate-500 mr-1.5">[Dòng ${ign.lineNumber}]</span>
+                            <span class="text-slate-300">${escapeHtml(ign.raw)}</span>
+                            <span class="font-sans text-[10px] text-cyan-400/80 ml-2">(${escapeHtml(ign.reason)})</span>
+                        </div>
+                        <button type="button" onclick="promoteIgnoredToUnreadable('${ign.id}')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 text-[10px] font-medium shrink-0">
+                            Xử lý dòng này
+                        </button>
+                    </div>
+                `).join('');
+            } else {
+                ignoredBlock.classList.add('hidden');
+            }
+
+            // Update confirm buttons disabled state & counts
+            const btnSave = document.getElementById('btnConfirmSaveOnly');
+            const btnRead = document.getElementById('btnConfirmReadNow');
+            if (btnSave) {
+                btnSave.disabled = checkedCount === 0;
+                btnSave.querySelector('span').textContent = `Xác nhận đúng & Chỉ Lưu (${checkedCount})`;
+            }
+            if (btnRead) {
+                btnRead.disabled = checkedCount === 0;
+                btnRead.querySelector('span').textContent = `Xác nhận đúng & Đọc Mail Ngay (${checkedCount})`;
+            }
+
+            lucide.createIcons();
+        }
+
+        function toggleReviewIgnoredLines() {
+            const rev = window.appState.pendingReview;
+            if (!rev || !rev.active) return;
+            rev.showIgnored = !rev.showIgnored;
+            renderParseReviewPanel();
+        }
+
+        function toggleReviewValidItem(reviewId, checked) {
+            const rev = window.appState.pendingReview;
+            const item = rev.validItems.find(i => i.reviewId === reviewId);
+            if (!item) return;
+            item.checked = checked;
+            renderParseReviewPanel();
+        }
+
+        function toggleAllReviewValid(checked) {
+            const rev = window.appState.pendingReview;
+            rev.validItems.forEach(i => { i.checked = checked; });
+            renderParseReviewPanel();
+        }
+
+        function updateReviewItemRecoveryWeb(reviewId, value) {
+            const rev = window.appState.pendingReview;
+            const item = rev.validItems.find(i => i.reviewId === reviewId);
+            if (!item) return;
+            item.parsed.recoveryWeb = value.trim();
+        }
+
+        function toggleEditReviewValidItem(reviewId) {
+            const rev = window.appState.pendingReview;
+            const item = rev.validItems.find(i => i.reviewId === reviewId);
+            if (!item) return;
+            item.isEditing = !item.isEditing;
+            renderParseReviewPanel();
+        }
+
+        function reparseReviewValidItem(reviewId) {
+            const rev = window.appState.pendingReview;
+            const idx = rev.validItems.findIndex(i => i.reviewId === reviewId);
+            if (idx === -1) return;
+
+            const inputEl = document.getElementById(`editValidInput_${reviewId}`);
+            const newRaw = (inputEl?.value || '').trim();
+            const forcedMode = document.getElementById('formatModeSelect').value;
+            const res = evaluateSingleRawLine(newRaw, rev.validItems[idx].lineNumber, forcedMode);
+
+            if (res.status === 'valid') {
+                rev.validItems[idx] = { ...res, reviewId };
+                showToast('Đã cập nhật lại dòng mail thành công!', 'emerald');
+            } else {
+                rev.validItems.splice(idx, 1);
+                rev.unreadableItems.unshift({
+                    id: 'err_' + Date.now(),
+                    lineNumber: res.lineNumber,
+                    raw: newRaw,
+                    cleaned: newRaw,
+                    reason: res.reason || 'Chuỗi sau khi sửa chưa đúng định dạng mail|...|client_id.'
+                });
+                showToast('Dòng vừa sửa chưa hợp lệ, đã chuyển xuống mục Không đọc được!', 'amber');
+            }
+            renderParseReviewPanel();
+        }
+
+        function moveValidToUnreadable(reviewId) {
+            const rev = window.appState.pendingReview;
+            const idx = rev.validItems.findIndex(i => i.reviewId === reviewId);
+            if (idx === -1) return;
+            const item = rev.validItems[idx];
+            rev.validItems.splice(idx, 1);
+            rev.unreadableItems.unshift({
+                id: 'err_' + Date.now(),
+                lineNumber: item.lineNumber,
+                raw: item.raw,
+                cleaned: item.cleaned,
+                reason: 'Bạn đã đánh dấu nhận diện sai — hãy chỉnh sửa lại chuỗi bên dưới.'
+            });
+            renderParseReviewPanel();
+        }
+
+        function retryUnreadableItem(errId) {
+            const rev = window.appState.pendingReview;
+            const idx = rev.unreadableItems.findIndex(e => e.id === errId);
+            if (idx === -1) return;
+
+            const inputEl = document.getElementById(`fixUnreadable_${errId}`);
+            const fixedText = (inputEl?.value || '').trim();
+            const forcedMode = document.getElementById('formatModeSelect').value;
+            const res = evaluateSingleRawLine(fixedText, rev.unreadableItems[idx].lineNumber, forcedMode);
+
+            if (res.status === 'valid') {
+                rev.unreadableItems.splice(idx, 1);
+                rev.validItems.push(res);
+                showToast(`Dòng #${res.lineNumber} đã hợp lệ và được chuyển lên danh sách xác nhận!`, 'emerald');
+            } else {
+                rev.unreadableItems[idx].cleaned = fixedText;
+                rev.unreadableItems[idx].raw = fixedText;
+                rev.unreadableItems[idx].reason = res.reason || 'Vẫn chưa đúng định dạng email|...|client_id.';
+                showToast(`Dòng #${res.lineNumber} vẫn chưa đọc được: ${rev.unreadableItems[idx].reason}`, 'rose');
+            }
+            renderParseReviewPanel();
+        }
+
+        function dismissUnreadableItem(errId) {
+            const rev = window.appState.pendingReview;
+            rev.unreadableItems = rev.unreadableItems.filter(e => e.id !== errId);
+            renderParseReviewPanel();
+        }
+
+        function promoteIgnoredToUnreadable(ignId) {
+            const rev = window.appState.pendingReview;
+            const idx = rev.ignoredLines.findIndex(i => i.id === ignId);
+            if (idx === -1) return;
+            const item = rev.ignoredLines[idx];
+            rev.ignoredLines.splice(idx, 1);
+            rev.unreadableItems.unshift({
+                id: 'err_' + Date.now(),
+                lineNumber: item.lineNumber,
+                raw: item.raw,
+                cleaned: item.raw,
+                reason: 'Đã đưa từ danh sách lọc bỏ sang để bạn tự chỉnh sửa thành dòng mail.'
+            });
+            renderParseReviewPanel();
+        }
+
+        function cancelParseReview() {
+            window.appState.pendingReview = {
+                active: false,
+                sourceFileName: '',
+                defaultAction: 'read_all',
+                validItems: [],
+                unreadableItems: [],
+                ignoredLines: [],
+                showIgnored: false
+            };
+            renderParseReviewPanel();
+        }
+
+        function confirmParsedReview(actionMode = 'read_all') {
+            const rev = window.appState.pendingReview;
+            if (!rev || !rev.active) return;
+
+            const confirmedItems = rev.validItems.filter(i => i.checked);
+            if (confirmedItems.length === 0) {
+                showToast('Hãy tích chọn ít nhất 1 dòng mail hợp lệ để xác nhận!', 'amber');
+                return;
+            }
+
+            const effectiveFileName = rev.sourceFileName || _pendingUploadFileName || '';
             let addedCount = 0;
             let updatedCount = 0;
             const processedIds = [];
 
-            lines.forEach((line) => {
-                const parsed = parseSingleMailLine(line, mode);
+            confirmedItems.forEach((item) => {
+                const parsed = item.parsed;
                 if (!parsed || !parsed.email) return;
 
                 const existingIndex = window.appState.accounts.findIndex(
@@ -1505,12 +1647,6 @@
                 }
             });
 
-            if (addedCount === 0 && updatedCount === 0) {
-                showToast('Không nhận diện được định dạng hợp lệ. Hãy kiểm tra dấu ngăn cách |', 'rose');
-                return;
-            }
-
-            // Lưu thông tin file đã nhập nếu người dùng tải lên từ file .txt/.json
             if (effectiveFileName && processedIds.length > 0) {
                 const existingFiles = (window.appState.importedFiles || []).filter(f => f.name !== effectiveFileName);
                 existingFiles.unshift({
@@ -1524,9 +1660,11 @@
                 _pendingUploadFileName = '';
             }
 
+            // Đóng bảng xác nhận & dọn ô nhập
+            cancelParseReview();
+            document.getElementById('rawMailInput').value = '';
             renderImportedFilesList();
             renderAccountsList();
-            document.getElementById('rawMailInput').value = '';
 
             if (processedIds.length > 0) {
                 if (actionMode === 'read_all' || actionMode === true) {
@@ -1544,1279 +1682,66 @@
                 }
             }
 
-            showToast(`Đã lưu thành công (${addedCount} mới, ${updatedCount} cập nhật)!`, 'emerald');
+            showToast(`Đã xác nhận và lưu thành công (${addedCount} mới, ${updatedCount} cập nhật)!`, 'emerald');
+        }
+
+        function buildRawLineFromAccount(acc) {
+// ... existing code ... -->
+                document.getElementById('rawMailInput').value = content;
+                analyzeAndOpenReview(autoReadAll ? 'read_all' : 'save_only', file.name);
+            };
+            reader.readAsText(file);
+        }
+
+        function parseAndSaveMails(actionMode = 'save_only', sourceFileName = '') {
+            analyzeAndOpenReview(actionMode, sourceFileName);
         }
 
         function clearRawInput() {
             document.getElementById('rawMailInput').value = '';
             _pendingUploadFileName = '';
+            cancelParseReview();
             const label = document.getElementById('uploadedFileNameLabel');
             if (label) {
                 label.textContent = 'Hỗ trợ kéo thả file .txt vào đây hoặc bấm nút tải file bên cạnh';
             }
         }
 
-        function renderAccountsList() {
-            const container = document.getElementById('accountsListContainer');
-            const badge = document.getElementById('savedCountBadge');
-            const navAccountsBadge = document.getElementById('navAccountsCountBadge');
-            const filterPill = document.getElementById('activeFileFilterPill');
-            const query = (document.getElementById('searchAccountInput')?.value || '').trim().toLowerCase();
-
-            const allAccounts = window.appState.accounts || [];
-            const activeFileFilter = window.appState.activeFileFilter || 'all';
-            badge.textContent = allAccounts.length;
-            if (navAccountsBadge) navAccountsBadge.textContent = allAccounts.length;
-
-            if (filterPill) {
-                if (activeFileFilter !== 'all') {
-                    filterPill.classList.remove('hidden');
-                    filterPill.classList.add('inline-flex');
-                    filterPill.innerHTML = `File: ${escapeHtml(activeFileFilter)} <button onclick="filterAccountsByFile('all')" class="ml-1 hover:text-white">✕</button>`;
-                } else {
-                    filterPill.classList.add('hidden');
-                    filterPill.classList.remove('inline-flex');
-                }
+        function toggleAccountSelection(accountId, checked) {
+            const set = new Set(window.appState.selectedAccountIds || []);
+            if (checked) {
+                set.add(accountId);
+            } else {
+                set.delete(accountId);
             }
-
+            window.appState.selectedAccountIds = Array.from(set);
             updateSelectionCountersUI();
-            renderBatchSummaryView();
-            renderQuickInboxAccountChips();
-
-            const filtered = allAccounts.filter(acc => {
-                if (activeFileFilter !== 'all' && acc.sourceFile !== activeFileFilter) {
-                    return false;
-                }
-                if (!query) return true;
-                return (
-                    (acc.email && acc.email.toLowerCase().includes(query)) ||
-                    (acc.recoveryMail && acc.recoveryMail.toLowerCase().includes(query)) ||
-                    (acc.recoveryWeb && acc.recoveryWeb.toLowerCase().includes(query)) ||
-                    (acc.sourceFile && acc.sourceFile.toLowerCase().includes(query)) ||
-                    (acc.note && acc.note.toLowerCase().includes(query))
-                );
-            });
-
-            if (filtered.length === 0) {
-                container.innerHTML = `
-                    <div class="col-span-full flex flex-col items-center justify-center py-12 text-center px-4 border border-dashed border-slate-800 rounded-2xl">
-                        <i data-lucide="inbox" class="w-8 h-8 text-slate-600 mb-2"></i>
-                        <p class="text-xs font-medium text-slate-400">Chưa có tài khoản mail nào phù hợp</p>
-                        <p class="text-[11px] text-slate-500 mt-1">Chuyển sang nút <strong>Nhập</strong> ở thanh kính lỏng phía trên để dán chuỗi mail hoặc tải file <strong>.txt</strong>.</p>
-                    </div>
-                `;
-                lucide.createIcons();
-                return;
-            }
-
-            const selectedSet = new Set(window.appState.selectedAccountIds || []);
-
-            container.innerHTML = filtered.map(acc => {
-                const isSelected = acc.id === window.appState.activeAccountId;
-                const isChecked = selectedSet.has(acc.id);
-                const formatBadgeClass = acc.password
-                    ? 'bg-blue-500/15 text-blue-300 border-blue-500/30'
-                    : 'bg-purple-500/15 text-purple-300 border-purple-500/30';
-                const formatLabel = acc.password ? 'Format 1 (Có Pass)' : 'Format 2 (Token)';
-
-                const readState = window.appState.readingStatusByAccount?.[acc.id];
-                const readError = window.appState.errorByAccount?.[acc.id];
-                const accMessages = window.appState.messagesByAccount?.[acc.id] || [];
-                const latestMsg = accMessages[0];
-                const latestOtp = accMessages.find(m => m.otp)?.otp;
-
-                let statusBannerHtml = '';
-                if (readState === 'loading') {
-                    statusBannerHtml = `
-                        <div class="mt-2 px-2.5 py-1.5 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center gap-2 text-[11px] text-blue-300">
-                            <span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span>
-                            <span>Đang kết nối Server đọc mail thật (Graph/IMAP)...</span>
-                        </div>
-                    `;
-                } else if (readState === 'error' && readError) {
-                    statusBannerHtml = `
-                        <div onclick="selectAccount('${acc.id}', false); switchMainSection('inbox'); switchRightPanelMode('single');" class="cursor-pointer mt-2 px-2.5 py-1.5 rounded-lg bg-rose-500/10 border border-rose-500/30 flex items-center gap-2 text-[11px] text-rose-300">
-                            <i data-lucide="alert-circle" class="w-3.5 h-3.5 text-rose-400 shrink-0"></i>
-                            <span class="truncate">${escapeHtml(readError)}</span>
-                        </div>
-                    `;
-                } else if (accMessages.length > 0) {
-                    statusBannerHtml = `
-                        <div onclick="selectAccount('${acc.id}', false); switchMainSection('inbox'); switchRightPanelMode('single');" class="cursor-pointer mt-2 px-2.5 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                            <div class="min-w-0 flex-1 truncate text-slate-300">
-                                <span class="text-emerald-400 font-semibold">${accMessages.length} thư:</span> ${escapeHtml(latestMsg?.subject || '')}
-                            </div>
-                            ${latestOtp ? `
-                            <button onclick="event.stopPropagation(); copyText('${escapeJs(latestOtp)}', 'Đã copy OTP ${escapeJs(latestOtp)} của ${escapeJs(acc.email)}')" class="px-2 py-0.5 rounded bg-emerald-500/25 hover:bg-emerald-500/40 text-emerald-200 font-mono font-bold shrink-0 flex items-center gap-1">
-                                <span>OTP: ${escapeHtml(latestOtp)}</span>
-                                <i data-lucide="copy" class="w-3 h-3"></i>
-                            </button>
-                            ` : ''}
-                        </div>
-                    `;
-                } else if (readState === 'success' && accMessages.length === 0) {
-                    statusBannerHtml = `
-                        <div class="mt-2 px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-[11px] text-slate-400">
-                            Đăng nhập thành công — Hộp thư hiện chưa có thư nào.
-                        </div>
-                    `;
-                }
-
-                return `
-                <div class="rounded-xl p-3.5 transition-all border ${isSelected ? 'bg-blue-950/35 border-blue-500/70 shadow-lg shadow-blue-500/10' : 'bg-slate-900/80 border-slate-800 hover:border-slate-700'}">
-                    <!-- Main Account Line -->
-                    <div class="flex items-start justify-between gap-2">
-                        <div class="flex items-start gap-2.5 min-w-0 flex-1">
-                            <input
-                                type="checkbox"
-                                ${isChecked ? 'checked' : ''}
-                                onchange="toggleAccountSelection('${acc.id}', this.checked)"
-                                class="mt-1 w-4 h-4 accent-blue-600 rounded cursor-pointer shrink-0"
-                            >
-                            <div onclick="selectAccount('${acc.id}', false)" class="cursor-pointer min-w-0 flex-1">
-                                <div class="flex items-center gap-2 flex-wrap">
-                                    <span class="font-mono font-semibold text-xs sm:text-sm text-white truncate">${escapeHtml(acc.email)}</span>
-                                    <span class="text-[10px] px-1.5 py-0.5 rounded border font-medium ${formatBadgeClass}">${formatLabel}</span>
-                                </div>
-                                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-[11px] text-slate-400 font-mono">
-                                    ${acc.password ? `<span>Pass: <strong class="text-slate-300">${escapeHtml(acc.password)}</strong></span>` : ''}
-                                    <span>Client: <span class="text-slate-300">${escapeHtml((acc.clientId || '').slice(0, 13))}...</span></span>
-                                    ${acc.sourceFile ? `<span class="font-sans text-cyan-300">• File: ${escapeHtml(acc.sourceFile)}</span>` : ''}
-                                    ${acc.note ? `<span class="font-sans text-emerald-400">• ${escapeHtml(acc.note)}</span>` : ''}
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Action Buttons -->
-                        <div class="flex items-center gap-1 shrink-0">
-                            <button onclick="selectAccount('${acc.id}', true)" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-semibold flex items-center gap-1 transition-all shadow-sm" title="Đọc mail này ngay">
-                                <i data-lucide="mail-open" class="w-3.5 h-3.5"></i>
-                                <span>Đọc</span>
-                            </button>
-                            <button onclick="copyFullAccountLine('${acc.id}')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-all" title="Copy chuỗi mail chuẩn">
-                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                            </button>
-                            <button onclick="openEditModalById('${acc.id}')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-400 hover:text-amber-300 transition-all" title="Chỉnh sửa mail">
-                                <i data-lucide="pen-square" class="w-3.5 h-3.5"></i>
-                            </button>
-                            <button onclick="confirmDeleteAccount('${acc.id}')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 transition-all" title="Xóa mail">
-                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    ${statusBannerHtml}
-
-                    <!-- Separated Line Below: Recovery Mail + Editable Recovery Web Next To It -->
-                    <div class="mt-2.5 pt-2.5 border-t border-slate-800/90 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
-                        <!-- Recovery Mail Column -->
-                        <div class="sm:col-span-6 flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-950/90 border ${acc.recoveryMail ? 'border-amber-500/30' : 'border-slate-800/80'}">
-                            <div class="min-w-0 flex-1 flex items-center gap-1.5">
-                                <i data-lucide="corner-down-right" class="w-3.5 h-3.5 ${acc.recoveryMail ? 'text-amber-400' : 'text-slate-600'} shrink-0"></i>
-                                <div class="min-w-0 flex-1">
-                                    <span class="text-[9px] uppercase tracking-wider text-amber-400/90 font-semibold block leading-none">Mail khôi phục:</span>
-                                    <input
-                                        type="text"
-                                        value="${escapeHtml(acc.recoveryMail || '')}"
-                                        placeholder="Thêm @mail khôi phục..."
-                                        onchange="updateInlineRecovery('${acc.id}', 'recoveryMail', this.value)"
-                                        class="bg-transparent text-[11px] font-mono text-amber-200 w-full focus:outline-none placeholder:text-slate-600 mt-0.5"
-                                    >
-                                </div>
-                            </div>
-                            ${acc.recoveryMail ? `
-                            <button onclick="copyText('${escapeJs(acc.recoveryMail)}', 'Đã copy mail khôi phục')" class="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-white shrink-0" title="Copy mail khôi phục">
-                                <i data-lucide="copy" class="w-3 h-3"></i>
-                            </button>
-                            ` : ''}
-                        </div>
-
-                        <!-- Recovery Web Column Right Next To It -->
-                        <div class="sm:col-span-6 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-950/90 border ${acc.recoveryWeb ? 'border-cyan-500/30' : 'border-slate-800/80'}">
-                            <div class="min-w-0 flex-1">
-                                <span class="text-[9px] uppercase tracking-wider text-cyan-400/90 font-semibold block leading-none">Web mail khôi phục:</span>
-                                <input
-                                    type="text"
-                                    value="${escapeHtml(acc.recoveryWeb || '')}"
-                                    placeholder="Ghi web (VD: tempmail.plus)..."
-                                    onchange="updateInlineRecovery('${acc.id}', 'recoveryWeb', this.value)"
-                                    class="bg-transparent text-[11px] text-cyan-200 w-full focus:outline-none placeholder:text-slate-600 mt-0.5"
-                                >
-                            </div>
-                            <button onclick="openRecoveryWebUrl('${acc.id}')" class="p-1 rounded bg-cyan-500/15 hover:bg-cyan-500/30 text-cyan-300 shrink-0" title="Mở web của mail khôi phục">
-                                <i data-lucide="external-link" class="w-3 h-3"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                `;
-            }).join('');
-
-            lucide.createIcons();
         }
 
-        function updateInlineRecovery(accountId, field, value) {
-            const acc = window.appState.accounts.find(a => a.id === accountId);
-            if (!acc) return;
-
-            acc[field] = value.trim();
-
-            if (field === 'recoveryMail' && acc.recoveryMail && !acc.recoveryWeb) {
-                acc.recoveryWeb = guessWebForRecoveryMail(acc.recoveryMail);
-            }
-
-            if (field === 'recoveryWeb' && acc.recoveryWeb && acc.recoveryMail) {
-                const domain = acc.recoveryMail.includes('@')
-                    ? acc.recoveryMail.split('@').pop().trim().toLowerCase()
-                    : acc.recoveryMail.replace(/^@/, '').trim().toLowerCase();
-                if (domain) {
-                    window.appState.domainWebMap[domain] = acc.recoveryWeb;
-                    window.persistSettingsToCloud();
-                }
-            }
-
-            acc.updatedAt = Date.now();
-            window.persistAccountToCloud(acc);
-            renderAccountsList();
-            if (window.appState.activeAccountId === accountId) {
-                refreshActiveAccountHeader();
-            }
-            showToast('Đã lưu thông tin khôi phục!', 'emerald');
-        }
-
-        function openRecoveryWebUrl(accountId) {
-            const acc = window.appState.accounts.find(a => a.id === accountId);
-            if (!acc) return;
-            let url = (acc.recoveryWeb || '').trim();
-            if (!url && acc.recoveryMail) {
-                url = guessWebForRecoveryMail(acc.recoveryMail);
-            }
-            if (!url) {
-                showToast('Hãy nhập địa chỉ web của mail khôi phục vào ô bên cạnh trước!', 'amber');
-                return;
-            }
-            if (!/^https?:\/\//i.test(url)) {
-                url = 'https://' + url;
-            }
-            window.open(url, '_blank', 'noopener,noreferrer');
-        }
-
-        function selectAccount(accountId, triggerRead = false) {
-            const acc = window.appState.accounts.find(a => a.id === accountId);
-            if (!acc) return;
-
-            window.appState.activeAccountId = accountId;
-            refreshActiveAccountHeader();
-            renderAccountsList();
-
-            const cachedMessages = window.appState.messagesByAccount[accountId] || [];
-            renderInboxMessages(cachedMessages);
-
-            if (triggerRead) {
-                switchMainSection('inbox');
-                readEmailsForActiveAccount();
-            }
-        }
-
-        function refreshActiveAccountHeader() {
-            const acc = window.appState.accounts.find(a => a.id === window.appState.activeAccountId);
-            const titleEl = document.getElementById('activeEmailTitle');
-            const badgeEl = document.getElementById('activeFormatBadge');
-            const subInfoEl = document.getElementById('activeSubInfo');
-            const recoveryBar = document.getElementById('activeRecoveryBar');
-            const btnEdit = document.getElementById('btnEditActiveMail');
-            const btnRefresh = document.getElementById('btnRefreshInbox');
-
-            if (!acc) {
-                titleEl.textContent = 'Chưa chọn tài khoản';
-                badgeEl.classList.add('hidden');
-                subInfoEl.textContent = 'Hãy chọn một mail bên trái hoặc dán chuỗi mail mới để bắt đầu đọc hộp thư.';
-                recoveryBar.classList.add('hidden');
-                btnEdit.disabled = true;
-                btnRefresh.disabled = true;
-                return;
-            }
-
-            titleEl.textContent = acc.email;
-            badgeEl.textContent = acc.password ? 'Format 1 (Có Pass)' : 'Format 2 (Token)';
-            badgeEl.classList.remove('hidden');
-            subInfoEl.innerHTML = `Client ID: <code class="text-slate-300 font-mono">${escapeHtml(acc.clientId || 'N/A')}</code> • Token: <code class="text-slate-300 font-mono">${escapeHtml((acc.refreshToken || '').slice(0, 18))}...</code>`;
-
-            recoveryBar.classList.remove('hidden');
-            document.getElementById('activeRecoveryMailInput').value = acc.recoveryMail || '';
-            document.getElementById('activeRecoveryWebInput').value = acc.recoveryWeb || '';
-
-            btnEdit.disabled = false;
-            btnRefresh.disabled = false;
-        }
-
-        function saveActiveRecoveryFields(silent = false) {
-            const acc = window.appState.accounts.find(a => a.id === window.appState.activeAccountId);
-            if (!acc) return;
-
-            const recMail = document.getElementById('activeRecoveryMailInput').value.trim();
-            const recWeb = document.getElementById('activeRecoveryWebInput').value.trim();
-
-            acc.recoveryMail = recMail;
-            acc.recoveryWeb = recWeb || guessWebForRecoveryMail(recMail);
-            document.getElementById('activeRecoveryWebInput').value = acc.recoveryWeb;
-
-            if (acc.recoveryMail && acc.recoveryWeb) {
-                const domain = acc.recoveryMail.includes('@')
-                    ? acc.recoveryMail.split('@').pop().trim().toLowerCase()
-                    : acc.recoveryMail.replace(/^@/, '').trim().toLowerCase();
-                if (domain) {
-                    window.appState.domainWebMap[domain] = acc.recoveryWeb;
-                    window.persistSettingsToCloud();
-                }
-            }
-
-            acc.updatedAt = Date.now();
-            window.persistAccountToCloud(acc);
-            renderAccountsList();
-            if (!silent) {
-                showToast('Đã lưu Mail khôi phục & Web khôi phục!', 'emerald');
-            }
-        }
-
-        function copyActiveRecoveryMail() {
-            const val = document.getElementById('activeRecoveryMailInput').value.trim();
-            if (!val) {
-                showToast('Chưa có mail khôi phục để copy!', 'amber');
-                return;
-            }
-            copyText(val, 'Đã copy mail khôi phục!');
-        }
-
-        function openActiveRecoveryWeb() {
-            if (!window.appState.activeAccountId) return;
-            saveActiveRecoveryFields(true);
-            openRecoveryWebUrl(window.appState.activeAccountId);
-        }
-
-        function setPipelineStatus(text, status = 'loading') {
-            const box = document.getElementById('pipelineLogBox');
-            const spinner = document.getElementById('pipelineSpinner');
-            const label = document.getElementById('pipelineStatusText');
-            box.classList.remove('hidden');
-            label.textContent = text;
-
-            if (status === 'loading') {
-                spinner.className = 'w-2.5 h-2.5 rounded-full bg-blue-400 animate-ping';
-            } else if (status === 'success') {
-                spinner.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
-            } else {
-                spinner.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
-            }
-        }
-
-        /**
-         * BACKEND AUTO-ADAPTIVE READING ENGINE CONNECTOR
-         * Kết nối thẳng vào server.py (hỗ trợ cả Graph API, Outlook REST & IMAP XOAUTH2 - Inbox + Junk).
-         */
-        function getBackendApiBaseUrl() {
-            if (window.location.protocol === 'file:') {
-                return 'http://localhost:3000';
-            }
-            return window.location.origin;
-        }
-
-        async function fetchMessagesForSingleAccount(acc) {
-            window.appState.readingStatusByAccount[acc.id] = 'loading';
-            window.appState.errorByAccount[acc.id] = '';
-
-            const apiUrl = `${getBackendApiBaseUrl()}/api/read-mail`;
-
-            try {
-                const resp = await fetch(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        email: acc.email,
-                        password: acc.password || '',
-                        refreshToken: acc.refreshToken,
-                        clientId: acc.clientId,
-                        preferredStrategyIndex: window.appState.readerConfig.preferredStrategyIndex || 0
-                    })
-                });
-
-                const contentType = resp.headers.get('content-type') || '';
-                if (!contentType.includes('application/json')) {
-                    throw new Error('Máy chủ đọc mail (server.py) chưa chạy trên đường dẫn này. Nếu bạn đang mở link GitHub Pages, hãy chuyển sang link Render.com đã nối với Repo của bạn.');
-                }
-
-                const data = await resp.json();
-                if (!resp.ok || !data.ok) {
-                    const errMsg = data.error || `Không thể đọc hộp thư (HTTP ${resp.status})`;
-                    window.appState.readingStatusByAccount[acc.id] = 'error';
-                    window.appState.errorByAccount[acc.id] = errMsg;
-                    window.appState.messagesByAccount[acc.id] = [];
-                    return { ok: false, error: errMsg, errorCode: data.errorCode || 'read_failed' };
-                }
-
-                const normalized = (Array.isArray(data.messages) ? data.messages : []).map((m, idx) =>
-                    normalizeEmailObject(m, idx)
-                );
-                window.appState.messagesByAccount[acc.id] = normalized;
-                window.appState.readingStatusByAccount[acc.id] = 'success';
-                window.appState.errorByAccount[acc.id] = '';
-
-                return {
-                    ok: true,
-                    messages: normalized,
-                    strategyName: data.method || 'Server Auto Engine',
-                    protocol: data.protocol || 'AUTO'
-                };
-            } catch (err) {
-                const isNetworkErr = err.name === 'TypeError' || String(err.message).includes('Failed to fetch');
-                const friendlyErr = isNetworkErr
-                    ? 'Không kết nối được tới máy chủ đọc mail (server.py). Hãy đảm bảo bạn đang truy cập qua link Render.com hoặc đã chạy "python server.py".'
-                    : (err.message || 'Lỗi không xác định khi kết nối máy chủ đọc mail.');
-
-                window.appState.readingStatusByAccount[acc.id] = 'error';
-                window.appState.errorByAccount[acc.id] = friendlyErr;
-                window.appState.messagesByAccount[acc.id] = [];
-                return { ok: false, error: friendlyErr, errorCode: 'backend_unreachable' };
-            }
-        }
-
-        /**
-         * 1-Click Auto Update Reading Method ("Cập nhật")
-         */
-        async function autoUpdateReadingMethod() {
-            const icon = document.getElementById('autoUpdateMethodIcon');
-            if (icon) icon.classList.add('animate-spin');
-
-            setPipelineStatus('Đang tự động cập nhật phương thức đọc mail Outlook mới nhất...', 'loading');
-            showToast('Đang tự động cập nhật và tối ưu hóa phương thức đọc mail...', 'blue');
-
-            try {
-                const resp = await fetch(`${getBackendApiBaseUrl()}/api/update-method`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({})
-                });
-                const data = await resp.json().catch(() => ({}));
-                if (resp.ok && data.ok) {
-                    window.appState.readerConfig.preferredStrategyIndex = data.preferredStrategyIndex || 0;
-                    window.appState.readerConfig.profileVersion = data.profileVersion || ((window.appState.readerConfig.profileVersion || 1) + 1);
-                    window.persistSettingsToCloud();
-                    setPipelineStatus(`Đã tự động cập nhật sang luồng đọc tối ưu: ${data.strategyName}`, 'success');
-                    showToast(`Đã cập nhật phương thức đọc tự động (v${window.appState.readerConfig.profileVersion}.0)!`, 'emerald');
-                } else {
-                    throw new Error('fallback');
-                }
-            } catch (e) {
-                const nextIdx = ((window.appState.readerConfig.preferredStrategyIndex || 0) + 1) % 6;
-                window.appState.readerConfig.preferredStrategyIndex = nextIdx;
-                window.appState.readerConfig.profileVersion = (window.appState.readerConfig.profileVersion || 1) + 1;
-                window.persistSettingsToCloud();
-                setPipelineStatus('Đã chuyển đổi thứ tự luồng đọc tự động. Đang thử kết nối lại...', 'success');
-                showToast(`Đã cập nhật luồng đọc (v${window.appState.readerConfig.profileVersion}.0)!`, 'emerald');
-            } finally {
-                if (icon) icon.classList.remove('animate-spin');
-            }
-
-            if (window.appState.rightPanelMode === 'batch' && window.appState.accounts.length > 0) {
-                readBatchAccounts('all');
-            } else if (window.appState.activeAccountId) {
-                readEmailsForActiveAccount();
-            }
-        }
-
-        async function readEmailsForActiveAccount() {
-            const acc = window.appState.accounts.find(a => a.id === window.appState.activeAccountId);
-            if (!acc) return;
-
-            switchRightPanelMode('single');
-            const refreshIcon = document.getElementById('refreshIcon');
-            refreshIcon.classList.add('animate-spin');
-            setPipelineStatus(`Đang kết nối Server đọc hộp thư thật cho ${acc.email}...`, 'loading');
-            renderAccountsList();
-
-            try {
-                const result = await fetchMessagesForSingleAccount(acc);
-                renderAccountsList();
-
-                if (result.ok) {
-                    renderInboxMessages(result.messages);
-                    setPipelineStatus(`Đọc thành công ${result.messages.length} thư thật cho ${acc.email} qua ${result.strategyName}.`, 'success');
-                    showToast(`Đã tải ${result.messages.length} thư thật cho ${acc.email}`, 'emerald');
-                } else {
-                    renderInboxMessages([], result.error);
-                    setPipelineStatus(`Lỗi đọc mail ${acc.email}: ${result.error}`, 'warn');
-                    showToast(result.error, 'rose');
-                }
-            } catch (error) {
-                renderAccountsList();
-                setPipelineStatus(`Lỗi kết nối: ${error.message}`, 'warn');
-            } finally {
-                refreshIcon.classList.remove('animate-spin');
-            }
-        }
-
-        async function readBatchAccounts(mode = 'all', customIds = null) {
-            const allAccs = window.appState.accounts || [];
-            if (allAccs.length === 0) {
-                showToast('Chưa có mail nào trong danh sách để đọc!', 'amber');
-                return;
-            }
-
-            let targetAccounts = [];
-            if (mode === 'custom' && Array.isArray(customIds)) {
-                const idSet = new Set(customIds);
-                targetAccounts = allAccs.filter(a => idSet.has(a.id));
-            } else if (mode === 'selected') {
-                const idSet = new Set(window.appState.selectedAccountIds || []);
-                targetAccounts = allAccs.filter(a => idSet.has(a.id));
-                if (targetAccounts.length === 0) {
-                    showToast('Hãy tích chọn ít nhất 1 tài khoản mail hoặc nhấn "Đọc tất cả cùng lúc"!', 'amber');
-                    return;
-                }
-            } else {
-                targetAccounts = [...allAccs];
-            }
-
-            switchMainSection('inbox');
-            switchRightPanelMode('batch');
-
-            const progressBox = document.getElementById('batchProgressBox');
-            const progressText = document.getElementById('batchProgressText');
-            const progressPercent = document.getElementById('batchProgressPercent');
-            const progressBar = document.getElementById('batchProgressBar');
-
-            progressBox.classList.remove('hidden');
-            let completed = 0;
-            const total = targetAccounts.length;
-
-            const updateBatchUI = () => {
-                const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
-                progressPercent.textContent = `${completed}/${total}`;
-                progressBar.style.width = `${pct}%`;
-                progressText.innerHTML = completed < total
-                    ? `<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin text-indigo-400"></i> Đang đọc đồng loạt ${total} mail...`
-                    : `<i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400"></i> Đã đọc xong ${total}/${total} tài khoản mail!`;
-                renderAccountsList();
-            };
-
-            targetAccounts.forEach(a => {
-                window.appState.readingStatusByAccount[a.id] = 'loading';
-            });
-            updateBatchUI();
-
-            const concurrencyLimit = 5;
-            let currentIndex = 0;
-
-            async function worker() {
-                while (currentIndex < targetAccounts.length) {
-                    const acc = targetAccounts[currentIndex++];
-                    try {
-                        await fetchMessagesForSingleAccount(acc);
-                    } catch (e) {
-                        console.warn('Batch item read error:', acc.email, e);
-                    } finally {
-                        completed++;
-                        updateBatchUI();
-                    }
-                }
-            }
-
-            const workers = Array.from({ length: Math.min(concurrencyLimit, targetAccounts.length) }, () => worker());
-            await Promise.all(workers);
-
-            if (window.appState.activeAccountId) {
-                const activeMsgs = window.appState.messagesByAccount[window.appState.activeAccountId] || [];
-                renderInboxMessages(activeMsgs);
-            }
-
-            showToast(`Đã đọc hoàn tất ${total} tài khoản mail cùng lúc!`, 'emerald');
-            setTimeout(() => {
-                progressBox.classList.add('hidden');
-            }, 3500);
-        }
-
-        function switchRightPanelMode(mode) {
-            window.appState.rightPanelMode = mode;
-            const singleContainer = document.getElementById('singleInboxViewContainer');
-            const batchContainer = document.getElementById('batchSummaryViewContainer');
-            const btnSingle = document.getElementById('tabSingleInboxBtn');
-            const btnBatch = document.getElementById('tabBatchSummaryBtn');
-
-            if (mode === 'batch') {
-                singleContainer.classList.add('hidden');
-                batchContainer.classList.remove('hidden');
-                batchContainer.classList.add('flex');
-                btnBatch.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all bg-indigo-600 text-white shadow-sm';
-                btnSingle.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700';
-                renderBatchSummaryView();
-            } else {
-                batchContainer.classList.add('hidden');
-                batchContainer.classList.remove('flex');
-                singleContainer.classList.remove('hidden');
-                btnSingle.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all bg-blue-600 text-white shadow-sm';
-                btnBatch.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700';
-            }
-            lucide.createIcons();
-        }
-
-        function renderBatchSummaryView() {
-            const container = document.getElementById('batchResultsListContainer');
-            const badge = document.getElementById('batchReadCountBadge');
-            if (!container) return;
-
-            const allAccounts = window.appState.accounts || [];
-            const readCount = allAccounts.filter(a => window.appState.readingStatusByAccount?.[a.id] === 'success').length;
-            if (badge) badge.textContent = `${readCount}/${allAccounts.length}`;
-
-            if (allAccounts.length === 0) {
-                container.innerHTML = `
-                    <div class="flex flex-col items-center justify-center py-14 text-center text-slate-500">
-                        <i data-lucide="layers" class="w-8 h-8 text-slate-700 mb-2"></i>
-                        <p class="text-xs">Chưa có tài khoản nào. Hãy tải file .txt hoặc dán danh sách mail vào bên trái.</p>
-                    </div>
-                `;
-                return;
-            }
-
-            container.innerHTML = allAccounts.map((acc, idx) => {
-                const status = window.appState.readingStatusByAccount?.[acc.id] || 'idle';
-                const errText = window.appState.errorByAccount?.[acc.id] || '';
-                const msgs = window.appState.messagesByAccount?.[acc.id] || [];
-                const latestMsg = msgs[0];
-                const otp = msgs.find(m => m.otp)?.otp;
-
-                let statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-400">Chưa đọc</span>`;
-                if (status === 'loading') {
-                    statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] bg-blue-500/20 text-blue-300 border border-blue-500/30 animate-pulse">Đang đọc...</span>`;
-                } else if (status === 'error') {
-                    statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] bg-rose-500/20 text-rose-300 border border-rose-500/30">Lỗi đọc mail</span>`;
-                } else if (status === 'success') {
-                    statusBadge = `<span class="px-2 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">${msgs.length} thư</span>`;
-                }
-
-                return `
-                <div onclick="selectAccount('${acc.id}', false); switchRightPanelMode('single');" class="cursor-pointer p-3 rounded-xl bg-slate-900/85 hover:bg-slate-900 border border-slate-800 hover:border-blue-500/50 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                    <div class="min-w-0 flex-1">
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <span class="text-[11px] font-mono text-slate-500">#${idx + 1}</span>
-                            <span class="font-mono font-semibold text-xs sm:text-sm text-white truncate">${escapeHtml(acc.email)}</span>
-                            ${statusBadge}
-                            ${acc.recoveryMail ? `<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">KP: ${escapeHtml(acc.recoveryMail)}</span>` : ''}
-                        </div>
-                        <p class="text-xs ${status === 'error' ? 'text-rose-400' : 'text-slate-400'} truncate mt-1">
-                            ${status === 'error'
-                                ? escapeHtml(errText)
-                                : (latestMsg ? `<strong class="text-slate-200">${escapeHtml(latestMsg.senderName)}:</strong> ${escapeHtml(latestMsg.subject)}` : (status === 'success' ? 'Hộp thư trống (0 thư).' : 'Nhấn "Đọc lại tất cả" hoặc "Đọc" để tải thư mới nhất...'))}
-                        </p>
-                    </div>
-
-                    <div class="flex items-center gap-2 shrink-0">
-                        ${otp ? `
-                        <button onclick="event.stopPropagation(); copyText('${escapeJs(otp)}', 'Đã copy OTP ${escapeJs(otp)}')" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-mono text-xs font-bold flex items-center gap-1.5">
-                            <span>OTP: ${escapeHtml(otp)}</span>
-                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                        </button>
-                        ` : ''}
-                        <button onclick="event.stopPropagation(); selectAccount('${acc.id}', false); switchRightPanelMode('single');" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700">
-                            Xem thư
-                        </button>
-                    </div>
-                </div>
-                `;
-            }).join('');
-        }
-
-        function copyAllBatchOtps() {
-            const lines = [];
-            (window.appState.accounts || []).forEach(acc => {
-                const msgs = window.appState.messagesByAccount?.[acc.id] || [];
-                const otp = msgs.find(m => m.otp)?.otp;
-                if (otp) {
-                    lines.push(`${acc.email}|${otp}`);
-                }
-            });
-            if (lines.length === 0) {
-                showToast('Chưa có mã OTP nào được trích xuất. Hãy nhấn "Đọc tất cả cùng lúc" trước!', 'amber');
-                return;
-            }
-            copyText(lines.join('\n'), `Đã copy ${lines.length} dòng định dạng Email|OTP!`);
-        }
-
-        function extractOtpFromText(text) {
-            if (!text) return null;
-            const plain = text.replace(/<[^>]+>/g, ' ');
-            try {
-                const pattern = window.appState.readerConfig.otpRegex || '\\b\\d{4,8}\\b';
-                const regex = new RegExp(pattern, 'g');
-                const matches = plain.match(regex);
-                if (matches && matches.length > 0) {
-                    const filtered = matches.filter(m => !['2023', '2024', '2025', '2026', '2027', '1000'].includes(m));
-                    return filtered[0] || matches[0];
-                }
-            } catch (e) {
-                const fallback = plain.match(/\b\d{6}\b/);
-                return fallback ? fallback[0] : null;
-            }
-            return null;
-        }
-
-        function normalizeEmailObject(raw, idx) {
-            const subject = raw.subject || raw.Subject || raw.title || '(Không có tiêu đề)';
-            const senderName = raw.senderName || raw.from?.emailAddress?.name || raw.from_name || raw.sender || 'Hệ thống';
-            const senderAddress = raw.senderAddress || raw.from?.emailAddress?.address || raw.from_address || raw.from || '';
-            const dateStr = raw.dateStr || raw.receivedDateTime || raw.date || raw.created_at || new Date().toISOString();
-            const bodyHtml = raw.bodyHtml || raw.body?.content || raw.html || raw.body_html || raw.body || raw.text || '';
-            const preview = raw.preview || raw.bodyPreview || raw.snippet || bodyHtml.replace(/<[^>]+>/g, ' ').slice(0, 140);
-            const folder = raw.folder || 'Inbox';
-            const otp = extractOtpFromText(subject + ' ' + bodyHtml);
-
-            return {
-                id: raw.id || ('msg_' + idx + '_' + Date.now()),
-                subject,
-                senderName,
-                senderAddress,
-                dateStr,
-                bodyHtml,
-                preview,
-                folder,
-                otp
-            };
-        }
-
-        function renderInboxMessages(messages, errorMessage = '') {
-            const listContainer = document.getElementById('inboxListContainer');
-            const countBadge = document.getElementById('inboxCountBadge');
-            const navInboxBadge = document.getElementById('navInboxCountBadge');
-            const otpBanner = document.getElementById('latestOtpBanner');
-            const otpValue = document.getElementById('latestOtpValue');
-
-            const activeError = errorMessage || (window.appState.activeAccountId ? window.appState.errorByAccount?.[window.appState.activeAccountId] : '');
-
-            countBadge.textContent = `${messages.length} thư`;
-            if (navInboxBadge) {
-                if (messages.length > 0) {
-                    navInboxBadge.textContent = messages.length;
-                    navInboxBadge.classList.remove('hidden');
-                } else {
-                    navInboxBadge.classList.add('hidden');
-                }
-            }
-
-            const firstWithOtp = messages.find(m => m.otp);
-            if (firstWithOtp) {
-                otpBanner.classList.remove('hidden');
-                otpBanner.classList.add('flex');
-                otpValue.textContent = firstWithOtp.otp;
-            } else {
-                otpBanner.classList.add('hidden');
-                otpBanner.classList.remove('flex');
-            }
-
-            if (activeError && messages.length === 0) {
-                listContainer.innerHTML = `
-                    <div class="flex flex-col items-center justify-center h-64 text-center px-4 text-rose-300 bg-rose-500/5 border border-rose-500/20 rounded-xl">
-                        <i data-lucide="alert-triangle" class="w-8 h-8 text-rose-400 mb-2"></i>
-                        <p class="text-xs font-semibold text-rose-300">Không thể đọc hộp thư này</p>
-                        <p class="text-[11px] text-rose-200/80 mt-1.5 leading-relaxed">${escapeHtml(activeError)}</p>
-                        <button onclick="autoUpdateReadingMethod()" class="mt-3 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-semibold">
-                            Thử bấm Cập nhật & Đọc lại
-                        </button>
-                    </div>
-                `;
-                document.getElementById('messageViewerContainer').innerHTML = `
-                    <div class="flex flex-col items-center justify-center flex-1 text-center text-slate-500 p-6">
-                        <i data-lucide="shield-alert" class="w-8 h-8 text-rose-500/60 mb-2"></i>
-                        <p class="text-xs text-slate-400">Vui lòng kiểm tra kết nối máy chủ <code>server.py</code> (trên Render.com) hoặc trạng thái Refresh Token của tài khoản này.</p>
-                    </div>
-                `;
-                lucide.createIcons();
-                return;
-            }
-
-            if (messages.length === 0) {
-                listContainer.innerHTML = `
-                    <div class="flex flex-col items-center justify-center h-64 text-center px-4 text-slate-500">
-                        <i data-lucide="inbox" class="w-8 h-8 text-slate-600 mb-2"></i>
-                        <p class="text-xs font-medium text-slate-400">Chưa có thư nào được tải</p>
-                        <p class="text-[11px] text-slate-500 mt-1">Nhấn nút <strong>"Đọc Hộp Thư"</strong> ở góc phải phía trên để kiểm tra thư mới.</p>
-                    </div>
-                `;
-                document.getElementById('messageViewerContainer').innerHTML = `
-                    <div class="flex flex-col items-center justify-center flex-1 text-center text-slate-500 p-6">
-                        <i data-lucide="file-text" class="w-8 h-8 text-slate-700 mb-2"></i>
-                        <p class="text-xs">Chọn một thư trong danh sách để xem nội dung chi tiết.</p>
-                    </div>
-                `;
-                lucide.createIcons();
-                return;
-            }
-
-            if (!window.appState.activeMessageId || !messages.some(m => m.id === window.appState.activeMessageId)) {
-                window.appState.activeMessageId = messages[0].id;
-            }
-
-            listContainer.innerHTML = messages.map(msg => {
-                const isSelected = msg.id === window.appState.activeMessageId;
-                const timeFormatted = formatShortTime(msg.dateStr);
-                const folderBadge = msg.folder === 'Junk'
-                    ? '<span class="text-[9px] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold shrink-0">Junk</span>'
-                    : '<span class="text-[9px] px-1.5 py-0.2 rounded bg-blue-500/15 text-blue-300 border border-blue-500/25 font-semibold shrink-0">Inbox</span>';
-
-                return `
-                <div onclick="selectMessage('${escapeJs(msg.id)}')" class="cursor-pointer rounded-xl p-3 border transition-all ${isSelected ? 'bg-blue-950/40 border-blue-500/70' : 'bg-slate-900/70 border-slate-800 hover:border-slate-700'}">
-                    <div class="flex items-center justify-between gap-2 mb-1">
-                        <div class="flex items-center gap-1.5 min-w-0">
-                            ${folderBadge}
-                            <span class="text-xs font-semibold text-blue-300 truncate">${escapeHtml(msg.senderName)}</span>
-                        </div>
-                        <span class="text-[10px] text-slate-400 shrink-0">${timeFormatted}</span>
-                    </div>
-                    <h4 class="text-xs font-semibold text-white line-clamp-1">${escapeHtml(msg.subject)}</h4>
-                    <p class="text-[11px] text-slate-400 line-clamp-2 mt-1">${escapeHtml(msg.preview)}</p>
-                    ${msg.otp ? `
-                    <div class="mt-2 flex items-center justify-between px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30">
-                        <span class="text-[11px] text-emerald-300">Mã OTP: <strong class="font-mono text-emerald-400">${escapeHtml(msg.otp)}</strong></span>
-                        <button onclick="event.stopPropagation(); copyText('${escapeJs(msg.otp)}', 'Đã copy mã OTP: ${escapeJs(msg.otp)}')" class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 font-medium">
-                            Copy mã
-                        </button>
-                    </div>
-                    ` : ''}
-                </div>
-                `;
-            }).join('');
-
-            renderSelectedMessageDetail();
-            lucide.createIcons();
-        }
-
-        function selectMessage(msgId) {
-            window.appState.activeMessageId = msgId;
-            const msgs = window.appState.messagesByAccount[window.appState.activeAccountId] || [];
-            renderInboxMessages(msgs);
-        }
-
-        function renderSelectedMessageDetail() {
-            const viewer = document.getElementById('messageViewerContainer');
-            const msgs = window.appState.messagesByAccount[window.appState.activeAccountId] || [];
-            const msg = msgs.find(m => m.id === window.appState.activeMessageId);
-
-            if (!msg) return;
-
-            const safeSrcDoc = `<!DOCTYPE html><html><head><meta charset="UTF-8"><style>body{margin:0;padding:14px;font-family:Inter,Arial,sans-serif;font-size:13px;line-height:1.6;color:#1e293b;background:#ffffff;word-break:break-word;}img{max-width:100%;height:auto;}a{color:#2563eb;}</style></head><body>${msg.bodyHtml || ''}</body></html>`;
-
-            viewer.innerHTML = `
-                <div class="border-b border-slate-800 pb-3 mb-3 shrink-0">
-                    <div class="flex flex-wrap items-start justify-between gap-2">
-                        <h3 class="font-bold text-sm sm:text-base text-white">${escapeHtml(msg.subject)}</h3>
-                        ${msg.otp ? `
-                        <button onclick="copyText('${escapeJs(msg.otp)}', 'Đã copy mã OTP!')" class="px-3 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 text-xs font-mono font-semibold flex items-center gap-1.5 shrink-0">
-                            <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
-                            <span>OTP: ${escapeHtml(msg.otp)}</span>
-                        </button>
-                        ` : ''}
-                    </div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 mt-2 text-xs text-slate-400">
-                        <div>Từ: <strong class="text-slate-200">${escapeHtml(msg.senderName)}</strong> ${msg.senderAddress ? `&lt;${escapeHtml(msg.senderAddress)}&gt;` : ''}</div>
-                        <div class="flex items-center gap-2">
-                            <span class="px-1.5 py-0.5 rounded text-[10px] ${msg.folder === 'Junk' ? 'bg-amber-500/20 text-amber-300' : 'bg-blue-500/15 text-blue-300'}">${escapeHtml(msg.folder || 'Inbox')}</span>
-                            <span>${formatFullTime(msg.dateStr)}</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="flex-1 min-h-[300px] rounded-xl overflow-hidden border border-slate-800 bg-white">
-                    <iframe id="emailBodyIframe" sandbox="allow-popups allow-popups-to-escape-sandbox" class="w-full h-full min-h-[320px] border-0"></iframe>
-                </div>
-            `;
-
-            const iframe = document.getElementById('emailBodyIframe');
-            if (iframe) {
-                iframe.srcdoc = safeSrcDoc;
-            }
-            lucide.createIcons();
-        }
-
-        function copyLatestOtp() {
-            const val = document.getElementById('latestOtpValue').textContent.trim();
-            if (val && val !== '------') {
-                copyText(val, `Đã copy mã OTP: ${val}`);
-            }
-        }
-
-        function openEditModalById(accountId) {
-            const acc = window.appState.accounts.find(a => a.id === accountId);
-            if (!acc) return;
-
-            document.getElementById('editModalTitle').textContent = 'Chỉnh Sửa Thông Tin Mail';
-            document.getElementById('editAccountId').value = acc.id;
-            document.getElementById('editEmailInput').value = acc.email || '';
-            document.getElementById('editPassInput').value = acc.password || '';
-            document.getElementById('editRefreshTokenInput').value = acc.refreshToken || '';
-            document.getElementById('editClientIdInput').value = acc.clientId || '';
-            document.getElementById('editRecoveryMailInput').value = acc.recoveryMail || '';
-            document.getElementById('editRecoveryWebInput').value = acc.recoveryWeb || '';
-            document.getElementById('editNoteInput').value = acc.note || '';
-            document.getElementById('editRawLineInput').value = buildRawLineFromAccount(acc);
-
-            const modal = document.getElementById('editAccountModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function editActiveAccount() {
-            if (!window.appState.activeAccountId) return;
-            openEditModalById(window.appState.activeAccountId);
-        }
-
-        function openAddManualModal() {
-            document.getElementById('editModalTitle').textContent = 'Thêm Tài Khoản Mail Mới';
-            document.getElementById('editAccountId').value = '';
-            document.getElementById('editEmailInput').value = '';
-            document.getElementById('editPassInput').value = '';
-            document.getElementById('editRefreshTokenInput').value = '';
-            document.getElementById('editClientIdInput').value = '';
-            document.getElementById('editRecoveryMailInput').value = '';
-            document.getElementById('editRecoveryWebInput').value = '';
-            document.getElementById('editNoteInput').value = '';
-            document.getElementById('editRawLineInput').value = '';
-
-            const modal = document.getElementById('editAccountModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeEditAccountModal() {
-            const modal = document.getElementById('editAccountModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function syncRawToFieldsInModal() {
-            const rawLine = document.getElementById('editRawLineInput').value.trim();
-            if (!rawLine) {
-                showToast('Hãy dán chuỗi vào ô Chuỗi định dạng nhanh trước!', 'amber');
-                return;
-            }
-            const parsed = parseSingleMailLine(rawLine, 'auto');
-            if (!parsed) {
-                showToast('Chuỗi không đúng định dạng email|...|client_id', 'rose');
-                return;
-            }
-            document.getElementById('editEmailInput').value = parsed.email || '';
-            document.getElementById('editPassInput').value = parsed.password || '';
-            document.getElementById('editRefreshTokenInput').value = parsed.refreshToken || '';
-            document.getElementById('editClientIdInput').value = parsed.clientId || '';
-            document.getElementById('editRecoveryMailInput').value = parsed.recoveryMail || '';
-            document.getElementById('editRecoveryWebInput').value = parsed.recoveryWeb || '';
-            showToast(`Đã tách tự động theo ${parsed.formatType}!`, 'emerald');
-        }
-
-        function saveEditedAccount() {
-            const id = document.getElementById('editAccountId').value;
-            const email = document.getElementById('editEmailInput').value.trim();
-            const password = document.getElementById('editPassInput').value.trim();
-            const refreshToken = document.getElementById('editRefreshTokenInput').value.trim();
-            const clientId = document.getElementById('editClientIdInput').value.trim();
-            const recoveryMail = document.getElementById('editRecoveryMailInput').value.trim();
-            let recoveryWeb = document.getElementById('editRecoveryWebInput').value.trim();
-            const note = document.getElementById('editNoteInput').value.trim();
-
-            if (!email) {
-                showToast('Vui lòng nhập địa chỉ Email!', 'amber');
-                return;
-            }
-
-            if (recoveryMail && !recoveryWeb) {
-                recoveryWeb = guessWebForRecoveryMail(recoveryMail);
-            }
-
-            if (id) {
-                const idx = window.appState.accounts.findIndex(a => a.id === id);
-                if (idx > -1) {
-                    const updated = {
-                        ...window.appState.accounts[idx],
-                        email,
-                        password,
-                        refreshToken,
-                        clientId,
-                        recoveryMail,
-                        recoveryWeb,
-                        note,
-                        formatType: password ? 'Format 1' : 'Format 2',
-                        updatedAt: Date.now()
-                    };
-                    window.appState.accounts[idx] = updated;
-                    window.persistAccountToCloud(updated);
-                }
-            } else {
-                const newAcc = {
-                    id: 'acc_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7),
-                    email,
-                    password,
-                    refreshToken,
-                    clientId,
-                    recoveryMail,
-                    recoveryWeb,
-                    note,
-                    formatType: password ? 'Format 1' : 'Format 2',
-                    updatedAt: Date.now()
-                };
-                window.appState.accounts.unshift(newAcc);
-                window.persistAccountToCloud(newAcc);
-                window.appState.activeAccountId = newAcc.id;
-            }
-
-            closeEditAccountModal();
-            renderAccountsList();
-            refreshActiveAccountHeader();
-            showToast('Đã lưu thông tin tài khoản mail!', 'emerald');
-        }
-
-        /**
-         * CODE PROTECTION & PRIVATE OWNER PACKAGE EXPORT ENGINE
-         */
-        let _secretTapCount = 0;
-        let _secretTapTimer = null;
-
-        function handleSecretOwnerTap() {
-            _secretTapCount++;
-            clearTimeout(_secretTapTimer);
-            _secretTapTimer = setTimeout(() => {
-                _secretTapCount = 0;
-            }, 1800);
-
-            if (_secretTapCount >= 5) {
-                _secretTapCount = 0;
-                downloadEncryptedWebFile();
-            }
-        }
-
-        function initCodeProtection() {
-            document.addEventListener('contextmenu', (e) => {
-                if (!window.appState?.readerConfig?.antiInspectEnabled) return;
-                const tag = (e.target?.tagName || '').toLowerCase();
-                if (tag === 'input' || tag === 'textarea') return;
-                e.preventDefault();
-            });
-
-            document.addEventListener('keydown', (e) => {
-                if (!window.appState?.readerConfig?.antiInspectEnabled) return;
-                const key = (e.key || '').toUpperCase();
-                const isF12 = e.key === 'F12' || e.keyCode === 123;
-                const isInspect = (e.ctrlKey || e.metaKey) && e.shiftKey && ['I', 'J', 'C', 'K'].includes(key);
-                const isViewSource = (e.ctrlKey || e.metaKey) && ['U', 'S'].includes(key);
-
-                if (isF12 || isInspect || isViewSource) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    return false;
-                }
-            });
-        }
-
-        function downloadEncryptedWebFile() {
-            try {
-                const rawHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-                const xorKey = Array.from({ length: 16 }, () => Math.floor(Math.random() * 200) + 32);
-                const utf8Bytes = new TextEncoder().encode(rawHtml);
-                const encryptedBytes = new Uint8Array(utf8Bytes.length);
-
-                for (let i = 0; i < utf8Bytes.length; i++) {
-                    encryptedBytes[i] = utf8Bytes[i] ^ xorKey[i % xorKey.length];
-                }
-
-                let binaryStr = '';
-                const chunkSize = 0x8000;
-                for (let i = 0; i < encryptedBytes.length; i += chunkSize) {
-                    binaryStr += String.fromCharCode.apply(null, encryptedBytes.subarray(i, i + chunkSize));
-                }
-                const base64Payload = btoa(binaryStr);
-                const keyJson = JSON.stringify(xorKey);
-
-                const protectedHtml = `<!DOCTYPE html>
-<html lang="vi" class="dark">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>OutlookMail Pro</title>
-<script>
-(function(){
-    var _k=${keyJson};
-    var _p="${base64Payload}";
-    window.addEventListener('contextmenu',function(e){var t=(e.target&&e.target.tagName||'').toLowerCase();if(t!=='input'&&t!=='textarea')e.preventDefault();});
-    window.addEventListener('keydown',function(e){var k=(e.key||'').toUpperCase();if(e.key==='F12'||e.keyCode===123||((e.ctrlKey||e.metaKey)&&e.shiftKey&&['I','J','C','K'].indexOf(k)>-1)||((e.ctrlKey||e.metaKey)&&['U','S'].indexOf(k)>-1)){e.preventDefault();e.stopPropagation();return false;}});
-    try{
-        var b=atob(_p),l=b.length,u=new Uint8Array(l);
-        for(var i=0;i<l;i++){u[i]=b.charCodeAt(i)^_k[i%_k.length];}
-        var d=new TextDecoder('utf-8').decode(u);
-        document.open();document.write(d);document.close();
-    }catch(err){}
-})();
-<\/script>
-</head>
-<body style="background:#020617;color:#94a3b8;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;">
-</body>
-</html>`;
-
-                const blob = new Blob([protectedHtml], { type: 'text/html;charset=utf-8' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'index.html';
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-
-                showToast('Đã xuất gói index.html mã hóa riêng cho chủ web!', 'emerald');
-            } catch (e) {
-                console.error(e);
-            }
-        }
-
-        function copyFullAccountLine(accountId) {
-            const acc = window.appState.accounts.find(a => a.id === accountId);
-            if (!acc) return;
-            const line = buildRawLineFromAccount(acc);
-            copyText(line, `Đã copy chuỗi mail: ${acc.email}`);
-        }
-
-        function copyText(text, successMessage = 'Đã sao chép vào bộ nhớ tạm!') {
-            const textarea = document.createElement('textarea');
-            textarea.value = text;
-            textarea.style.position = 'fixed';
-            textarea.style.opacity = '0';
-            document.body.appendChild(textarea);
-            textarea.select();
-            try {
-                document.execCommand('copy');
-                showToast(successMessage, 'emerald');
-            } catch (err) {
-                showToast('Không thể copy tự động', 'rose');
-            }
-            document.body.removeChild(textarea);
-        }
-
-        let pendingConfirmCallback = null;
-
-        function openConfirmModal(title, desc, callback) {
-            document.getElementById('confirmModalTitle').textContent = title;
-            document.getElementById('confirmModalDesc').textContent = desc;
-            pendingConfirmCallback = callback;
-            const modal = document.getElementById('customConfirmModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeConfirmModal() {
-            const modal = document.getElementById('customConfirmModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            pendingConfirmCallback = null;
-        }
-
-        document.getElementById('confirmModalActionBtn').addEventListener('click', () => {
-            if (typeof pendingConfirmCallback === 'function') {
-                pendingConfirmCallback();
-            }
-            closeConfirmModal();
-        });
-
-        function confirmDeleteAccount(accountId) {
-            const acc = window.appState.accounts.find(a => a.id === accountId);
-            if (!acc) return;
-            openConfirmModal(
-                'Xóa tài khoản mail',
-                `Bạn có chắc muốn xóa "${acc.email}" khỏi danh sách đã lưu không?`,
-                () => {
-                    window.appState.accounts = window.appState.accounts.filter(a => a.id !== accountId);
-                    window.deleteAccountFromCloud(accountId);
-                    if (window.appState.activeAccountId === accountId) {
-                        window.appState.activeAccountId = window.appState.accounts[0]?.id || null;
-                        refreshActiveAccountHeader();
-                    }
-                    renderAccountsList();
-                    showToast('Đã xóa tài khoản mail!', 'emerald');
-                }
+        function toggleSelectAllAccounts(checked) {
+            const activeFileFilter = window.appState.activeFileFilter || 'all';
+            const visibleAccounts = (window.appState.accounts || []).filter(acc =>
+                activeFileFilter === 'all' || acc.sourceFile === activeFileFilter
             );
+            if (checked) {
+                window.appState.selectedAccountIds = visibleAccounts.map(a => a.id);
+            } else {
+                window.appState.selectedAccountIds = [];
+            }
+            renderAccountsList();
         }
 
-        function confirmClearAllMails() {
-            if (window.appState.accounts.length === 0) return;
-            openConfirmModal(
-                'Xóa toàn bộ danh sách',
-                `Bạn có chắc chắn muốn xóa tất cả ${window.appState.accounts.length} tài khoản đã lưu?`,
-                () => {
-                    const ids = window.appState.accounts.map(a => a.id);
-                    ids.forEach(id => window.deleteAccountFromCloud(id));
-                    window.appState.accounts = [];
-                    window.appState.activeAccountId = null;
-                    renderAccountsList();
-                    refreshActiveAccountHeader();
-                    renderInboxMessages([]);
-                    showToast('Đã xóa toàn bộ danh sách mail!', 'emerald');
-                }
-            );
-        }
+        function updateSelectionCountersUI() {
+            const selectedCountEl = document.getElementById('selectedCountLabel');
+            const selectAllCb = document.getElementById('selectAllCheckbox');
+            const total = (window.appState.accounts || []).length;
+            const selectedCount = (window.appState.selectedAccountIds || []).length;
 
-        function showToast(message, color = 'blue') {
-            const container = document.getElementById('toastContainer');
-            if (!container) return;
-
-            const colorClasses = {
-                emerald: 'bg-slate-900/95 border-emerald-500/40 text-emerald-300',
-                amber: 'bg-slate-900/95 border-amber-500/40 text-amber-300',
-                rose: 'bg-slate-900/95 border-rose-500/40 text-rose-300',
-                blue: 'bg-slate-900/95 border-blue-500/40 text-blue-300'
-            };
-
-            const toast = document.createElement('div');
-            toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs font-medium flex items-center justify-between gap-3 transition-all duration-300 ${colorClasses[color] || colorClasses.blue}`;
-            toast.innerHTML = `
-                <span>${escapeHtml(message)}</span>
-                <button onclick="this.parentElement.remove()" class="text-slate-400 hover:text-white">✕</button>
-            `;
-            container.appendChild(toast);
-
-            setTimeout(() => {
-                if (toast.parentElement) {
-                    toast.style.opacity = '0';
-                    setTimeout(() => toast.remove(), 250);
-                }
-            }, 3500);
-        }
-
-        function escapeHtml(str) {
-            if (str === null || str === undefined) return '';
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#039;');
-        }
-
-        function escapeJs(str) {
-            if (!str) return '';
-            return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-        }
-
-        function formatShortTime(isoStr) {
-            try {
-                const d = new Date(isoStr);
-                return d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + ' ' + d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' });
-            } catch (e) {
-                return isoStr;
+            if (selectedCountEl) selectedCountEl.textContent = selectedCount;
+            if (selectAllCb) {
+                selectAllCb.checked = total > 0 && selectedCount === total;
             }
         }
 
-        function formatFullTime(isoStr) {
-            try {
-                const d = new Date(isoStr);
-                return d.toLocaleString('vi-VN');
-            } catch (e) {
-                return isoStr;
-            }
-        }
-    </script>
-</body>
-</html>
+        function renderAccountsList() {
+// ... existing code ... -->
